@@ -7,6 +7,7 @@ namespace Ahoy.Player
     // Orbit-follow camera. Lives on Zahim so it receives Look from PlayerInput; drives the
     // scene camera assigned in cameraTransform. While LockOn has a target (R52) the camera
     // swings to keep it in front and ignores look input, which LockOn reads as flicks.
+    // Once he is dead it ignores input and slowly circles him for the game-over screen.
     public sealed class PlayerCamera : MonoBehaviour
     {
         const string MouseScheme = "Keyboard&Mouse";
@@ -14,6 +15,8 @@ namespace Ahoy.Player
         [SerializeField] BalanceConfig balance;
         [SerializeField] PlayerInput playerInput;
         [SerializeField] LockOn lockOn;
+        [Tooltip("Found on this object when left empty.")]
+        [SerializeField] PlayerMotor motor;
         [Tooltip("The scene camera to drive. Wire it on the scene instance, not on the prefab.")]
         [SerializeField] Transform cameraTransform;
         [SerializeField] bool lockCursor = true;
@@ -33,6 +36,7 @@ namespace Ahoy.Player
 
         void Awake()
         {
+            if (motor == null) motor = GetComponent<PlayerMotor>();
             yaw = transform.eulerAngles.y;
             pitch = balance.cameraDefaultPitch;
             pivot = PivotPosition;
@@ -69,7 +73,13 @@ namespace Ahoy.Player
             Vector2 turn = mouseDelta * balance.cameraMouseSensitivity + stick * (balance.cameraStickSpeed * dt);
             mouseDelta = Vector2.zero;
 
-            if (lockOn != null && lockOn.HasTarget)
+            if (motor != null && motor.IsDead)
+            {
+                recentering = false;
+                yaw += balance.cameraDeathSpinSpeed * dt;
+                pitch = Mathf.Lerp(pitch, balance.cameraDeathPitch, 1f - Mathf.Exp(-balance.cameraDeathPitchSharpness * dt));
+            }
+            else if (lockOn != null && lockOn.HasTarget)
             {
                 recentering = false;
 

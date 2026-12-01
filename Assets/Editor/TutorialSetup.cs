@@ -164,71 +164,55 @@ namespace Ahoy.Tools
             new TutorialDef.Page
             {
                 trigger = TutorialTrigger.GameStart,
-                title = "The Tide-Born Awakens",
+                title = "Controls",
                 body =
-                    "The sea has carried you back, Zahim, to an island torn open by the portals of the Deep. " +
-                    "Before you raise your blade against them, remember the old ways of war.\n\n" +
-                    $"{Key}Walk the land{End} — W A S D or the Arrow Keys  ·  Left Stick\n" +
-                    $"{Key}Swift strike{End} — Left Mouse or J  ·  Gamepad X\n" +
-                    $"{Key}Mighty strike{End} — Right Mouse or K  ·  Gamepad Y\n" +
-                    "Weave mighty strikes into a chain of swift ones, and each link of the chain births a different finishing blow.\n" +
-                    $"{Key}Dodge{End} — Space  ·  Gamepad A\n" +
-                    "In the first heartbeat of a roll no claw or blade can touch you. Keep Dodge held as you rise and the roll becomes a sprint.\n\n" +
-                    $"{Key}The wind at your back{End} — run without pause and your stride breaks into a sprint on its own. " +
-                    "Halt, and the wind falls still.",
+                    $"{Key}Move{End} — WASD / Arrows  ·  Left Stick\n" +
+                    $"{Key}Light Attack{End} — Left Mouse / J  ·  X\n" +
+                    $"{Key}Heavy Attack{End} — Right Mouse / K  ·  Y\n" +
+                    $"{Key}Dodge{End} — Space  ·  A\n\n" +
+                    "Mix heavy attacks into light combos for different finishers.\n" +
+                    "You can't be hit at the start of a dodge. Hold Dodge to sprint.\n" +
+                    "Keep running and you sprint automatically.",
             },
             new TutorialDef.Page
             {
                 trigger = TutorialTrigger.GameStart,
-                title = "The Village's Plea",
-                body =
-                    "The village yet stands, but barely. One of its people waits for you among the huts, bearing the island's plea.\n\n" +
-                    $"{Key}Walk up to the villager{End} to hear their call and take up the quest. " +
-                    "Its charge will be carved upon the quest scroll at the edge of your sight.",
+                title = "Get Your Quest",
+                body = $"{Key}Walk up to the villager{End} to get your quest. It shows on the quest scroll on screen.",
             },
             new TutorialDef.Page
             {
                 trigger = TutorialTrigger.QuestAccepted,
-                title = "Wounds in the World",
+                title = "Portals",
                 body =
-                    "Swirling portals scar this island. Each lies quiet until you draw near — then it wakes, and the spawn of the Deep pours forth, " +
-                    "again and again, for as long as it stays open.\n\n" +
-                    "You do not stand alone. The village sends its warriors marching from the lands it holds, to clash with the horde beside you.\n\n" +
-                    $"Every monster born of a portal that you fell {Key}fills that portal's meter{End}. " +
-                    $"When the meter is full, the portal's {Key}guardian{End} tears its way into the world.",
+                    "Portals wake up when you get close and keep spawning monsters. Village warriors come to help you.\n\n" +
+                    $"Kill a portal's monsters to {Key}fill its meter{End}. When it's full, a {Key}boss{End} appears.",
             },
             new TutorialDef.Page
             {
                 trigger = TutorialTrigger.BossSpawned,
-                title = "The Guardian Rises",
+                title = "Boss",
                 body =
-                    "The portal shudders, and its guardian steps through. Its kin will keep spilling out while it lives.\n\n" +
-                    $"{Key}Slay the guardian and the portal will close{End}, and every last creature it summoned will fade back into the dark.\n\n" +
-                    "Watch it well: each blow it readies is foretold. It follows you as it gathers its strength, then commits — " +
-                    "dodge late, and let the strike fall upon empty air.",
+                    $"{Key}Kill the boss to close the portal{End} and remove all its monsters.\n\n" +
+                    "The boss winds up before it attacks. Dodge at the last moment.",
             },
             new TutorialDef.Page
             {
                 trigger = TutorialTrigger.WeakPointRevealed,
-                title = "The Crimson Sigil",
+                title = "Weak Point",
                 body =
-                    $"A {Key}red diamond{End} burns above the guardian. It shows while the beast winds up certain attacks, " +
-                    "and while it stands open after finishing a combo.\n\n" +
-                    $"{Key}Strike it now!{End} Your blow breaks the attack, and the sigil opens into a gauge. " +
-                    "For a few precious breaths the guardian reels, staggered and helpless.\n\n" +
-                    $"Every one of your strikes drains the gauge. Empty it, and your next blow is the {Key}Weak Point Smash{End} — " +
-                    "enough to fell a guardian outright, and to cleave a great share from a giant.\n\n" +
-                    "If the moment passes, the sigil remembers your wounds for a short while. Only your hand can drain it; your allies cannot.",
+                    $"A {Key}red diamond{End} appears above the boss during some attacks and after its combos.\n\n" +
+                    $"{Key}Hit it!{End} This cancels the attack and stuns the boss.\n\n" +
+                    $"Keep hitting to empty the gauge. Your next hit is a {Key}Weak Point Smash{End} for huge damage. " +
+                    "Only your hits count.",
             },
             new TutorialDef.Page
             {
                 trigger = TutorialTrigger.BossDefeated,
-                title = "The Portal Is Sealed",
+                title = "Portal Sealed",
                 body =
-                    $"The guardian falls, and the portal dims to grey. {Key}This camp is yours now{End}, held in the name of the village.\n\n" +
-                    "But the island is not yet saved. Other portals still bleed monsters into the land, and a camp left undefended " +
-                    "can be overrun and torn open once more.\n\n" +
-                    $"Journey across the island, {Key}seal every portal{End}, and break the Deep's grip on these shores for good.",
+                    $"{Key}This camp is yours now.{End} Unguarded camps can be taken back, so stay alert.\n\n" +
+                    $"{Key}Seal every portal{End} to win.",
             },
         };
     }

@@ -177,6 +177,12 @@ namespace Ahoy.Core
         public float cameraCollisionRadius = 0.3f;
         [Tooltip("Degrees per second the camera swings behind him when he raises his guard.")]
         public float cameraRecenterSpeed = 540f;
+        [Tooltip("Degrees per second the camera circles him after he dies (game over).")]
+        public float cameraDeathSpinSpeed = 12f;
+        [Tooltip("Pitch the camera eases to while circling him after he dies, degrees.")]
+        public float cameraDeathPitch = 30f;
+        [Tooltip("How quickly the camera eases to that pitch after he dies. Higher = faster.")]
+        public float cameraDeathPitchSharpness = 2f;
 
         [Header("Enemies — crowd budget (R69–R73)")]
         [Tooltip("Most crowd monsters alive at once. Pools are sized from it and spawns beyond it are refused.")]
@@ -277,5 +283,25 @@ namespace Ahoy.Core
         public float portShipRange = 15f;
         [Tooltip("Seconds after a switch before the next one is accepted.")]
         public float portSwitchCooldown = 1f;
+
+        [Header("Game over — score (R3)")]
+        [Tooltip("Points for each monster Zahim defeats (his KO count).")]
+        public int scorePerMonster = 50;
+        [Tooltip("Points for each boss defeated: land guardians and up, and sunk sea guardians.")]
+        public int scorePerBoss = 500;
+        [Tooltip("Points for each base the village holds when the run ends (the village itself does not count).")]
+        public int scorePerBase = 500;
+        [Tooltip("Points for each quest completed.")]
+        public int scorePerQuest = 100;
+
+        [Header("Game over — screen (R3)")]
+        [Tooltip("How dark the screen gets when Zahim dies, 0..1.")]
+        [Range(0f, 1f)] public float gameOverDarkenAlpha = 0.8f;
+        [Tooltip("Seconds the screen takes to dim.")]
+        public float gameOverDarkenSeconds = 1.5f;
+        [Tooltip("Seconds after death before the menu shows, so the death and the camera spin read first.")]
+        public float gameOverMenuDelay = 2.5f;
+        [Tooltip("Seconds the menu takes to fade in.")]
+        public float gameOverMenuFadeSeconds = 0.5f;
     }
 }
