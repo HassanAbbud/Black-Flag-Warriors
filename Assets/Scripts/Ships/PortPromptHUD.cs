@@ -1,39 +1,55 @@
-using TMPro;
 using UnityEngine;
 using PlayMode = Ahoy.Core.PlayMode;
 
 namespace Ahoy.Ships
 {
     // W8.4: tells the player when a port is close enough to switch between Zahim and the ship (R39).
-    // Reads PlayModeSwitcher.CanSwitch; touches the text only when the prompt or the mode changes.
+    // Drawn in the pirate look from PirateGUI, so it needs no Canvas. Fades in and out.
     public sealed class PortPromptHUD : MonoBehaviour
     {
         [SerializeField] private PlayModeSwitcher switcher;
-        [Tooltip("The panel to show and hide.")]
-        [SerializeField] private GameObject root;
-        [SerializeField] private TMP_Text label;
-        [SerializeField] private string boardText = "[E]  Set sail";
-        [SerializeField] private string landText = "[E]  Disembark";
+        [Tooltip("Optional. Drag a TTF/OTF font here for a custom look.")]
+        [SerializeField] private Font font;
+        [SerializeField] private string keyText = "E";
+        [SerializeField] private string boardText = "Set sail";
+        [SerializeField] private string landText = "Disembark";
+        [SerializeField] private float bottomMargin = 110f;
+        [SerializeField] private float fadeSpeed = 6f;
 
-        private bool shown;
-        private PlayMode shownMode;
-
-        private void Start()
-        {
-            root.SetActive(false);
-        }
+        private float alpha;
+        private string text;
+        private GUIStyle labelStyle;
 
         private void Update()
         {
             bool show = switcher.CanSwitch;
-            PlayMode mode = switcher.Mode;
+            alpha = Mathf.MoveTowards(alpha, show ? 1f : 0f, fadeSpeed * Time.unscaledDeltaTime);
+            if (show) text = switcher.Mode == PlayMode.OnFoot ? boardText : landText;
+        }
 
-            if (show && (!shown || mode != shownMode))
-                label.text = mode == PlayMode.OnFoot ? boardText : landText;
+        private void OnGUI()
+        {
+            if (alpha <= 0.01f || Event.current.type != EventType.Repaint) return;
 
-            if (show != shown) root.SetActive(show);
-            shown = show;
-            shownMode = mode;
+            if (labelStyle == null)
+                labelStyle = PirateGUI.Label(font, TextAnchor.MiddleLeft, FontStyle.Bold, PirateGUI.Parchment);
+
+            float s = Screen.height / 1080f;
+            float w = 250f * s, h = 60f * s;
+            Rect box = new Rect((Screen.width - w) * 0.5f, Screen.height - bottomMargin * s - h, w, h);
+            Rect key = new Rect(box.x + 12f * s, box.y + (h - 38f * s) * 0.5f, 38f * s, 38f * s);
+
+            labelStyle.fontSize = Mathf.RoundToInt(24f * s);
+            GUIStyle keyStyle = PirateGUI.KeyCap;
+            keyStyle.fontSize = Mathf.RoundToInt(22f * s);
+            if (font != null) keyStyle.font = font;
+
+            Color old = GUI.color;
+            GUI.color = new Color(1f, 1f, 1f, alpha);
+            GUI.Box(box, GUIContent.none, PirateGUI.Panel);
+            GUI.Box(key, keyText, keyStyle);
+            GUI.Label(new Rect(key.xMax + 14f * s, box.y, box.xMax - key.xMax - 20f * s, h), text, labelStyle);
+            GUI.color = old;
         }
     }
 }
