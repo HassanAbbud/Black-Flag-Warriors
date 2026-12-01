@@ -14,11 +14,13 @@ namespace Ahoy.Core
 
         [Header("Zahim — locomotion")]
         [Tooltip("Run speed, metres per second.")]
-        public float moveSpeed = 7f;
+        public float moveSpeed = 10f;
         [Tooltip("Sprint speed, metres per second.")]
-        public float sprintSpeed = 10f;
+        public float sprintSpeed = 16f;
         [Tooltip("Seconds of continuous running before he breaks into a sprint on his own (Hyrule Warriors).")]
-        public float autoSprintDelay = 1f;
+        public float autoSprintDelay = 0.5f;
+        [Tooltip("Speeds the run and sprint clips were made for (the blend tree's Speed thresholds). Faster movement plays them faster instead of sliding the feet.")]
+        public Vector2 locomotionClipSpeeds = new Vector2(7f, 10f);
         [Tooltip("Stick deflection (0..1) that counts as running for autoSprintDelay.")]
         public float autoSprintStickThreshold = 0.7f;
         [Tooltip("How fast he turns to face the stick, degrees per second.")]
@@ -166,7 +168,13 @@ namespace Ahoy.Core
         [Tooltip("Degrees per pixel of mouse movement.")]
         public float cameraMouseSensitivity = 0.12f;
         [Tooltip("Degrees per second at full right-stick deflection.")]
-        public float cameraStickSpeed = 180f;
+        public float cameraStickSpeed = 240f;
+        [Tooltip("Right-stick response curve: 1 is linear, higher gives finer control near the centre and full speed at the edge.")]
+        public float cameraStickExponent = 1.6f;
+        [Tooltip("How quickly the camera catches up with him. Higher = tighter; it only smooths the follow, never the look input.")]
+        public float cameraFollowSharpness = 16f;
+        [Tooltip("Radius of the probe that pulls the camera in front of rocks and walls, metres.")]
+        public float cameraCollisionRadius = 0.3f;
         [Tooltip("Degrees per second the camera swings behind him when he raises his guard.")]
         public float cameraRecenterSpeed = 540f;
 
@@ -257,6 +265,10 @@ namespace Ahoy.Core
 
         [Header("Healing Potion")]
         public float potionHealAmount = 50f;
+
+        [Header("Sea (W8.5)")]
+        [Tooltip("How deep Zahim may wade into the sea (a collider on the Water layer), metres.")]
+        public float maxWadeDepth = 0.4f;
 
         [Header("Ports — switching control (R39)")]
         [Tooltip("Zahim must be within this many metres of a port's landing to board.")]

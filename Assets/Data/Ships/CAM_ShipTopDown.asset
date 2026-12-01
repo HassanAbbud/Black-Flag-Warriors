@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54da48d433a3cc04c81af571c2d3d83d, type: 3}
   m_Name: CAM_ShipTopDown
   m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.ShipCameraDef
-  pitch: 30
-  yaw: 0
-  distance: 40
-  lookHeight: 2
-  lookAhead: 15
-  aimUpAngle: 10
+  pitch: 18
+  pitchLimits: {x: 5, y: 60}
+  distance: 26
+  lookHeight: 5
+  lookAhead: 6
+  aimUpAngle: 6
   followSharpness: 6
-  followShipHeading: 0
+  mouseSensitivity: 0.12
+  stickSpeed: 150
+  recenterDelay: 2.5
   yawSharpness: 3
