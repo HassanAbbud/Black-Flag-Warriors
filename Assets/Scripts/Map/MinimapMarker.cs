@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum MarkerType { Player, Ally, Enemy, Neutral, Base, Objective, Boss}
+public enum MarkerType { Player, Ally, Enemy, Neutral, Base, Objective, Boss, Block, Tower, Portal, Dock, PlayerShip, }
 
 public class MinimapMarker : MonoBehaviour
 {

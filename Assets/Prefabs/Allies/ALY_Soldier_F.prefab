@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7431584701404018130}
   - component: {fileID: 8435146458928584734}
+  - component: {fileID: 412286766388718630}
   m_Layer: 0
   m_Name: ALY_Soldier_F
   m_TagString: Untagged
@@ -46,6 +47,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.AllySoldier
   animator: {fileID: 3206625280461649048}
+--- !u!114 &412286766388718630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4018607636792535284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfb745dfc1fb52540a9e57c1f81b3872, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinimapMarker
+  type: 1
+  color: {r: 0.5176471, g: 0.4392157, b: 1, a: 1}
+  clampToEdge: 0
+  rotateWithTarget: 0
 --- !u!1001 &727703539273838032
 PrefabInstance:
   m_ObjectHideFlags: 0
