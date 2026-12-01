@@ -22,6 +22,11 @@ namespace Ahoy.Core
         // A named unit's weak point changed state (unit, new state). Telegraphing and Vulnerable
         // are when the red diamond shows (R20). Bosses are spawned, so nobody can wire to them.
         public static event Action<IUnit, WeakPointState> WeakPointChanged;
+        // Zahim's HP reached 0 (R3). PlayerHealth.Died is the local news; this carries it to
+        // tracks that cannot see Ahoy.Player, such as the game-over screen.
+        public static event Action PlayerDied;
+        // A quest was completed (quest ID). QuestManager.OnQuestCompleted is the local news.
+        public static event Action<string> QuestCompleted;
 
         public static void RaiseUnitKilled(IUnit unit, IUnit killer) => UnitKilled?.Invoke(unit, killer);
         public static void RaiseLocationChanged(int locationId, Faction holder) => LocationChanged?.Invoke(locationId, holder);
@@ -29,6 +34,8 @@ namespace Ahoy.Core
         public static void RaisePortalMeterChanged(int locationId, float meter) => PortalMeterChanged?.Invoke(locationId, meter);
         public static void RaiseBattleEnded(bool won) => BattleEnded?.Invoke(won);
         public static void RaiseWeakPointChanged(IUnit unit, WeakPointState state) => WeakPointChanged?.Invoke(unit, state);
+        public static void RaisePlayerDied() => PlayerDied?.Invoke();
+        public static void RaiseQuestCompleted(string questId) => QuestCompleted?.Invoke(questId);
 
         // The project enters Play Mode without a domain reload, so statics outlive the session.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -40,6 +47,8 @@ namespace Ahoy.Core
             PortalMeterChanged = null;
             BattleEnded = null;
             WeakPointChanged = null;
+            PlayerDied = null;
+            QuestCompleted = null;
         }
     }
 }

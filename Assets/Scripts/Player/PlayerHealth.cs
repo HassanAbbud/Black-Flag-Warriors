@@ -48,6 +48,7 @@ namespace Ahoy.Player
 
             motor.Kill();
             Died?.Invoke();
+            BattleEvents.RaisePlayerDied();   // R3: the game-over screen (Presentation) listens here
         }
 
         // Hearts (red urns) and level-ups. Does nothing once he is dead.

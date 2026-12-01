@@ -14,32 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Ahoy.Presentation::Ahoy.Presentation.TutorialDef
   pages:
   - trigger: 0
-    title: The Tide-Born Awakens
-    body: "The sea has carried you back, Zahim, to an island torn open by the portals of the Deep. Before you raise your blade against them, remember the old ways of war.\n\n<color=#FFD27A><b>Walk the land</b></color> \u2014 W A S D or the Arrow Keys  \xB7  Left Stick\n<color=#FFD27A><b>Swift strike</b></color> \u2014 Left Mouse or J  \xB7  Gamepad X\n<color=#FFD27A><b>Mighty strike</b></color> \u2014 Right Mouse or K  \xB7  Gamepad Y\nWeave mighty strikes into a chain of swift ones, and each link of the chain births a different finishing blow.\n<color=#FFD27A><b>Dodge</b></color> \u2014 Space  \xB7  Gamepad A\nIn the first heartbeat of a roll no claw or blade can touch you. Keep Dodge held as you rise and the roll becomes a sprint.\n\n<color=#FFD27A><b>The wind at your back</b></color> \u2014 run without pause and your stride breaks into a sprint on its own. Halt, and the wind falls still."
+    title: Controls
+    body: "<color=#FFD27A><b>Move</b></color> — WASD / Arrows  \xB7  Left Stick\n<color=#FFD27A><b>Light Attack</b></color> — Left Mouse / J  \xB7  X\n<color=#FFD27A><b>Heavy Attack</b></color> — Right Mouse / K  \xB7  Y\n<color=#FFD27A><b>Dodge</b></color> — Space  \xB7  A\n\nMix heavy attacks into light combos for different finishers.\nYou can't be hit at the start of a dodge. Hold Dodge to sprint.\nKeep running and you sprint automatically."
   - trigger: 0
-    title: The Village's Plea
-    body: 'The village yet stands, but barely. One of its people waits for you among the huts, bearing the island''s plea.
-
-
-      <color=#FFD27A><b>Walk up to the villager</b></color> to hear their call and take up the quest. Its charge will be carved upon the quest scroll at the edge of your sight.'
+    title: Get Your Quest
+    body: "<color=#FFD27A><b>Walk up to the villager</b></color> to get your quest. It shows on the quest scroll on screen."
   - trigger: 1
-    title: Wounds in the World
-    body: "Swirling portals scar this island. Each lies quiet until you draw near \u2014 then it wakes, and the spawn of the Deep pours forth, again and again, for as long as it stays open.\n\nYou do not stand alone. The village sends its warriors marching from the lands it holds, to clash with the horde beside you.\n\nEvery monster born of a portal that you fell <color=#FFD27A><b>fills that portal's meter</b></color>. When the meter is full, the portal's <color=#FFD27A><b>guardian</b></color> tears its way into the world."
+    title: Portals
+    body: "Portals wake up when you get close and keep spawning monsters. Village warriors come to help you.\n\nKill a portal's monsters to <color=#FFD27A><b>fill its meter</b></color>. When it's full, a <color=#FFD27A><b>boss</b></color> appears."
   - trigger: 2
-    title: The Guardian Rises
-    body: "The portal shudders, and its guardian steps through. Its kin will keep spilling out while it lives.\n\n<color=#FFD27A><b>Slay the guardian and the portal will close</b></color>, and every last creature it summoned will fade back into the dark.\n\nWatch it well: each blow it readies is foretold. It follows you as it gathers its strength, then commits \u2014 dodge late, and let the strike fall upon empty air."
+    title: Boss
+    body: "<color=#FFD27A><b>Kill the boss to close the portal</b></color> and remove all its monsters.\n\nThe boss winds up before it attacks. Dodge at the last moment."
   - trigger: 3
-    title: The Crimson Sigil
-    body: "A <color=#FFD27A><b>red diamond</b></color> burns above the guardian. It shows while the beast winds up certain attacks, and while it stands open after finishing a combo.\n\n<color=#FFD27A><b>Strike it now!</b></color> Your blow breaks the attack, and the sigil opens into a gauge. For a few precious breaths the guardian reels, staggered and helpless.\n\nEvery one of your strikes drains the gauge. Empty it, and your next blow is the <color=#FFD27A><b>Weak Point Smash</b></color> \u2014 enough to fell a guardian outright, and to cleave a great share from a giant.\n\nIf the moment passes, the sigil remembers your wounds for a short while. Only your hand can drain it; your allies cannot."
+    title: Weak Point
+    body: "A <color=#FFD27A><b>red diamond</b></color> appears above the boss during some attacks and after its combos.\n\n<color=#FFD27A><b>Hit it!</b></color> This cancels the attack and stuns the boss.\n\nKeep hitting to empty the gauge. Your next hit is a <color=#FFD27A><b>Weak Point Smash</b></color> for huge damage. Only your hits count."
   - trigger: 4
-    title: The Portal Is Sealed
-    body: 'The guardian falls, and the portal dims to grey. <color=#FFD27A><b>This camp is yours now</b></color>, held in the name of the village.
-
-
-      But the island is not yet saved. Other portals still bleed monsters into the land, and a camp left undefended can be overrun and torn open once more.
-
-
-      Journey across the island, <color=#FFD27A><b>seal every portal</b></color>, and break the Deep''s grip on these shores for good.'
+    title: Portal Sealed
+    body: "<color=#FFD27A><b>This camp is yours now.</b></color> Unguarded camps can be taken back, so stay alert.\n\n<color=#FFD27A><b>Seal every portal</b></color> to win."
   continuePrompt: Press any button to continue
   minShowSeconds: 0.6
   fadeInSeconds: 0.25

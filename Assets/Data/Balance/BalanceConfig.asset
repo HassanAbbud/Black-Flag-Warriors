@@ -83,6 +83,9 @@ MonoBehaviour:
   cameraFollowSharpness: 16
   cameraCollisionRadius: 0.3
   cameraRecenterSpeed: 540
+  cameraDeathSpinSpeed: 12
+  cameraDeathPitch: 30
+  cameraDeathPitchSharpness: 2
   crowdCapacity: 300
   crowdFullSimRadius: 40
   crowdFarTickInterval: 3
@@ -129,3 +132,11 @@ MonoBehaviour:
   portZahimRange: 3
   portShipRange: 15
   portSwitchCooldown: 1
+  scorePerMonster: 50
+  scorePerBoss: 500
+  scorePerBase: 500
+  scorePerQuest: 100
+  gameOverDarkenAlpha: 0.8
+  gameOverDarkenSeconds: 1.5
+  gameOverMenuDelay: 2.5
+  gameOverMenuFadeSeconds: 0.5

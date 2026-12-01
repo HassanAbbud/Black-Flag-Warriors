@@ -48,6 +48,7 @@ public class QuestManager : MonoBehaviour
             {
                 q.completed = true;
                 OnQuestCompleted?.Invoke(q);
+                BattleEvents.RaiseQuestCompleted(q.data.questId);   // score on the game-over screen
             }
         }
     }
