@@ -2,10 +2,10 @@ using UnityEngine;
 
 namespace Ahoy.Ships
 {
-    // Shows where the cannon is aimed: keeps an arrow beside the ship, pointing at the mouse.
+    // Shows where the cannon is aimed: keeps an arrow beside the ship, pointing where the camera looks.
     // Sits on the ship root. Whatever rotation the arrow has in the prefab, relative to the ship
     // (e.g. X 90 to lay a sprite flat, Z to turn its tip toward the bow), is kept as its rest pose;
-    // the script only adds the turn toward the mouse. Set it up so the tip points at the bow.
+    // the script only adds the turn toward the aim. Set it up so the tip points at the bow.
     // It is placed in world space so it does not spin with the hull, and is hidden while sunk.
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerShipController))]
@@ -48,7 +48,7 @@ namespace Ahoy.Ships
                 arrow.gameObject.SetActive(false);
         }
 
-        // LateUpdate: after the ship has moved and the cannon has read the mouse this frame.
+        // LateUpdate: after the ship has moved and the cannon has aimed this frame.
         private void LateUpdate()
         {
             if (arrow == null || cannon == null || !ship.IsAlive)

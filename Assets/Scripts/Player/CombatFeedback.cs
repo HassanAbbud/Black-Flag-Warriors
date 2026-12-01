@@ -18,6 +18,7 @@ namespace Ahoy.Player
         [SerializeField] VfxPool lightHit;
         [SerializeField] VfxPool heavyHit;
         [SerializeField] VfxPool block;
+        [SerializeField] VfxPool slash;   // the blade's arc on every swing
 
         [Tooltip("Where block sparks appear, in Zahim's local space (metres).")]
         [SerializeField] Vector3 shieldOffset = new Vector3(0f, 1.2f, 0.5f);
@@ -25,6 +26,7 @@ namespace Ahoy.Player
         void OnEnable()
         {
             attack.Hit += OnHit;
+            attack.Swung += OnSwung;
             health.Damaged += OnDamaged;
             health.Blocked += OnBlocked;
         }
@@ -32,6 +34,7 @@ namespace Ahoy.Player
         void OnDisable()
         {
             attack.Hit -= OnHit;
+            attack.Swung -= OnSwung;
             health.Damaged -= OnDamaged;
             health.Blocked -= OnBlocked;
         }
@@ -48,6 +51,10 @@ namespace Ahoy.Player
             // One shake per swing beat, not one per scuttler.
             if (hit.Hitstopped) shake.AddTrauma(hit.Attack.shakeTrauma);
         }
+
+        // An arc around Zahim at the swing's height, facing the way he swings.
+        void OnSwung(AttackDef swing) =>
+            slash.Play(transform.position + Vector3.up * swing.hitboxCenter.y, transform.rotation);
 
         void OnDamaged(Vector3 origin)
         {

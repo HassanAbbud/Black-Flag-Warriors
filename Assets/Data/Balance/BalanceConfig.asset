@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: BalanceConfig
   m_EditorClassIdentifier: Ahoy.Core::Ahoy.Core.BalanceConfig
   playerHealth: 1000
-  moveSpeed: 7
-  sprintSpeed: 10
-  autoSprintDelay: 1
+  moveSpeed: 10
+  sprintSpeed: 16
+  autoSprintDelay: 0.5
+  locomotionClipSpeeds: {x: 7, y: 10}
   autoSprintStickThreshold: 0.7
   turnSpeed: 900
   speedDampSeconds: 0.08
@@ -77,11 +78,18 @@ MonoBehaviour:
   cameraDefaultPitch: 15
   cameraPitchLimits: {x: -20, y: 60}
   cameraMouseSensitivity: 0.12
-  cameraStickSpeed: 180
+  cameraStickSpeed: 240
+  cameraStickExponent: 1.6
+  cameraFollowSharpness: 16
+  cameraCollisionRadius: 0.3
   cameraRecenterSpeed: 540
   crowdCapacity: 300
   crowdFullSimRadius: 40
   crowdFarTickInterval: 3
+  crowdShadowRadius: 25
+  crowdLowSkinRadius: 60
+  crowdHalfAnimRadius: 30
+  crowdMaxGroundAboveTerrain: 1.5
   groundMask:
     serializedVersion: 2
     m_Bits: 1
@@ -117,3 +125,7 @@ MonoBehaviour:
   lockOnPitch: 15
   lockOnTargetHeight: 1
   potionHealAmount: 50
+  maxWadeDepth: 0.4
+  portZahimRange: 3
+  portShipRange: 15
+  portSwitchCooldown: 1

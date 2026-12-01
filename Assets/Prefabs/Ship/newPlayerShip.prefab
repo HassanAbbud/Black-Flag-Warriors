@@ -453,19 +453,7 @@ MonoBehaviour:
     m_ActionId: 4f407a59-8e1f-404f-a966-e875d0e2e33e
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 697649540055346460}
-        m_TargetAssemblyTypeName: Ahoy.Ships.PlayerShipController, Assembly-CSharp
-        m_MethodName: OnAim
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
     m_ActionId: a4e9f2c1-7b3d-4e6a-8f5c-2d1b0a9e8c7f
     m_ActionName: 'Player/Aim[/Mouse/position]'
   m_NeverAutoSwitchControlSchemes: 0
@@ -494,7 +482,6 @@ MonoBehaviour:
   shipBullet: {fileID: 1171815924502273452, guid: 4f92807484b403b459c8c5b6395bec57, type: 3}
   def: {fileID: 11400000, guid: 3fde54ca0874f444a84e604739c85dfe, type: 2}
   cannon: {fileID: 0}
-  view: {fileID: 0}
   playerAttackInherited: 100
 --- !u!136 &6354379814097729731
 CapsuleCollider:

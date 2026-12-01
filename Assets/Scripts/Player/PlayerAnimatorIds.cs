@@ -7,6 +7,7 @@ namespace Ahoy.Player
     static class PlayerAnimatorIds
     {
         public static readonly int Speed = Animator.StringToHash("Speed");
+        public static readonly int MoveRate = Animator.StringToHash("MoveRate");   // Locomotion playback speed
         public static readonly int AttackSpeed = Animator.StringToHash("AttackSpeed");
         public static readonly int DodgeSpeed = Animator.StringToHash("DodgeSpeed");
 

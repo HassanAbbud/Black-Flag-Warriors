@@ -86,7 +86,7 @@ namespace Ahoy.Player
             SetState(MotorState.Attacking);
             attackInvulnerable = attack.invulnerable;
             sprintLatched = false;
-            animator.SetFloat(PlayerAnimatorIds.Speed, 0f);
+            SetLocomotionSpeed(0f, 0f);
             BeginTravel(transform.forward, attack.lungeDistance, attack.lungeSeconds);
         }
 
@@ -210,7 +210,65 @@ namespace Ahoy.Player
                 ? balance.groundedStickSpeed
                 : verticalSpeed + balance.gravity * dt;
 
-            controller.Move((horizontal + Vector3.up * verticalSpeed) * dt);
+            controller.Move((KeepOnLand(horizontal) + Vector3.up * verticalSpeed) * dt);
+        }
+
+        // W8.5: no walking out into the sea. A move is kept unless the water a step ahead is deeper
+        // than he may wade, or it climbs toward higher ground so he can always get back out.
+        // Otherwise each axis is tried alone, so he slides along the shore. Scenes without a
+        // collider on the Water layer have no sea, so nothing is blocked there.
+        Vector3 KeepOnLand(Vector3 velocity)
+        {
+            if (velocity.sqrMagnitude < 0.0001f) return velocity;
+            if (CanStep(velocity)) return velocity;
+            Vector3 alongX = new Vector3(velocity.x, 0f, 0f), alongZ = new Vector3(0f, 0f, velocity.z);
+            if (CanStep(alongX)) return alongX;
+            if (CanStep(alongZ)) return alongZ;
+            return Vector3.zero;
+        }
+
+        bool CanStep(Vector3 velocity)
+        {
+            if (velocity.sqrMagnitude < 0.0001f) return false;
+            Vector3 ahead = transform.position + velocity.normalized * (controller.radius + LandProbeReach);
+            Vector3 top = ahead + Vector3.up * ProbeHeight;
+            float groundAhead = Cast(top, groundMask);
+            float sea = Cast(top, waterMask);
+            if (sea - groundAhead <= balance.maxWadeDepth) return true;
+            // From inside his own collider, so it is not counted as ground.
+            return groundAhead > Cast(transform.position + Vector3.up * 0.5f, groundMask) + 0.01f;
+        }
+
+        const float LandProbeReach = 0.4f;   // metres past his collider the ground is checked
+        const float ProbeHeight = 1.5f;      // the probe starts this far up, so it lands on docks and ledges, not roofs
+
+        // Height of the first surface below a point on those layers; a thin sphere, not a ray,
+        // so it never slips through the seam between two planks.
+        static float Cast(Vector3 from, int mask)
+        {
+            return Physics.SphereCast(from, 0.15f, Vector3.down, out RaycastHit hit, 20f, mask, QueryTriggerInteraction.Ignore)
+                ? hit.point.y
+                : float.NegativeInfinity;
+        }
+
+        int groundMask;   // terrain, docks, decks: never the sea or a ship
+        int waterMask;
+
+        void Awake()
+        {
+            waterMask = LayerMask.GetMask("Water");
+            groundMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Water", "Player", "Ignore Raycast", "Monster");
+        }
+
+        // Faster than the clips were made for: map the speed onto the blend tree and play it faster.
+        void SetLocomotionSpeed(float speed, float damp)
+        {
+            Vector2 clip = balance.locomotionClipSpeeds;
+            float animated = speed <= balance.moveSpeed
+                ? speed * clip.x / balance.moveSpeed
+                : clip.x + (speed - balance.moveSpeed) * (clip.y - clip.x) / Mathf.Max(0.01f, balance.sprintSpeed - balance.moveSpeed);
+            animator.SetFloat(PlayerAnimatorIds.Speed, animated, damp, Time.deltaTime);
+            animator.SetFloat(PlayerAnimatorIds.MoveRate, animated > 0.1f ? speed / animated : 1f);
         }
 
         // The single place state changes; breakpoint here.
@@ -249,7 +307,7 @@ namespace Ahoy.Player
                     transform.rotation, Quaternion.LookRotation(direction), balance.turnSpeed * dt);
             }
 
-            animator.SetFloat(PlayerAnimatorIds.Speed, speed, balance.speedDampSeconds, dt);
+            SetLocomotionSpeed(speed, balance.speedDampSeconds);
             return direction * speed;
         }
 
@@ -268,7 +326,7 @@ namespace Ahoy.Player
 
             Vector3 direction = CameraRelative(moveInput);
             float speed = balance.guardMoveSpeed * direction.magnitude;
-            animator.SetFloat(PlayerAnimatorIds.Speed, speed, balance.speedDampSeconds, dt);
+            SetLocomotionSpeed(speed, balance.speedDampSeconds);
             return direction * balance.guardMoveSpeed;
         }
 
