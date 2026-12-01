@@ -484,7 +484,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.PortPromptHUD
   switcher: {fileID: 1067617}
-  font: {fileID: 0}
+  font: {fileID: 12800000, guid: 9855894eb15e2b5458ab60e8d11b5ff6, type: 3}
   keyText: E
   boardText: Set sail
   landText: Disembark
@@ -114035,8 +114035,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 877d581504ed87c4192b7f76af19832b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestHUD
-  font: {fileID: 0}
-  width: 280
+  font: {fileID: 12800000, guid: 9855894eb15e2b5458ab60e8d11b5ff6, type: 3}
+  width: 340
   margin: 15
   minimapHeight: 470
 --- !u!114 &706796820
