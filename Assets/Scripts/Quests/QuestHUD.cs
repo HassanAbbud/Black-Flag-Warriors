@@ -1,63 +1,80 @@
 using UnityEngine;
 
+// W8.4: shows only the next mission, one at a time. Pirate look from PirateGUI.
 public class QuestHUD : MonoBehaviour
 {
-    [SerializeField] private float width = 280f;
+    [Tooltip("Optional. Drag a TTF/OTF font here for a custom look.")]
+    [SerializeField] private Font font;
+    [SerializeField] private float width = 300f;
     [SerializeField] private float margin = 15f;
-    [SerializeField] private float lineHeight = 22f;
     [SerializeField] private int minimapHeight = 450;
-    
 
-    private GUIStyle titleStyle, questStyle, doneStyle;
+    private GUIStyle headerStyle, titleStyle, detailStyle, countStyle;
+    private QuestProgress shown;
+    private int shownCurrent = -1;
+    private string detailText, countText;   // rebuilt only when the quest or its count changes
 
     private void InitStyles()
     {
-        if (titleStyle != null) return;   
-
-        titleStyle = new GUIStyle(GUI.skin.label)
-        {
-            fontSize = 18,
-            fontStyle = FontStyle.Bold,
-            normal = { textColor = Color.yellow }
-        };
-        questStyle = new GUIStyle(GUI.skin.label)
-        {
-            fontSize = 15,
-            wordWrap = true,
-            normal = { textColor = Color.white }
-        };
-        doneStyle = new GUIStyle(questStyle)
-        {
-            normal = { textColor = Color.green }
-        };
+        if (headerStyle != null) return;
+        headerStyle = PirateGUI.Label(font, TextAnchor.MiddleLeft, FontStyle.Bold, PirateGUI.Gold);
+        titleStyle = PirateGUI.Label(font, TextAnchor.MiddleLeft, FontStyle.Bold, PirateGUI.Parchment);
+        detailStyle = PirateGUI.Label(font, TextAnchor.MiddleLeft, FontStyle.Normal, PirateGUI.ParchmentDim);
+        countStyle = PirateGUI.Label(font, TextAnchor.MiddleRight, FontStyle.Bold, PirateGUI.Gold);
     }
 
     private void OnGUI()
     {
+        if (Event.current.type != EventType.Repaint) return;
+
         var qm = QuestManager.Instance;
-        if (qm == null || qm.ActiveQuests.Count == 0) return;
+        if (qm == null) return;
+
+        // The first quest not yet completed is the next mission.
+        QuestProgress next = null;
+        var list = qm.ActiveQuests;
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i].completed) continue;
+            next = list[i];
+            break;
+        }
+        if (next == null) return;
 
         InitStyles();
 
-        // everytask takes 2 lines, so the height is calculated as follows
-        float height = 40f + qm.ActiveQuests.Count * lineHeight * 2.2f;
-        Rect window = new Rect(Screen.width - width - margin, minimapHeight + margin, width, height);
-
-        GUI.Box(window, GUIContent.none);   
-
-        GUILayout.BeginArea(new Rect(window.x + 10, window.y + 8, window.width - 20, window.height - 16));
-        GUILayout.Label("Quest", titleStyle);
-
-        foreach (var q in qm.ActiveQuests)
+        int required = Mathf.Max(1, next.data.requiredAmount);
+        if (next != shown || next.current != shownCurrent)
         {
-            var style = q.completed ? doneStyle : questStyle;
-            GUILayout.Label(q.data.title, style);
-
-            string progress = q.completed
-                ? "  Completed"
-                : $"  {q.data.description}  {q.current}/{q.data.requiredAmount}";
-            GUILayout.Label(progress, style);
+            shown = next;
+            shownCurrent = next.current;
+            detailText = next.data.description;
+            countText = $"{next.current}/{required}";
         }
-        GUILayout.EndArea();
+
+        float s = Screen.height / 1080f;
+        float w = width * s, h = 112f * s, pad = 16f * s;
+        Rect box = new Rect(Screen.width - w - margin, minimapHeight + margin, w, h);
+        float x = box.x + pad, inner = box.width - pad * 2f;
+
+        headerStyle.fontSize = Mathf.RoundToInt(13f * s);
+        titleStyle.fontSize = Mathf.RoundToInt(20f * s);
+        detailStyle.fontSize = Mathf.RoundToInt(14f * s);
+        countStyle.fontSize = Mathf.RoundToInt(15f * s);
+
+        GUI.Box(box, GUIContent.none, PirateGUI.Panel);
+
+        GUI.Label(new Rect(x, box.y + 9f * s, inner, 20f * s), "NEXT MISSION", headerStyle);
+        PirateGUI.Fill(new Rect(x, box.y + 32f * s, inner, 1.5f * s), new Color(1f, 1f, 1f, 0.45f) * PirateGUI.Gold);
+        GUI.Label(new Rect(x, box.y + 38f * s, inner, 26f * s), next.data.title, titleStyle);
+
+        // progress bar
+        Rect bar = new Rect(x, box.y + 70f * s, inner, 8f * s);
+        PirateGUI.Fill(bar, new Color(0f, 0f, 0f, 0.5f));
+        bar.width = inner * Mathf.Clamp01(next.current / (float)required);
+        PirateGUI.Fill(bar, PirateGUI.Gold);
+
+        GUI.Label(new Rect(x, box.y + 82f * s, inner - 60f * s, 22f * s), detailText, detailStyle);
+        GUI.Label(new Rect(x + inner - 60f * s, box.y + 82f * s, 60f * s, 22f * s), countText, countStyle);
     }
 }
