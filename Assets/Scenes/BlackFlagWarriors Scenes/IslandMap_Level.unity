@@ -47151,7 +47151,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5133171474917059430, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 908960998}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5509979248307810780, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
       insertIndex: -1
@@ -47198,7 +47201,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d05426ac35020714a9028b0a72469435, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombPlacer
-  placeKey: 98
+  explosion: {fileID: 908960997}
+  placeAction:
+    m_Name: PlaceBomb
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 9ee6ddc9-4305-4efc-baac-6d3326e8e9b2
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!114 &291934821 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3691289164508467937, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
@@ -147315,6 +147328,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 336350499698991150, guid: 6117edfabfc34861a5f11525a3dd6716, type: 3}
   m_PrefabInstance: {fileID: 908414908}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &908960996
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 908960998}
+  - component: {fileID: 908960997}
+  m_Layer: 0
+  m_Name: VFX Pool VFX_Explosion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &908960997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908960996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c266a05c09fc4c3f8060d2025d06c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Feel::Ahoy.Feel.VfxPool
+  balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
+  prefab: {fileID: 3940837371951253402, guid: 438bedbe5f9fe426da8494e62545419a, type: 3}
+--- !u!4 &908960998
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908960996}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 291934785}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &909263405
 PrefabInstance:
   m_ObjectHideFlags: 0

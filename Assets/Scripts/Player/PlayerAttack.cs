@@ -66,6 +66,7 @@ namespace Ahoy.Player
 
         // Raised for every connection, after the damage is dealt.
         public event Action<HitReport> Hit;
+        public event Action<AttackDef> Swung;   // the blade starts moving: the hitbox opens
 
         void OnEnable() => motor.StateChanged += OnMotorStateChanged;
         void OnDisable() => motor.StateChanged -= OnMotorStateChanged;
@@ -92,6 +93,7 @@ namespace Ahoy.Player
             if (!FiredByCurrent(e)) return;
             hitboxOpen = true;
             ClearVictims();
+            Swung?.Invoke(current);
         }
 
         // The swing is over once it can be cancelled, so the hitbox closes here.

@@ -1,9 +1,13 @@
 
+using Ahoy.Feel;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class BombPlacer : MonoBehaviour
 {
+    [Tooltip("The explosion effect each bomb plays when it goes off.")]
+    [SerializeField] private VfxPool explosion;
+
     [SerializeField]
     private InputAction placeAction = new InputAction(
         "PlaceBomb", InputActionType.Button);
@@ -28,7 +32,7 @@ public class BombPlacer : MonoBehaviour
 
     private void OnPlace(InputAction.CallbackContext ctx)
     {
-        Bomb.Spawn(transform.position + transform.forward * 1.5f + Vector3.up * 0.5f);
+        Bomb.Spawn(transform.position + transform.forward * 1.5f + Vector3.up * 0.5f, explosion);
     }
 }
 
