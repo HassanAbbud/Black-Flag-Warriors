@@ -190485,7 +190485,7 @@ MonoBehaviour:
   type: 11
   color: {r: 0.2941177, g: 0, b: 0.509804, a: 1}
   clampToEdge: 0
-  rotateWithTarget: 0
+  rotateWithTarget: 1
 --- !u!1001 &1192797182
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -207991,6 +207991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinimapController
   player: {fileID: 291934785}
+  playerShip: {fileID: 1190751613}
   mapWindow: {fileID: 1888538631}
   mapContent: {fileID: 1450639394}
   layerRoots:
@@ -208066,6 +208067,7 @@ MonoBehaviour:
   smallMargin: {x: 20, y: 20}
   smallRadius: 60
   edgePadding: 12
+  switchGlideTime: 0.4
   bigMapKey: 109
   bigMapScreenFraction: 0.92
   transitionTime: 0.25
@@ -343066,7 +343068,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 277861834122518359, guid: bdae10cb7446b422f888574026229096, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -547
+      value: -617.5
       objectReference: {fileID: 0}
     - target: {fileID: 320378131669367877, guid: bdae10cb7446b422f888574026229096, type: 3}
       propertyPath: m_overflowMode

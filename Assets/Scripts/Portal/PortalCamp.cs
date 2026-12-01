@@ -67,6 +67,10 @@ namespace Ahoy.Portal
         [Tooltip("Current phase. Change it in Play mode to jump straight to a phase; it runs that phase's entry.")]
         [SerializeField] PortalPhase phase = PortalPhase.Open;
 
+        [Header("Minimap")]
+        [Tooltip("The minimap marker for this portal.")]
+        [SerializeField] MinimapMarker minimapMarker;
+
         readonly List<Minion> alive = new List<Minion>();
         readonly RaycastHit[] groundHits = new RaycastHit[GroundHitCapacity];
         PortalPhase enteredPhase = PortalPhase.Open;
@@ -113,12 +117,27 @@ namespace Ahoy.Portal
         {
             if (monsters != null) monsters.UnitDied += OnCrowdDied;
             BattleEvents.LocationChanged += OnLocationChanged;
+
+
+
+            // Get the portal's minimap marker
+            if (gameObject.TryGetComponent(out minimapMarker))
+            {
+                minimapMarker = gameObject.GetComponent<MinimapMarker>();
+                Sealed += ChangeMiniMapColor;
+            }
+
         }
 
         void OnDisable()
         {
             if (monsters != null) monsters.UnitDied -= OnCrowdDied;
             BattleEvents.LocationChanged -= OnLocationChanged;
+
+            if (minimapMarker != null)
+            {
+                Sealed -= ChangeMiniMapColor;
+            }
         }
 
         void Start()
@@ -126,6 +145,13 @@ namespace Ahoy.Portal
             // Tell the simulation a real camp holds this location, and where it starts.
             BattleEvents.RaisePortalPhaseChanged(locationId, phase);
             BattleEvents.RaisePortalMeterChanged(locationId, Progress);
+
+        }
+
+        // Change the minimap marker color to grey when the portal is sealed
+        private void ChangeMiniMapColor()
+        {
+            minimapMarker.color = Color.grey;
         }
 
         // Undefended, the sealed portal was cracked back open by the portals still open.

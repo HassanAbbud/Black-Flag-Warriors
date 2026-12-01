@@ -16,7 +16,8 @@ public class MinimapController : MonoBehaviour
     }
 
     [Header("References")]
-    public Transform player;
+    public Transform player;               // on-foot character
+    public Transform playerShip;           // ship mode: the view follows the ship while the player is disabled
     public RectTransform mapWindow;        // the object that has RectMask2D (its layout is driven by this script)
     public RectTransform mapContent;       // RawImage that shows the 2D map image
     public RectTransform[] layerRoots;     // three layers: Low / Mid / High
@@ -35,8 +36,9 @@ public class MinimapController : MonoBehaviour
     public Vector2 smallMargin = new Vector2(20f, 20f);   // distance from the screen corner
 
     [Header("Small Map View")]
-    public float smallRadius = 100f;       // view radius around the player (meters)
+    public float smallRadius = 100f;       // view radius around the followed target (meters)
     public float edgePadding = 12f;        // pixel padding when snapping to edges
+    public float switchGlideTime = 0.4f;   // (new) seconds the view glides when switching between player and ship
 
     [Header("Big Map")]
     public KeyCode bigMapKey = KeyCode.M;
@@ -59,6 +61,12 @@ public class MinimapController : MonoBehaviour
     float bigBlend;        // 0 = small map, 1 = big map (linear progress)
     float viewRadius;
     Vector2 focus;         // world XZ shown at the window center
+
+    // (new) Follow state
+    Transform followTarget;   // the transform the small map currently follows
+    Vector2 followPos;        // world XZ the view is centered on (before the big map blend)
+    Vector2 followFrom;       // where the glide started
+    float followT = 1f;       // glide progress, 1 = arrived
 
     // Per-frame values shared by the map and the icons
     float halfSize;        // half of the window width in pixels
@@ -102,13 +110,14 @@ public class MinimapController : MonoBehaviour
         switch (t)
         {
             case MarkerType.Player: s.size = 60f; s.layer = 2; break;
+            case MarkerType.PlayerShip: s.size = 60f; s.layer = 2; break;   // (new) the ship replaces the player icon, keep it on top
             case MarkerType.Ally: s.size = 10f; s.layer = 0; break;
             case MarkerType.Enemy: s.size = 10f; s.layer = 0; s.showInBigMap = false; break;
             case MarkerType.Boss: s.size = 30f; s.layer = 1; s.showInBigMap = false; break;
             case MarkerType.Neutral: s.size = 20f; s.layer = 1; break;
             case MarkerType.Base: s.size = 30f; s.layer = 1; break;
             case MarkerType.Objective: s.size = 30f; s.layer = 1; break;
-            default: s.size = 60f; s.layer = 1; break;   // Block, Tower, Portal, Dock, Ship
+            default: s.size = 60f; s.layer = 1; break;   // Block, Tower, Portal, Dock
         }
         return s;
     }
@@ -142,6 +151,10 @@ public class MinimapController : MonoBehaviour
         if (mapWindow == null) { Debug.LogError("[Minimap] Map Window is not assigned", this); ok = false; }
         if (mapContent == null) { Debug.LogError("[Minimap] Map Content is not assigned", this); ok = false; }
         if (iconPrefab == null) { Debug.LogError("[Minimap] Icon Prefab is not assigned", this); ok = false; }
+
+        // (new) The ship is optional, but ship mode cannot be followed without it
+        if (playerShip == null)
+            Debug.LogWarning("[Minimap] Player Ship is not assigned, the view will not follow the ship in ship mode", this);
 
         // Layer roots: exactly the three layers Low / Mid / High
         if (layerRoots == null || layerRoots.Length < 3)
@@ -231,6 +244,11 @@ public class MinimapController : MonoBehaviour
         mapContent.sizeDelta = Vector2.one * worldSize;
         mapContent.localRotation = Quaternion.identity;   // the map never rotates
 
+        // (new) Start on the first available target without any glide
+        followTarget = null;
+        followT = 1f;
+        UpdateFollow();
+
         // Always start as the small map
         isBig = false;
         bigBlend = 0f;
@@ -259,16 +277,50 @@ public class MinimapController : MonoBehaviour
         float e = Mathf.SmoothStep(0f, 1f, bigBlend);   // eased progress
 
         UpdateWindowLayout(e);
+        UpdateFollow();   // (new) decide whether the player or the ship is followed
 
         // Zoom (geometric interpolation feels even) and focus point
         viewRadius = smallRadius * Mathf.Pow(BigRadius / smallRadius, e);
-        focus = Vector2.Lerp(new Vector2(player.position.x, player.position.z), worldCenter, e);
+        focus = Vector2.Lerp(followPos, worldCenter, e);   // (new) uses followPos instead of the player position
         iconScale = Mathf.Lerp(1f, bigMapIconScale, e);
 
         pixelsPerMeter = halfSize / viewRadius;
 
         UpdateMapContent();   // the map and the icons use the same WorldToWindow math
         UpdateIcons();
+    }
+
+    // ---------- Follow target (new) ----------
+    // On foot: follow the player. While the player is disabled (ship mode): follow the ship.
+    // If neither is active (for example during the switch), keep the current target.
+    Transform ChooseTarget()
+    {
+        if (player != null && player.gameObject.activeInHierarchy) return player;
+        if (playerShip != null && playerShip.gameObject.activeInHierarchy) return playerShip;
+        return followTarget;
+    }
+
+    void UpdateFollow()
+    {
+        Transform want = ChooseTarget();
+
+        // The target changed: glide from where the view currently is
+        if (want != null && want != followTarget)
+        {
+            followFrom = followPos;
+            followT = (followTarget == null) ? 1f : 0f;   // no glide for the very first target
+            followTarget = want;
+        }
+
+        if (followTarget == null) return;   // nothing to follow yet (or it was destroyed)
+
+        Vector2 targetPos = new Vector2(followTarget.position.x, followTarget.position.z);
+        followT = Mathf.MoveTowards(followT, 1f, Time.unscaledDeltaTime / Mathf.Max(0.01f, switchGlideTime));
+
+        // Exactly on the target once the glide is over, so normal following has no lag
+        followPos = followT >= 1f
+            ? targetPos
+            : Vector2.Lerp(followFrom, targetPos, Mathf.SmoothStep(0f, 1f, followT));
     }
 
     // ---------- Big map ----------
@@ -371,7 +423,7 @@ public class MinimapController : MonoBehaviour
             rt.anchoredPosition = p;
             rt.sizeDelta = Vector2.one * (style.size * iconScale);
 
-            // Only icons that follow the target's facing (the player arrow) rotate.
+            // Only icons that follow the target's facing (the player arrow, the ship) rotate.
             // The sprite should point up (north) at zero rotation.
             if (m.rotateWithTarget)
                 rt.localRotation = Quaternion.Euler(0, 0, -m.transform.eulerAngles.y);
@@ -392,14 +444,12 @@ public class MinimapController : MonoBehaviour
 
     void Release(MinimapMarker m)
     {
-        if (m == null || !active.TryGetValue(m, out var icon)) return;
+        if (!active.TryGetValue(m, out var icon)) return;
         icon.gameObject.SetActive(false);
         pool.Push(icon);
         active.Remove(m);
     }
 }
-
-
 
 
 
