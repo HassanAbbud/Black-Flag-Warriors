@@ -10,4 +10,7 @@ public class QuestData : ScriptableObject
 
     public Faction targetFaction;     
     public int requiredAmount; 
+
+    [Tooltip("W8.2: if set, the quest is won when this location falls to the village; Target Faction and Required Amount are then ignored.")]
+    public int locationId;
 }

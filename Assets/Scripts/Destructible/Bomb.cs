@@ -1,4 +1,5 @@
 using System.Collections;
+using Ahoy.Core;
 using Ahoy.Feel;
 using UnityEngine;
 
@@ -57,6 +58,10 @@ public class Bomb : MonoBehaviour
             DestructibleRocks rocks = hit.GetComponentInParent<DestructibleRocks>();
             if (rocks != null)
                 rocks.Explode(pos, explosionRadius);
+
+            ToolWall wall = hit.GetComponentInParent<ToolWall>();
+            if (wall != null && wall.Tool == ToolType.Bomb)
+                wall.Break();
 
             Rigidbody rb = hit.attachedRigidbody;
             if (rb != null)

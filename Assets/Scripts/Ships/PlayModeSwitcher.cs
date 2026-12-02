@@ -111,7 +111,7 @@ namespace Ahoy.Ships
             {
                 Port port = ports[i];
                 Transform anchor = atSea ? port.Berth : port.Landing;
-                if (anchor == null) continue;
+                if (anchor == null || !port.Open) continue;
                 Vector3 d = anchor.position - from;
                 d.y = 0f;
                 float sqr = d.sqrMagnitude;

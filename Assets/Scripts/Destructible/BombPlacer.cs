@@ -1,4 +1,5 @@
 
+using Ahoy.Core;
 using Ahoy.Feel;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -32,6 +33,7 @@ public class BombPlacer : MonoBehaviour
 
     private void OnPlace(InputAction.CallbackContext ctx)
     {
+        if (!ToolUnlocks.Has(ToolType.Bomb)) return;   // W8.2: the elder's reward for mission 4
         Bomb.Spawn(transform.position + transform.forward * 1.5f + Vector3.up * 0.5f, explosion);
     }
 }
