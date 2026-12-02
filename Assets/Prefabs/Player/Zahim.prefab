@@ -76,6 +76,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Ahoy.Feel::Ahoy.Feel.VfxPool
   balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
   prefab: {fileID: 1713947261110525064, guid: 00d3de8dcd2c6b64f8642cf6c01c4df9, type: 3}
+--- !u!1 &1799131298202135065
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 461731110668374833}
+  - component: {fileID: 1698083196984151458}
+  m_Layer: 0
+  m_Name: VFX Pool VFX_SwordSlash
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &461731110668374833
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799131298202135065}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5133171474917059430}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1698083196984151458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799131298202135065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c266a05c09fc4c3f8060d2025d06c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Feel::Ahoy.Feel.VfxPool
+  balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
+  prefab: {fileID: 622873204906190258, guid: 31cd6cb8d28794a9d87c5117bc35cce7, type: 3}
 --- !u!1001 &2841575568354960125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -738,6 +784,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6941170378494478747, guid: e45da7e8811f71b4b8841733edbf759a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1022975836106570328}
+    - targetCorrespondingSourceObject: {fileID: 6941170378494478747, guid: e45da7e8811f71b4b8841733edbf759a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 461731110668374833}
     - targetCorrespondingSourceObject: {fileID: 3182045789424458345, guid: e45da7e8811f71b4b8841733edbf759a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7727972678631478847}
@@ -1079,6 +1128,7 @@ MonoBehaviour:
   lightHit: {fileID: 4508315130332480099}
   heavyHit: {fileID: 462912980871405234}
   block: {fileID: 8281075571684876799}
+  slash: {fileID: 1698083196984151458}
   shieldOffset: {x: 0, y: 1.2, z: 0.5}
 --- !u!114 &8316293858127091791
 MonoBehaviour:

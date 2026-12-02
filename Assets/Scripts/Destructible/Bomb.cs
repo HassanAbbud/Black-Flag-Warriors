@@ -1,4 +1,5 @@
 using System.Collections;
+using Ahoy.Feel;
 using UnityEngine;
 
 public class Bomb : MonoBehaviour
@@ -6,9 +7,10 @@ public class Bomb : MonoBehaviour
     [SerializeField] private float fuseTime = 2f;
     [SerializeField] private float explosionRadius = 5f;
     [SerializeField] private float pushForce = 8f;
+    private VfxPool explosion;
 
     // create a bomb at the specified position
-    public static Bomb Spawn(Vector3 position)
+    public static Bomb Spawn(Vector3 position, VfxPool explosion)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         go.name = "Bomb";
@@ -16,7 +18,10 @@ public class Bomb : MonoBehaviour
         go.transform.localScale = Vector3.one * 0.4f;
         go.GetComponent<Renderer>().material.color = Color.black;
         go.AddComponent<Rigidbody>();
-        return go.AddComponent<Bomb>();
+        Debug.Assert(explosion != null, "Bomb: no explosion effect assigned on the BombPlacer");
+        Bomb bomb = go.AddComponent<Bomb>();
+        bomb.explosion = explosion;
+        return bomb;
     }
 
     private void Start()
@@ -58,16 +63,10 @@ public class Bomb : MonoBehaviour
                 rb.AddExplosionForce(pushForce, pos, explosionRadius, 0.5f, ForceMode.Impulse);
         }
 
-        // explosion visual effect: a quick orange sphere that expands and disappears
-        GetComponent<Renderer>().material.color = new Color(1f, 0.6f, 0.1f);
-        float t = 0f, duration = 0.25f;
-        while (t < duration)
-        {
-            t += Time.deltaTime;
-            transform.localScale = Vector3.one * Mathf.Lerp(0.4f, explosionRadius * 2f, t / duration);
-            yield return null;
-        }
+        // Myles's explosion effect, from a pool that lives on the BombPlacer.
+        explosion.Play(pos, Quaternion.identity);
         Destroy(gameObject);
+        yield break;
     }
 
     private void OnDrawGizmosSelected()

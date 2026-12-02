@@ -6,9 +6,10 @@ using UnityEngine.InputSystem;
 namespace Ahoy.Ships
 {
     // Sails the player ship and takes its damage. Aiming and firing are PlayerShipCannonController's
-    // job; this class only hands it the input. WASD is relative to the camera: W sails up the
-    // screen, D to the right, and the ship turns toward that heading at turnSpeed.
-    // PlayerInput (Invoke Unity Events) calls OnMove, OnAim and OnAttack.
+    // job; this class only hands it the fire press. Steering is Black Flag style (W8.5): W/S or the
+    // left stick sets the speed, A/D turns the ship, and the camera swings round behind it.
+    // Land, shallows, rocks and docks stop it: it only sails where there is sea under the hull.
+    // PlayerInput (Invoke Unity Events) calls OnMove and OnAttack.
     [DisallowMultipleComponent]
     public sealed class PlayerShipController : ShipController, IShipDamageable
     {
@@ -18,8 +19,6 @@ namespace Ahoy.Ships
         [SerializeField] private PlayerShipDef def;
         [Tooltip("Aims and fires. Found in this ship's children automatically if left empty.")]
         [SerializeField] private PlayerShipCannonController cannon;
-        [Tooltip("Camera that WASD is relative to. Uses the MainCamera-tagged camera if left empty.")]
-        [SerializeField] private Transform view;
 
         [SerializeField] private int playerAttackInherited = 100;
 
@@ -37,15 +36,19 @@ namespace Ahoy.Ships
         private Vector2 moveInput;
         private float speed;
         private int maxHealth;
+        private float halfLength;   // from the hull collider: where the bow and stern are
+        private float halfWidth;
 
         // Own components are resolved once here, never per frame.
         private void Awake()
         {
             if (cannon == null)
                 cannon = GetComponentInChildren<PlayerShipCannonController>();
-            if (view == null && Camera.main != null)
-                view = Camera.main.transform;
             maxHealth = shipHealth;
+            var hull = GetComponent<CapsuleCollider>();
+            Debug.Assert(hull != null && hull.direction == 2, "PlayerShipController: needs a CapsuleCollider along the bow (Z)", this);
+            halfLength = hull.height * 0.5f * transform.lossyScale.z;
+            halfWidth = hull.radius * transform.lossyScale.x;
         }
 
         // A respawned ship resets its own state here.
@@ -86,36 +89,41 @@ namespace Ahoy.Ships
         private void Sail()
         {
             float dt = Time.deltaTime;
-            Vector3 heading = CameraRelative(moveInput);
-            float throttle = Mathf.Clamp01(heading.magnitude);
-            float targetSpeed = 0f;
+            float turn = Mathf.Abs(moveInput.x) > def.inputDeadZone ? moveInput.x : 0f;
+            float throttle = Mathf.Abs(moveInput.y) > def.inputDeadZone ? moveInput.y : 0f;
 
-            if (throttle > def.inputDeadZone)
-            {
-                Quaternion wanted = Quaternion.LookRotation(heading);
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, wanted, def.turnSpeed * dt);
-                float turning = Quaternion.Angle(transform.rotation, wanted) / 180f;   // 0..1
-                targetSpeed = def.maxSpeed * throttle * Mathf.Lerp(1f, def.turnSlowdown, turning);
-            }
-
-            float rate = targetSpeed > speed ? def.acceleration : def.deceleration;
+            transform.Rotate(0f, turn * def.turnSpeed * dt, 0f, Space.World);
+            float targetSpeed = throttle >= 0f ? def.maxSpeed * throttle : def.maxSpeed * def.reverseFactor * throttle;
+            float rate = Mathf.Abs(targetSpeed) > Mathf.Abs(speed) ? def.acceleration : def.deceleration;
             speed = Mathf.MoveTowards(speed, targetSpeed, rate * dt);
-            transform.position += transform.forward * (speed * dt);
+
+            Vector3 next = transform.position + transform.forward * (speed * dt);
+            if (speed != 0f && !SeaAhead(next, Mathf.Sign(speed)))
+            {
+                speed = 0f;   // ran aground or into a rock: stop dead, steer off
+                return;
+            }
+            transform.position = next;
         }
 
-        // Turns screen-space input into a flat world direction using the camera's heading.
-        private Vector3 CameraRelative(Vector2 input)
+        // The end of the hull that leads (bow forward, stern in reverse) must have sea under it
+        // and nothing solid in it.
+        private bool SeaAhead(Vector3 position, float direction)
         {
-            if (view == null)
-                return new Vector3(input.x, 0f, input.y);
-            Vector3 forward = view.forward;
-            forward.y = 0f;
-            if (forward.sqrMagnitude < 0.0001f)
-                forward = view.up;   // camera looking straight down: its up is "up the screen"
-            forward.y = 0f;
-            forward.Normalize();
-            Vector3 right = new Vector3(forward.z, 0f, -forward.x);
-            return right * input.x + forward * input.y;
+            Vector3 tip = position + transform.forward * (direction * halfLength);
+            Vector3 side = transform.right * (halfWidth * 0.7f);
+            float keel = position.y - def.keelClearance;
+            if (Ground(tip) > keel || Ground(tip + side) > keel || Ground(tip - side) > keel)
+                return false;
+            // Above the waterline, so the seabed in the shallows never counts as a rock.
+            float radius = halfWidth * 0.8f;
+            return !Physics.CheckSphere(tip + Vector3.up * (radius + 0.5f), radius, def.obstacleMask, QueryTriggerInteraction.Ignore);
+        }
+
+        private static float Ground(Vector3 point)
+        {
+            Terrain terrain = Terrain.activeTerrain;
+            return terrain != null ? terrain.SampleHeight(point) + terrain.transform.position.y : float.NegativeInfinity;
         }
 
         public void OnMove(InputAction.CallbackContext context)
@@ -128,12 +136,6 @@ namespace Ahoy.Ships
         {
             if (context.performed && cannon != null)
                 cannon.BufferFire();
-        }
-
-        public void OnAim(InputAction.CallbackContext context)
-        {
-            if (cannon != null)
-                cannon.SetAimScreenPoint(context.ReadValue<Vector2>());
         }
 
         public void SetPlayerAttackInherited(int attack)

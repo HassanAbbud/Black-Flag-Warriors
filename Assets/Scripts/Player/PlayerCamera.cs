@@ -7,6 +7,7 @@ namespace Ahoy.Player
     // Orbit-follow camera. Lives on Zahim so it receives Look from PlayerInput; drives the
     // scene camera assigned in cameraTransform. While LockOn has a target (R52) the camera
     // swings to keep it in front and ignores look input, which LockOn reads as flicks.
+    // Once he is dead it ignores input and slowly circles him for the game-over screen.
     public sealed class PlayerCamera : MonoBehaviour
     {
         const string MouseScheme = "Keyboard&Mouse";
@@ -14,6 +15,8 @@ namespace Ahoy.Player
         [SerializeField] BalanceConfig balance;
         [SerializeField] PlayerInput playerInput;
         [SerializeField] LockOn lockOn;
+        [Tooltip("Found on this object when left empty.")]
+        [SerializeField] PlayerMotor motor;
         [Tooltip("The scene camera to drive. Wire it on the scene instance, not on the prefab.")]
         [SerializeField] Transform cameraTransform;
         [SerializeField] bool lockCursor = true;
@@ -23,6 +26,8 @@ namespace Ahoy.Player
         Vector2 stick;
         Vector2 mouseDelta;
         bool recentering;
+        Vector3 pivot;          // smoothed follow point
+        int blockMask;          // what the camera may not pass through: scenery, not people
 
         public Quaternion YawRotation => Quaternion.Euler(0f, yaw, 0f);
 
@@ -31,13 +36,17 @@ namespace Ahoy.Player
 
         void Awake()
         {
+            if (motor == null) motor = GetComponent<PlayerMotor>();
             yaw = transform.eulerAngles.y;
             pitch = balance.cameraDefaultPitch;
+            pivot = PivotPosition;
+            blockMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Water", "Player", "Ignore Raycast", "Monster", "UI");
         }
 
         void OnEnable()
         {
             if (lockCursor) Cursor.lockState = CursorLockMode.Locked;
+            pivot = PivotPosition;   // after a teleport or stepping off the ship: no swoop
         }
 
         void OnDisable()
@@ -50,8 +59,11 @@ namespace Ahoy.Player
         {
             Vector2 look = value.Get<Vector2>();
             if (playerInput != null && playerInput.currentControlScheme == MouseScheme) mouseDelta += look;
-            else stick = look;
+            else stick = new Vector2(Curve(look.x), Curve(look.y));
         }
+
+        // Finer aim near the centre of the stick, full speed at the edge.
+        float Curve(float v) => Mathf.Sign(v) * Mathf.Pow(Mathf.Abs(v), balance.cameraStickExponent);
 
         Vector3 PivotPosition => transform.position + Vector3.up * balance.cameraPivotHeight;
 
@@ -61,7 +73,13 @@ namespace Ahoy.Player
             Vector2 turn = mouseDelta * balance.cameraMouseSensitivity + stick * (balance.cameraStickSpeed * dt);
             mouseDelta = Vector2.zero;
 
-            if (lockOn != null && lockOn.HasTarget)
+            if (motor != null && motor.IsDead)
+            {
+                recentering = false;
+                yaw += balance.cameraDeathSpinSpeed * dt;
+                pitch = Mathf.Lerp(pitch, balance.cameraDeathPitch, 1f - Mathf.Exp(-balance.cameraDeathPitchSharpness * dt));
+            }
+            else if (lockOn != null && lockOn.HasTarget)
             {
                 recentering = false;
 
@@ -90,8 +108,15 @@ namespace Ahoy.Player
 
             if (cameraTransform == null) return;
 
+            pivot = Vector3.Lerp(pivot, PivotPosition, 1f - Mathf.Exp(-balance.cameraFollowSharpness * dt));
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
-            cameraTransform.SetPositionAndRotation(PivotPosition - rotation * Vector3.forward * balance.cameraDistance, rotation);
+            Vector3 back = rotation * Vector3.back;
+            // Pulled in front of rocks and walls instead of looking through them.
+            float distance = Physics.SphereCast(pivot, balance.cameraCollisionRadius, back, out RaycastHit hit,
+                                                balance.cameraDistance, blockMask, QueryTriggerInteraction.Ignore)
+                ? hit.distance
+                : balance.cameraDistance;
+            cameraTransform.SetPositionAndRotation(pivot + back * distance, rotation);
         }
     }
 }

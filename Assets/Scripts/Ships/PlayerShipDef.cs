@@ -14,15 +14,21 @@ namespace Ahoy.Ships
         public float acceleration = 4f;
         [Tooltip("How fast it slows down with no input, metres per second squared.")]
         public float deceleration = 3f;
-        [Tooltip("How fast it turns toward the WASD direction, degrees per second.")]
-        public float turnSpeed = 90f;
-        [Tooltip("Speed multiplier (0..1) while turning hard - ships slow down in a tight turn.")]
-        [Range(0f, 1f)] public float turnSlowdown = 0.4f;
+        [Tooltip("How fast A/D or the stick turns it, degrees per second at full deflection.")]
+        public float turnSpeed = 55f;
+        [Tooltip("Reverse top speed as a share of Max Speed.")]
+        [Range(0f, 1f)] public float reverseFactor = 0.35f;
+
+        [Header("Staying at sea (W8.5)")]
+        [Tooltip("The seabed must be at least this far below the hull's waterline, metres. Land and shallows stop the ship.")]
+        public float keelClearance = 0.15f;
+        [Tooltip("Rocks, docks, towers: anything on these layers stops the ship.")]
+        public LayerMask obstacleMask = 1 | (1 << 7);   // Default, Obstacle
         [Tooltip("Input below this length counts as no input (stick drift).")]
         public float inputDeadZone = 0.1f;
 
         [Header("Cannon")]
-        [Tooltip("How fast the cannon swings toward the mouse, degrees per second.")]
+        [Tooltip("How fast the cannon swings toward where the camera looks, degrees per second.")]
         public float cannonTurnSpeed = 240f;
         [Tooltip("Degrees left or right of the bow the cannon can swing. 180 = all the way round.")]
         [Range(0f, 180f)] public float cannonYawLimit = 180f;

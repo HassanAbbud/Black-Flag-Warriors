@@ -11,7 +11,7 @@ namespace Ahoy.Tools
 {
     // W7.1 additional bosses, land and sea, all from assets already in the project. Run
     // Tools > Ahoy > Set Up Dragon & Sea Bosses; running it again rebuilds everything.
-    //   Land: Usurper (South Spit), Nightmare (North-East portal), Terror Bringer (the Great Breach),
+    //   Land: Usurper (Southridge, objective 3), Nightmare (North-East portal), Terror Bringer (the Great Breach),
     //   built like the Golem (GolemBossSetup): boss controller, weak-point gauge and HUD, minimap marker.
     //   Sea:  Soul Eater, a flying dragon fought from the ship (SeaDragonBoss), and a boss warship
     //   (the enemy ship, bigger and better armed), each sealing its sea portal when sunk.

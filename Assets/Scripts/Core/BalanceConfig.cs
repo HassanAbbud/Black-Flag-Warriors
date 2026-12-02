@@ -14,11 +14,13 @@ namespace Ahoy.Core
 
         [Header("Zahim — locomotion")]
         [Tooltip("Run speed, metres per second.")]
-        public float moveSpeed = 7f;
+        public float moveSpeed = 10f;
         [Tooltip("Sprint speed, metres per second.")]
-        public float sprintSpeed = 10f;
+        public float sprintSpeed = 16f;
         [Tooltip("Seconds of continuous running before he breaks into a sprint on his own (Hyrule Warriors).")]
-        public float autoSprintDelay = 1f;
+        public float autoSprintDelay = 0.5f;
+        [Tooltip("Speeds the run and sprint clips were made for (the blend tree's Speed thresholds). Faster movement plays them faster instead of sliding the feet.")]
+        public Vector2 locomotionClipSpeeds = new Vector2(7f, 10f);
         [Tooltip("Stick deflection (0..1) that counts as running for autoSprintDelay.")]
         public float autoSprintStickThreshold = 0.7f;
         [Tooltip("How fast he turns to face the stick, degrees per second.")]
@@ -166,9 +168,21 @@ namespace Ahoy.Core
         [Tooltip("Degrees per pixel of mouse movement.")]
         public float cameraMouseSensitivity = 0.12f;
         [Tooltip("Degrees per second at full right-stick deflection.")]
-        public float cameraStickSpeed = 180f;
+        public float cameraStickSpeed = 240f;
+        [Tooltip("Right-stick response curve: 1 is linear, higher gives finer control near the centre and full speed at the edge.")]
+        public float cameraStickExponent = 1.6f;
+        [Tooltip("How quickly the camera catches up with him. Higher = tighter; it only smooths the follow, never the look input.")]
+        public float cameraFollowSharpness = 16f;
+        [Tooltip("Radius of the probe that pulls the camera in front of rocks and walls, metres.")]
+        public float cameraCollisionRadius = 0.3f;
         [Tooltip("Degrees per second the camera swings behind him when he raises his guard.")]
         public float cameraRecenterSpeed = 540f;
+        [Tooltip("Degrees per second the camera circles him after he dies (game over).")]
+        public float cameraDeathSpinSpeed = 12f;
+        [Tooltip("Pitch the camera eases to while circling him after he dies, degrees.")]
+        public float cameraDeathPitch = 30f;
+        [Tooltip("How quickly the camera eases to that pitch after he dies. Higher = faster.")]
+        public float cameraDeathPitchSharpness = 2f;
 
         [Header("Enemies — crowd budget (R69–R73)")]
         [Tooltip("Most crowd monsters alive at once. Pools are sized from it and spawns beyond it are refused.")]
@@ -258,6 +272,10 @@ namespace Ahoy.Core
         [Header("Healing Potion")]
         public float potionHealAmount = 50f;
 
+        [Header("Sea (W8.5)")]
+        [Tooltip("How deep Zahim may wade into the sea (a collider on the Water layer), metres.")]
+        public float maxWadeDepth = 0.4f;
+
         [Header("Ports — switching control (R39)")]
         [Tooltip("Zahim must be within this many metres of a port's landing to board.")]
         public float portZahimRange = 3f;
@@ -265,5 +283,25 @@ namespace Ahoy.Core
         public float portShipRange = 15f;
         [Tooltip("Seconds after a switch before the next one is accepted.")]
         public float portSwitchCooldown = 1f;
+
+        [Header("Game over — score (R3)")]
+        [Tooltip("Points for each monster Zahim defeats (his KO count).")]
+        public int scorePerMonster = 50;
+        [Tooltip("Points for each boss defeated: land guardians and up, and sunk sea guardians.")]
+        public int scorePerBoss = 500;
+        [Tooltip("Points for each base the village holds when the run ends (the village itself does not count).")]
+        public int scorePerBase = 500;
+        [Tooltip("Points for each quest completed.")]
+        public int scorePerQuest = 100;
+
+        [Header("Game over — screen (R3)")]
+        [Tooltip("How dark the screen gets when Zahim dies, 0..1.")]
+        [Range(0f, 1f)] public float gameOverDarkenAlpha = 0.8f;
+        [Tooltip("Seconds the screen takes to dim.")]
+        public float gameOverDarkenSeconds = 1.5f;
+        [Tooltip("Seconds after death before the menu shows, so the death and the camera spin read first.")]
+        public float gameOverMenuDelay = 2.5f;
+        [Tooltip("Seconds the menu takes to fade in.")]
+        public float gameOverMenuFadeSeconds = 0.5f;
     }
 }
