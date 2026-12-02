@@ -32,6 +32,8 @@ namespace Ahoy.Player
         public Transform Target { get; private set; }
         public IUnit Unit { get; private set; }
         public bool HasTarget => Target != null;
+        // Height of the locked target's top above its feet, so PlayerCamera can frame a giant's head.
+        public float TargetHeight { get; private set; }
 
         // The new target, or null when the lock is released or broken.
         public event Action<IUnit> TargetChanged;
@@ -133,6 +135,15 @@ namespace Ahoy.Player
             if (best != null) Set(best, bestUnit);
         }
 
+        // For the controls HUD: a monster worth locking on to is in range.
+        public bool CanLock()
+        {
+            int count = Query(balance.lockOnRange);
+            for (int i = 0; i < count; i++)
+                if (TryGetPowerful(candidates[i], out _, out _)) return true;
+            return false;
+        }
+
         bool IsValid()
         {
             if (!Target.gameObject.activeInHierarchy || !Unit.IsAlive) return false;
@@ -145,6 +156,10 @@ namespace Ahoy.Player
             if (target == Target) return;
             Target = target;
             Unit = unit;
+            TargetHeight = 0f;
+            if (target != null)
+                foreach (Renderer r in target.GetComponentsInChildren<Renderer>())
+                    TargetHeight = Mathf.Max(TargetHeight, r.bounds.max.y - target.position.y);
             TargetChanged?.Invoke(unit);
         }
 

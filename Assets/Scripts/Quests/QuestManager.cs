@@ -20,10 +20,19 @@ public class QuestManager : MonoBehaviour
     public event Action<QuestProgress> OnQuestUpdated;   // for UI 
     public event Action<QuestProgress> OnQuestCompleted;
 
+    [Tooltip("Missions accepted at the start, in the order the Next Mission box shows them. No NPC needs to be talked to.")]
+    [SerializeField] private QuestData[] autoAccepted = new QuestData[0];
+
     private void Awake()
     {
         if (Instance != null) { Destroy(gameObject); return; }
         Instance = this;
+    }
+
+    // Start, not Awake: the battle must be set up for StartQuest to see locations already won.
+    private void Start()
+    {
+        foreach (QuestData q in autoAccepted) StartQuest(q);
     }
 
     private void OnEnable()

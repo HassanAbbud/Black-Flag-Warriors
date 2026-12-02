@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3326086979060049154}
   - component: {fileID: 4496653505217539735}
   - component: {fileID: 239195152299801316}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: DRG_Usurper
   m_TagString: Untagged
   m_Icon: {fileID: 0}

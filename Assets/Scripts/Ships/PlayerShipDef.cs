@@ -9,13 +9,17 @@ namespace Ahoy.Ships
     {
         [Header("Sailing")]
         [Tooltip("Top speed, metres per second.")]
-        public float maxSpeed = 10f;
-        [Tooltip("How fast it speeds up, metres per second squared.")]
-        public float acceleration = 4f;
-        [Tooltip("How fast it slows down with no input, metres per second squared.")]
-        public float deceleration = 3f;
+        public float maxSpeed = 20f;
+        [Tooltip("Seconds to ease up to a new, faster speed.")]
+        public float speedUpTime = 1.1f;
+        [Tooltip("Seconds to drift down to a slower speed or a stop.")]
+        public float slowDownTime = 1.5f;
         [Tooltip("How fast A/D or the stick turns it, degrees per second at full deflection.")]
-        public float turnSpeed = 55f;
+        public float turnSpeed = 70f;
+        [Tooltip("Seconds the rudder takes to follow the stick, so turns ease in and out.")]
+        public float turnEaseTime = 0.35f;
+        [Tooltip("Degrees the hull heels over at full turn and full speed.")]
+        public float heelAngle = 6f;
         [Tooltip("Reverse top speed as a share of Max Speed.")]
         [Range(0f, 1f)] public float reverseFactor = 0.35f;
 

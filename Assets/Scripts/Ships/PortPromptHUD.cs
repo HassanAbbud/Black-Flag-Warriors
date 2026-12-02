@@ -10,7 +10,6 @@ namespace Ahoy.Ships
         [SerializeField] private PlayModeSwitcher switcher;
         [Tooltip("Optional. Drag a TTF/OTF font here for a custom look.")]
         [SerializeField] private Font font;
-        [SerializeField] private string keyText = "E";
         [SerializeField] private string boardText = "Set sail";
         [SerializeField] private string landText = "Disembark";
         [SerializeField] private float bottomMargin = 110f;
@@ -35,9 +34,10 @@ namespace Ahoy.Ships
                 labelStyle = PirateGUI.Label(font, TextAnchor.MiddleLeft, FontStyle.Bold, PirateGUI.Parchment);
 
             float s = Screen.height / 1080f;
-            float w = 250f * s, h = 60f * s;
+            float keyW = (Ahoy.Presentation.ControlGlyphs.UsingGamepad ? 110f : 38f) * s;   // "D-Pad Up" needs room
+            float w = 212f * s + keyW, h = 60f * s;
             Rect box = new Rect((Screen.width - w) * 0.5f, Screen.height - bottomMargin * s - h, w, h);
-            Rect key = new Rect(box.x + 12f * s, box.y + (h - 38f * s) * 0.5f, 38f * s, 38f * s);
+            Rect key = new Rect(box.x + 12f * s, box.y + (h - 38f * s) * 0.5f, keyW, 38f * s);
 
             labelStyle.fontSize = Mathf.RoundToInt(24f * s);
             GUIStyle keyStyle = PirateGUI.KeyCap;
@@ -47,7 +47,7 @@ namespace Ahoy.Ships
             Color old = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, alpha);
             GUI.Box(box, GUIContent.none, PirateGUI.Panel);
-            GUI.Box(key, keyText, keyStyle);
+            GUI.Box(key, Ahoy.Presentation.ControlGlyphs.Key(Ahoy.Presentation.ControlGlyphs.Control.Interact), keyStyle);
             GUI.Label(new Rect(key.xMax + 14f * s, box.y, box.xMax - key.xMax - 20f * s, h), text, labelStyle);
             GUI.color = old;
         }

@@ -35,6 +35,10 @@ namespace Ahoy.Ships
         private ShipState state;
         private Vector2 moveInput;
         private float speed;
+        private float speedVelocity;   // SmoothDamp state
+        private float turnRate;        // degrees per second, eased toward the stick
+        private float turnVelocity;
+        private float heading;         // yaw only; the heel is added on top
         private int maxHealth;
         private float halfLength;   // from the hull collider: where the bow and stern are
         private float halfWidth;
@@ -55,8 +59,9 @@ namespace Ahoy.Ships
         private void OnEnable()
         {
             shipHealth = maxHealth;
-            speed = 0f;
+            speed = speedVelocity = turnRate = turnVelocity = 0f;
             moveInput = Vector2.zero;
+            heading = transform.eulerAngles.y;
             SetState(ShipState.Sailing);
         }
 
@@ -92,15 +97,22 @@ namespace Ahoy.Ships
             float turn = Mathf.Abs(moveInput.x) > def.inputDeadZone ? moveInput.x : 0f;
             float throttle = Mathf.Abs(moveInput.y) > def.inputDeadZone ? moveInput.y : 0f;
 
-            transform.Rotate(0f, turn * def.turnSpeed * dt, 0f, Space.World);
+            // Eased rudder and sails: no snapping into a turn or to a new speed.
+            turnRate = Mathf.SmoothDamp(turnRate, turn * def.turnSpeed, ref turnVelocity, def.turnEaseTime, Mathf.Infinity, dt);
             float targetSpeed = throttle >= 0f ? def.maxSpeed * throttle : def.maxSpeed * def.reverseFactor * throttle;
-            float rate = Mathf.Abs(targetSpeed) > Mathf.Abs(speed) ? def.acceleration : def.deceleration;
-            speed = Mathf.MoveTowards(speed, targetSpeed, rate * dt);
+            float ease = Mathf.Abs(targetSpeed) > Mathf.Abs(speed) ? def.speedUpTime : def.slowDownTime;
+            speed = Mathf.SmoothDamp(speed, targetSpeed, ref speedVelocity, ease, Mathf.Infinity, dt);
+
+            // Ports and respawns may have moved the ship since last frame: follow their yaw.
+            heading = Mathf.Abs(Mathf.DeltaAngle(heading, transform.eulerAngles.y)) > 1f ? transform.eulerAngles.y : heading;
+            heading += turnRate * dt;
+            float heel = -turnRate / Mathf.Max(1f, def.turnSpeed) * def.heelAngle * Mathf.Clamp01(Mathf.Abs(speed) / def.maxSpeed);
+            transform.rotation = Quaternion.Euler(0f, heading, heel);
 
             Vector3 next = transform.position + transform.forward * (speed * dt);
             if (speed != 0f && !SeaAhead(next, Mathf.Sign(speed)))
             {
-                speed = 0f;   // ran aground or into a rock: stop dead, steer off
+                speed = speedVelocity = 0f;   // ran aground or into a rock: stop dead, steer off
                 return;
             }
             transform.position = next;

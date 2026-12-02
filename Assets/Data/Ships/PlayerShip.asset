@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04262719d3a732f48a5c8c19ff7373c9, type: 3}
   m_Name: PlayerShip
   m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.PlayerShipDef
-  maxSpeed: 10
-  acceleration: 4
-  deceleration: 3
-  turnSpeed: 90
-  turnSlowdown: 0.75
+  maxSpeed: 20
+  speedUpTime: 1.1
+  slowDownTime: 1.5
+  turnSpeed: 70
+  turnEaseTime: 0.35
+  heelAngle: 6
   inputDeadZone: 0.1
   cannonTurnSpeed: 240
   cannonYawLimit: 180

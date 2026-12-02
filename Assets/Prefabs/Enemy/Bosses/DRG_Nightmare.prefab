@@ -285,7 +285,7 @@ GameObject:
   - component: {fileID: 7757545927615257421}
   - component: {fileID: 4271831153008886419}
   - component: {fileID: 5097175957742499438}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: DRG_Nightmare
   m_TagString: Untagged
   m_Icon: {fileID: 0}

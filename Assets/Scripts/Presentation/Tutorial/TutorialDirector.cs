@@ -164,7 +164,7 @@ namespace Ahoy.Presentation
         void ShowNext()
         {
             TutorialDef.Page page = def.pages[pending.Dequeue()];
-            panel.Show(page.title, page.body, def.continuePrompt, def.fadeInSeconds);
+            panel.Show(page.title, ControlGlyphs.Fill(page.body), def.continuePrompt, def.fadeInSeconds);
             shownAt = Time.unscaledTime;
             SetState(State.Reading);
         }

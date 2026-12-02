@@ -1,7 +1,8 @@
 using Ahoy.Core;
 using Ahoy.Ships;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using Ahoy.Presentation;
+using Control = Ahoy.Presentation.ControlGlyphs.Control;
 using PlayMode = Ahoy.Core.PlayMode;
 
 // W8.2: near a bomb wall on foot, or a harpoon wall at sea, says which button opens it or which
@@ -36,11 +37,11 @@ public sealed class ToolPromptHUD : MonoBehaviour
     {
         bool bomb = tool == ToolType.Bomb;
         bannerTitle = bomb ? "BOMBS OBTAINED" : "HARPOON OBTAINED";
-        bannerText = bomb ? "On foot, press B near cracked rocks" : $"At sea, press {HarpoonKey()} near a barricade";
+        bannerText = bomb ? $"On foot, press {Key(Control.Bomb)} near cracked rocks" : $"At sea, press {Key(Control.Harpoon)} near a barricade";
         bannerUntil = Time.unscaledTime + bannerSeconds;
     }
 
-    private static string HarpoonKey() => Gamepad.current != null ? "RB" : "Right Click";
+    private static string Key(Control c) => ControlGlyphs.Key(c);
 
     private void Update()
     {
@@ -53,7 +54,7 @@ public sealed class ToolPromptHUD : MonoBehaviour
 
         if (ToolUnlocks.Has(tool))
         {
-            key = atSea ? HarpoonKey() : "B";
+            key = Key(atSea ? Control.Harpoon : Control.Bomb);
             text = atSea ? "Fire the harpoon" : "Place a bomb";
         }
         else
@@ -103,7 +104,7 @@ public sealed class ToolPromptHUD : MonoBehaviour
     private void DrawBanner(float s)
     {
         float w = 560f * s, h = 96f * s;
-        Rect box = new Rect((Screen.width - w) * 0.5f, 120f * s, w, h);
+        Rect box = new Rect((Screen.width - w) * 0.5f, 370f * s, w, h);   // under the mission arrow
         titleStyle.fontSize = Mathf.RoundToInt(30f * s);
         labelStyle.fontSize = Mathf.RoundToInt(20f * s);
         labelStyle.alignment = TextAnchor.MiddleCenter;

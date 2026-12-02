@@ -258,7 +258,9 @@ public class MinimapController : MonoBehaviour
     void Update()
     {
         // If using the new Input System, remove this line and call ToggleBigMap() from an InputAction callback
-        if (Input.GetKeyDown(bigMapKey)) ToggleBigMap();
+        // The pad's View button opens the big map too (keyboard: bigMapKey).
+        bool padMap = UnityEngine.InputSystem.Gamepad.current != null && UnityEngine.InputSystem.Gamepad.current.selectButton.wasPressedThisFrame;
+        if (Input.GetKeyDown(bigMapKey) || padMap) ToggleBigMap();
 
         // Open / close animation progress (unaffected by timeScale)
         bigBlend = Mathf.MoveTowards(bigBlend, isBig ? 1f : 0f,

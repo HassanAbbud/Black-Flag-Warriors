@@ -18,7 +18,9 @@ namespace Ahoy.Player
         [SerializeField] VfxPool lightHit;
         [SerializeField] VfxPool heavyHit;
         [SerializeField] VfxPool block;
-        [SerializeField] VfxPool slash;   // the blade's arc on every swing
+        [SerializeField] VfxPool slash;   // the blade's arc on every light swing
+        [Tooltip("The arc on strong swings and the Smash, in its own colour. Empty = the light arc.")]
+        [SerializeField] VfxPool strongSlash;
 
         [Tooltip("Where block sparks appear, in Zahim's local space (metres).")]
         [SerializeField] Vector3 shieldOffset = new Vector3(0f, 1.2f, 0.5f);
@@ -54,7 +56,7 @@ namespace Ahoy.Player
 
         // An arc around Zahim at the swing's height, facing the way he swings.
         void OnSwung(AttackDef swing) =>
-            slash.Play(transform.position + Vector3.up * swing.hitboxCenter.y, transform.rotation);
+            (swing.hitVfx == HitVfxKind.Heavy && strongSlash != null ? strongSlash : slash).Play(transform.position + Vector3.up * swing.hitboxCenter.y, transform.rotation);
 
         void OnDamaged(Vector3 origin)
         {

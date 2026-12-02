@@ -122,6 +122,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Ahoy.Feel::Ahoy.Feel.VfxPool
   balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
   prefab: {fileID: 622873204906190258, guid: 31cd6cb8d28794a9d87c5117bc35cce7, type: 3}
+--- !u!1 &7285234442446551241
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7299613358532951446}
+  - component: {fileID: 500456793543715626}
+  m_Layer: 0
+  m_Name: VFX Pool VFX_SwordSlash_Strong
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7299613358532951446
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7285234442446551241}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5133171474917059430}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &500456793543715626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7285234442446551241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c266a05c09fc4c3f8060d2025d06c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Feel::Ahoy.Feel.VfxPool
+  balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
+  prefab: {fileID: 622873204906190258, guid: f06fab13337dc404ea178f4793325c5e, type: 3}
 --- !u!1001 &2841575568354960125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -787,6 +833,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6941170378494478747, guid: e45da7e8811f71b4b8841733edbf759a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 461731110668374833}
+    - targetCorrespondingSourceObject: {fileID: 6941170378494478747, guid: e45da7e8811f71b4b8841733edbf759a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7299613358532951446}
     - targetCorrespondingSourceObject: {fileID: 3182045789424458345, guid: e45da7e8811f71b4b8841733edbf759a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7727972678631478847}
@@ -946,6 +995,7 @@ MonoBehaviour:
   balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
   playerInput: {fileID: 3691289164508467937}
   lockOn: {fileID: 8316293858127091791}
+  motor: {fileID: 0}
   cameraTransform: {fileID: 0}
   lockCursor: 1
 --- !u!114 &2318690225926341191
@@ -1017,11 +1067,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b68df25705ed749adb13f9bbaecdf37a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Ahoy.Player::Ahoy.Player.PlayerDebugHUD
-  motor: {fileID: 2318690225926341191}
-  attack: {fileID: 6260058805499335281}
   health: {fileID: 8306070750648030001}
   lockOn: {fileID: 8316293858127091791}
   show: 1
+  barRect:
+    serializedVersion: 2
+    x: 20
+    y: 20
+    width: 300
+    height: 26
+  backColor: {r: 0, g: 0, b: 0, a: 0.6}
+  fillColor: {r: 0.85, g: 0.1, b: 0.1, a: 1}
+  lowFillColor: {r: 0.45, g: 0.02, b: 0.02, a: 1}
 --- !u!114 &5305517504019158835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1129,6 +1186,7 @@ MonoBehaviour:
   heavyHit: {fileID: 462912980871405234}
   block: {fileID: 8281075571684876799}
   slash: {fileID: 1698083196984151458}
+  strongSlash: {fileID: 500456793543715626}
   shieldOffset: {x: 0, y: 1.2, z: 0.5}
 --- !u!114 &8316293858127091791
 MonoBehaviour:

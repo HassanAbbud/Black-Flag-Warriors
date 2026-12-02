@@ -15,16 +15,16 @@ MonoBehaviour:
   pages:
   - trigger: 0
     title: Controls
-    body: "<color=#FFD27A><b>Move</b></color> — WASD / Arrows  \xB7  Left Stick\n<color=#FFD27A><b>Light Attack</b></color> — Left Mouse / J  \xB7  X\n<color=#FFD27A><b>Heavy Attack</b></color> — Right Mouse / K  \xB7  Y\n<color=#FFD27A><b>Dodge</b></color> — Space  \xB7  A\n\nMix heavy attacks into light combos for different finishers.\nYou can't be hit at the start of a dodge. Hold Dodge to sprint.\nKeep running and you sprint automatically."
+    body: "<color=#FFD27A><b>Move</b></color> \u2014 {Move}\n<color=#FFD27A><b>Light Attack</b></color> \u2014 {Light}\n<color=#FFD27A><b>Strong Attack</b></color> \u2014 {Heavy}\n<color=#FFD27A><b>Dodge</b></color> \u2014 {Dodge}\n<color=#FFD27A><b>Guard</b></color> \u2014 {Guard}\n<color=#FFD27A><b>Map</b></color> \u2014 {Map}\n\nMix strong attacks into light combos for different finishers.\nYou can't be hit at the start of a dodge. Hold Dodge to sprint.\nThe buttons you need are always shown at the bottom right."
   - trigger: 0
     title: Get Your Quest
-    body: "<color=#FFD27A><b>Walk up to the villager</b></color> to get your quest. It shows on the quest scroll on screen."
+    body: "<color=#FFD27A><b>Walk up to the villager</b></color> to hear what is happening.\n\nYour next mission shows on the scroll on screen, and the <color=#FFD27A><b>arrow at the top</b></color> points the way."
   - trigger: 1
     title: Portals
     body: "Portals wake up when you get close and keep spawning monsters. Village warriors come to help you.\n\nKill a portal's monsters to <color=#FFD27A><b>fill its meter</b></color>. When it's full, a <color=#FFD27A><b>boss</b></color> appears."
   - trigger: 2
     title: Boss
-    body: "<color=#FFD27A><b>Kill the boss to close the portal</b></color> and remove all its monsters.\n\nThe boss winds up before it attacks. Dodge at the last moment."
+    body: "<color=#FFD27A><b>Kill the boss to close the portal</b></color> and remove all its monsters.\n\nPress <color=#FFD27A><b>{LockOn}</b></color> to lock on: the camera keeps the boss and its weak point in view.\n\nThe boss winds up before it attacks. Dodge at the last moment."
   - trigger: 3
     title: Weak Point
     body: "A <color=#FFD27A><b>red diamond</b></color> appears above the boss during some attacks and after its combos.\n\n<color=#FFD27A><b>Hit it!</b></color> This cancels the attack and stuns the boss.\n\nKeep hitting to empty the gauge. Your next hit is a <color=#FFD27A><b>Weak Point Smash</b></color> for huge damage. Only your hits count."

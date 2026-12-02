@@ -491,7 +491,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.PortPromptHUD
   switcher: {fileID: 1067617}
   font: {fileID: 12800000, guid: 15ab20dd58d14e7458401b5ef221a4a1, type: 3}
-  keyText: E
   boardText: Set sail
   landText: Disembark
   bottomMargin: 110
@@ -17820,12 +17819,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
       insertIndex: -1
       addedObject: {fileID: 108392141}
-    - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 108392140}
-    - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 108392139}
   m_SourcePrefab: {fileID: 100100000, guid: 27693c9157bbde748b287999718d5b69, type: 3}
 --- !u!4 &108392137 stripped
 Transform:
@@ -17837,32 +17830,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
   m_PrefabInstance: {fileID: 108392136}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &108392139
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 108392138}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 864cfde74964529448763b4ff180f41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestGiver
-  quest: {fileID: 11400000, guid: 91b10c5695658418aa246b508481f0eb, type: 2}
---- !u!114 &108392140
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 108392138}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 864cfde74964529448763b4ff180f41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestGiver
-  quest: {fileID: 11400000, guid: 740dfe70862de4b2d8e805283c50c14c, type: 2}
 --- !u!135 &108392141
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -48393,6 +48360,17 @@ MonoBehaviour:
   color: {r: 0.482353, g: 0.4078432, b: 0.9333334, a: 1}
   clampToEdge: 0
   rotateWithTarget: 1
+--- !u!114 &291934787 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8316293858127091791, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+  m_PrefabInstance: {fileID: 291934783}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291934784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 619f40eb487024e5db07b475a819cfe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Player::Ahoy.Player.LockOn
 --- !u!114 &291934805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55190,9 +55168,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 331365297}
-    - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 331365299}
     - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
       insertIndex: -1
@@ -55203,19 +55178,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
   m_PrefabInstance: {fileID: 331365295}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &331365297
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 331365296}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 864cfde74964529448763b4ff180f41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestGiver
-  quest: {fileID: 11400000, guid: 9c76dfa39da0eff4faf60347ea3b029e, type: 2}
 --- !u!135 &331365299
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -87999,15 +87961,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
       insertIndex: -1
       addedObject: {fileID: 540747777}
-    - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 540747776}
-    - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 540747775}
-    - targetCorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 540747774}
   m_SourcePrefab: {fileID: 100100000, guid: 27693c9157bbde748b287999718d5b69, type: 3}
 --- !u!4 &540747772 stripped
 Transform:
@@ -88019,45 +87972,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 904664502871182204, guid: 27693c9157bbde748b287999718d5b69, type: 3}
   m_PrefabInstance: {fileID: 540747771}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &540747774
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 540747773}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 864cfde74964529448763b4ff180f41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestGiver
-  quest: {fileID: 11400000, guid: d2ba2cbfa7920431d8f08e9f742f42ce, type: 2}
---- !u!114 &540747775
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 540747773}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 864cfde74964529448763b4ff180f41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestGiver
-  quest: {fileID: 11400000, guid: d32b28c49bbb2435a8b9b56940c07989, type: 2}
---- !u!114 &540747776
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 540747773}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 864cfde74964529448763b4ff180f41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::QuestGiver
-  quest: {fileID: 11400000, guid: c549466b691b54c909295baf192070a6, type: 2}
 --- !u!135 &540747777
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -115978,6 +115892,7 @@ GameObject:
   - component: {fileID: 706796821}
   - component: {fileID: 706796820}
   - component: {fileID: 706796819}
+  - component: {fileID: 706796822}
   m_Layer: 0
   m_Name: QuestManager
   m_TagString: Untagged
@@ -116013,6 +115928,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48a9e4cff8b96bd4481282cd9c16e13b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuestManager
+  autoAccepted:
+  - {fileID: 11400000, guid: 9c76dfa39da0eff4faf60347ea3b029e, type: 2}
+  - {fileID: 11400000, guid: 740dfe70862de4b2d8e805283c50c14c, type: 2}
+  - {fileID: 11400000, guid: 91b10c5695658418aa246b508481f0eb, type: 2}
+  - {fileID: 11400000, guid: c549466b691b54c909295baf192070a6, type: 2}
+  - {fileID: 11400000, guid: d32b28c49bbb2435a8b9b56940c07989, type: 2}
+  - {fileID: 11400000, guid: d2ba2cbfa7920431d8f08e9f742f42ce, type: 2}
 --- !u!4 &706796821
 Transform:
   m_ObjectHideFlags: 0
@@ -116028,6 +115950,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &706796822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706796818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e01ca2b6b7f54d32aede6c8ac41d5bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MissionArrow
+  targets:
+  - quest: {fileID: 11400000, guid: 9c76dfa39da0eff4faf60347ea3b029e, type: 2}
+    where: {fileID: 6249908879391999402}
+  - quest: {fileID: 11400000, guid: 740dfe70862de4b2d8e805283c50c14c, type: 2}
+    where: {fileID: 6249908879391999401}
+  - quest: {fileID: 11400000, guid: 91b10c5695658418aa246b508481f0eb, type: 2}
+    where: {fileID: 6249908879391999400}
+  - quest: {fileID: 11400000, guid: c549466b691b54c909295baf192070a6, type: 2}
+    where: {fileID: 6249908879391999399}
+  - quest: {fileID: 11400000, guid: d32b28c49bbb2435a8b9b56940c07989, type: 2}
+    where: {fileID: 6249908879391999398}
+  - quest: {fileID: 11400000, guid: d2ba2cbfa7920431d8f08e9f742f42ce, type: 2}
+    where: {fileID: 6249908879391999397}
+  font: {fileID: 12800000, guid: 15ab20dd58d14e7458401b5ef221a4a1, type: 3}
+  arriveDistance: 25
 --- !u!1001 &707571868
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -264617,6 +264566,7 @@ GameObject:
   - component: {fileID: 1620747268}
   - component: {fileID: 1620747267}
   - component: {fileID: 1620747266}
+  - component: {fileID: 1620747269}
   m_Layer: 0
   m_Name: ToolUnlocks
   m_TagString: Untagged
@@ -264673,6 +264623,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1620747269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620747265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60b706c2609974f1882463046af6b52d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControlHintsHUD
+  switcher: {fileID: 1067617}
+  lockOn: {fileID: 291934787}
+  font: {fileID: 12800000, guid: 15ab20dd58d14e7458401b5ef221a4a1, type: 3}
+  margin: 20
+  lockCheckInterval: 0.25
 --- !u!1001 &1621627194
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -348802,6 +348769,36 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1463157200}
   m_SourcePrefab: {fileID: 100100000, guid: 1ea034ea9db79476ea538b1cc0c2ad19, type: 3}
+--- !u!4 &6249908879391999397 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2079416920295448536, guid: 1ea034ea9db79476ea538b1cc0c2ad19, type: 3}
+  m_PrefabInstance: {fileID: 6249908879391999396}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6249908879391999398 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 995875712212474956, guid: 1ea034ea9db79476ea538b1cc0c2ad19, type: 3}
+  m_PrefabInstance: {fileID: 6249908879391999396}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6249908879391999399 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 47563768405298097, guid: 1ea034ea9db79476ea538b1cc0c2ad19, type: 3}
+  m_PrefabInstance: {fileID: 6249908879391999396}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6249908879391999400 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4015230171839644392, guid: 1ea034ea9db79476ea538b1cc0c2ad19, type: 3}
+  m_PrefabInstance: {fileID: 6249908879391999396}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6249908879391999401 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8274880219283197624, guid: 1ea034ea9db79476ea538b1cc0c2ad19, type: 3}
+  m_PrefabInstance: {fileID: 6249908879391999396}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6249908879391999402 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2838221452852953071, guid: 1ea034ea9db79476ea538b1cc0c2ad19, type: 3}
+  m_PrefabInstance: {fileID: 6249908879391999396}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7334532789456574517
 PrefabInstance:
   m_ObjectHideFlags: 0

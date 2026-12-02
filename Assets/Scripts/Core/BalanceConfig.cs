@@ -261,13 +261,17 @@ namespace Ahoy.Core
         public float enemyDamageScale = 1f;
 
         [Header("Lock-on")]
-        public float lockOnRange = 15f;
-        public float lockOnBreakRange = 20f;
+        public float lockOnRange = 25f;
+        public float lockOnBreakRange = 35f;
         public float lockOnMaxAngle = 50f;
         public float lockOnDistanceWeight = 1f;
         public float lockOnSmoothing = 10f;
         public float lockOnPitch = 15f;
         public float lockOnTargetHeight = 1f;
+        [Tooltip("Lowest pitch while locked on: negative looks up at a giant's head and weak point.")]
+        public float lockOnMinPitch = -12f;
+        [Tooltip("Most the camera pulls back while locked on to a big boss, metres.")]
+        public float lockOnMaxPullBack = 6f;
 
         [Header("Healing Potion")]
         public float potionHealAmount = 50f;

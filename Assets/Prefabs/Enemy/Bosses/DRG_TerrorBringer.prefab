@@ -323,7 +323,7 @@ GameObject:
   - component: {fileID: 8045420090224564883}
   - component: {fileID: 3191686775546443702}
   - component: {fileID: 2100450520073431403}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: DRG_TerrorBringer
   m_TagString: Untagged
   m_Icon: {fileID: 0}

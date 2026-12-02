@@ -2,12 +2,11 @@ using UnityEngine;
 
 namespace Ahoy.Player
 {
-    // Zahim's HP bar in the top-left corner, plus a development-only lock-on marker.
+    // Zahim's HP bar in the top-left corner. ControlHintsHUD marks the lock-on target.
     // The full HUD belongs to Presentation.
     public sealed class PlayerDebugHUD : MonoBehaviour
     {
         [SerializeField] PlayerHealth health;
-        [SerializeField] LockOn lockOn;
         [SerializeField] bool show = true;
 
         [Header("HP Bar")]
@@ -41,7 +40,6 @@ namespace Ahoy.Player
         {
             if (!show) return;
             DrawHealthBar();
-            if (Debug.isDebugBuild) DrawLockOnMarker();
         }
 
         void DrawHealthBar()
@@ -54,6 +52,10 @@ namespace Ahoy.Player
                 normal = { textColor = Color.white },
             };
 
+            // Scaled like the canvas HUD (1080p reference), so small windows don't overlap the top bar.
+            float s = Screen.height / 1080f;
+            Rect barRect = new Rect(this.barRect.x * s, this.barRect.y * s, this.barRect.width * s, this.barRect.height * s);
+            labelStyle.fontSize = Mathf.RoundToInt(16f * s);
             float t = health.Max > 0f ? Mathf.Clamp01(health.Current / health.Max) : 0f;
             Color old = GUI.color;
             GUI.color = backColor;
@@ -66,12 +68,5 @@ namespace Ahoy.Player
             GUI.Label(barRect, hpLabel, labelStyle);
         }
 
-        void DrawLockOnMarker()
-        {
-            if (lockOn == null || !lockOn.HasTarget || Camera.main == null) return;
-            Vector3 screen = Camera.main.WorldToScreenPoint(lockOn.Target.position + Vector3.up * 2f);
-            if (screen.z <= 0f) return;
-            GUI.Label(new Rect(screen.x - 30f, Screen.height - screen.y - 10f, 60f, 20f), "[ ◆ ]");
-        }
     }
 }

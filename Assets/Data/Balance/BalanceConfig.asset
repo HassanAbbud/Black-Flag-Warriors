@@ -120,13 +120,15 @@ MonoBehaviour:
   crowdAllyEngageRange: 5
   bossFacingDegrees: 30
   enemyDamageScale: 1
-  lockOnRange: 15
-  lockOnBreakRange: 20
+  lockOnRange: 25
+  lockOnBreakRange: 35
   lockOnMaxAngle: 50
   lockOnDistanceWeight: 1
   lockOnSmoothing: 10
   lockOnPitch: 15
   lockOnTargetHeight: 1
+  lockOnMinPitch: -12
+  lockOnMaxPullBack: 6
   potionHealAmount: 50
   maxWadeDepth: 0.4
   portZahimRange: 3

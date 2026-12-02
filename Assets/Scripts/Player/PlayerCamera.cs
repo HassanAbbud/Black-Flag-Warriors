@@ -26,6 +26,7 @@ namespace Ahoy.Player
         Vector2 stick;
         Vector2 mouseDelta;
         bool recentering;
+        float lockPullBack;   // extra distance while locked on to a big boss
         Vector3 pivot;          // smoothed follow point
         int blockMask;          // what the camera may not pass through: scenery, not people
 
@@ -83,18 +84,23 @@ namespace Ahoy.Player
             {
                 recentering = false;
 
-                Vector3 toTarget = lockOn.Target.position + Vector3.up * balance.lockOnTargetHeight - PivotPosition;
-                toTarget.y = 0f;
-                if (toTarget.sqrMagnitude > 0.01f)
+                // Aim high on a big boss so its head, and the weak-point diamond above it, stay in view.
+                float aimHeight = Mathf.Max(balance.lockOnTargetHeight, lockOn.TargetHeight * 0.8f);
+                Vector3 toTarget = lockOn.Target.position + Vector3.up * aimHeight - PivotPosition;
+                float flat = new Vector2(toTarget.x, toTarget.z).magnitude;
+                float k = 1f - Mathf.Exp(-balance.lockOnSmoothing * dt); // frame-rate independent smoothing
+                lockPullBack = Mathf.Lerp(lockPullBack, Mathf.Min(lockOn.TargetHeight * 0.5f, balance.lockOnMaxPullBack), k);
+                if (flat > 0.1f)
                 {
                     float desiredYaw = Mathf.Atan2(toTarget.x, toTarget.z) * Mathf.Rad2Deg;
-                    float k = 1f - Mathf.Exp(-balance.lockOnSmoothing * dt); // frame-rate independent smoothing
+                    float lookUp = Mathf.Atan2(toTarget.y, flat + balance.cameraDistance) * Mathf.Rad2Deg;
                     yaw = Mathf.LerpAngle(yaw, desiredYaw, k);
-                    pitch = Mathf.Lerp(pitch, balance.lockOnPitch, k);
+                    pitch = Mathf.Lerp(pitch, Mathf.Clamp(balance.lockOnPitch - lookUp, balance.lockOnMinPitch, balance.lockOnPitch), k);
                 }
             }
             else
             {
+                lockPullBack = Mathf.Lerp(lockPullBack, 0f, 1f - Mathf.Exp(-balance.lockOnSmoothing * dt));
                 if (turn.sqrMagnitude > 0f) recentering = false;
                 if (recentering)
                 {
@@ -112,10 +118,11 @@ namespace Ahoy.Player
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
             Vector3 back = rotation * Vector3.back;
             // Pulled in front of rocks and walls instead of looking through them.
+            float wanted = balance.cameraDistance + lockPullBack;
             float distance = Physics.SphereCast(pivot, balance.cameraCollisionRadius, back, out RaycastHit hit,
-                                                balance.cameraDistance, blockMask, QueryTriggerInteraction.Ignore)
+                                                wanted, blockMask, QueryTriggerInteraction.Ignore)
                 ? hit.distance
-                : balance.cameraDistance;
+                : wanted;
             cameraTransform.SetPositionAndRotation(pivot + back * distance, rotation);
         }
     }
