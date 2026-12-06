@@ -17,6 +17,7 @@ namespace Ahoy.Enemies
 
         [Tooltip("Optional. Leave empty for a capsule test dummy. Default state must be Locomotion.")]
         [SerializeField] Animator animator;
+        [SerializeField] private AudioClip deathSound;
 
         BalanceConfig balance;
         MonsterManager manager;

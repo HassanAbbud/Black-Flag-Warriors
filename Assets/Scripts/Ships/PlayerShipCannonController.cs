@@ -14,7 +14,7 @@ namespace Ahoy.Ships
         [SerializeField] private float sensitivityX = 0.1f;   
         [SerializeField] private float sensitivityY = 0.1f;
         [SerializeField] private bool invertY = false;
-
+    
         [Header("Cursor")]
         [SerializeField] private bool lockCursor = true;
 
