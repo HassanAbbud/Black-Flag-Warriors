@@ -25,7 +25,7 @@ MonoBehaviour:
   dodgeDistance: 5
   dodgeDuration: 0.35
   dodgeInvulnerability: 0.3
-  dodgeRecovery: 0.12
+  dodgeRecovery: 0.06
   dodgeAnimationSpeed: 3.1
   guardArcDegrees: 120
   guardMoveSpeed: 3
@@ -37,7 +37,7 @@ MonoBehaviour:
   knockbackDistance: 2.5
   blowawayDistance: 5
   animationCrossFade: 0.1
-  inputBufferSeconds: 0.2
+  inputBufferSeconds: 0.25
   attackAssistRange: 5
   attackAssistAngle: 60
   hitFlashSeconds: 0.08
@@ -78,8 +78,8 @@ MonoBehaviour:
   cameraDefaultPitch: 15
   cameraPitchLimits: {x: -20, y: 60}
   cameraMouseSensitivity: 0.12
-  cameraStickSpeed: 240
-  cameraStickExponent: 1.6
+  cameraStickSpeed: 300
+  cameraStickExponent: 1.3
   cameraFollowSharpness: 16
   cameraCollisionRadius: 0.3
   cameraRecenterSpeed: 540
@@ -124,7 +124,7 @@ MonoBehaviour:
   lockOnBreakRange: 35
   lockOnMaxAngle: 50
   lockOnDistanceWeight: 1
-  lockOnSmoothing: 10
+  lockOnSmoothing: 14
   lockOnPitch: 15
   lockOnTargetHeight: 1
   lockOnMinPitch: -12

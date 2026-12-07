@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: PlayerShip
   m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.PlayerShipDef
   maxSpeed: 20
-  speedUpTime: 1.1
-  slowDownTime: 1.5
-  turnSpeed: 70
-  turnEaseTime: 0.35
+  speedUpTime: 0.7
+  slowDownTime: 1
+  turnSpeed: 95
+  turnEaseTime: 0.15
   heelAngle: 6
   inputDeadZone: 0.1
   cannonTurnSpeed: 240

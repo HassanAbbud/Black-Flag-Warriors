@@ -18,8 +18,8 @@ MonoBehaviour:
   lookHeight: 5
   lookAhead: 6
   aimUpAngle: 6
-  followSharpness: 6
+  followSharpness: 10
   mouseSensitivity: 0.12
-  stickSpeed: 150
-  recenterDelay: 2.5
-  yawSharpness: 3
+  stickSpeed: 220
+  recenterDelay: 1.5
+  yawSharpness: 7
