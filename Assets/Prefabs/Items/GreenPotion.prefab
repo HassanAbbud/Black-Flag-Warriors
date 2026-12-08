@@ -149,3 +149,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Ahoy.Player::Ahoy.Player.HealthPotion
   balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
+  pickupSound: {fileID: 8300000, guid: b6a31532fafda4340a81986b0cb1c823, type: 3}

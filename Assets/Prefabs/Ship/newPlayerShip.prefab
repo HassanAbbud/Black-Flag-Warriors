@@ -223,6 +223,7 @@ MonoBehaviour:
   ship: {fileID: 0}
   muzzlePoint: {fileID: 5609989919363777821}
   aimCamera: {fileID: 0}
+  fireSound: {fileID: 8300000, guid: b137b89c33d474169b734306f77bdbad, type: 3}
 --- !u!1001 &8884984734128014127
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -650,6 +651,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.PlayerShipHarpoon
   flightTime: 0.4
   launchHeight: 4
+  fireSound: {fileID: 8300000, guid: 8e8b657553012473a806ab51da0dc674, type: 3}
 --- !u!4 &8991287088083461316 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}

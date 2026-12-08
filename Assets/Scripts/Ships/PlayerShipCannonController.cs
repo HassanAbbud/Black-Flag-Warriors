@@ -17,6 +17,7 @@ namespace Ahoy.Ships
         [SerializeField] private Transform muzzlePoint;
         [Tooltip("Camera whose view the cannon follows. Uses the MainCamera-tagged camera if left empty.")]
         [SerializeField] private Camera aimCamera;
+        [SerializeField] private AudioClip fireSound;
 
         // Flat, normalised world direction from the cannon toward the aim point. Read by PlayerShipAimArrow.
         public Vector3 AimDirection => aimDirection;
@@ -113,6 +114,7 @@ namespace Ahoy.Ships
             if (ball == null || muzzlePoint == null)
                 return;
             GameObject shot = PoolManager.Instance.GetObject(ball.name, ball, muzzlePoint.position, muzzlePoint.rotation);
+            Sfx.Play(fireSound, muzzlePoint.position);
             if (shot.TryGetComponent(out ShipBullet bullet))
                 bullet.SetDamage(ship.CannonDamage);
         }

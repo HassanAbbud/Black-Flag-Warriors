@@ -9,9 +9,10 @@ public class Bomb : MonoBehaviour
     [SerializeField] private float explosionRadius = 5f;
     [SerializeField] private float pushForce = 8f;
     private VfxPool explosion;
+    private AudioClip explosionSound;
 
     // create a bomb at the specified position
-    public static Bomb Spawn(Vector3 position, VfxPool explosion)
+    public static Bomb Spawn(Vector3 position, VfxPool explosion, AudioClip explosionSound)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         go.name = "Bomb";
@@ -22,6 +23,7 @@ public class Bomb : MonoBehaviour
         Debug.Assert(explosion != null, "Bomb: no explosion effect assigned on the BombPlacer");
         Bomb bomb = go.AddComponent<Bomb>();
         bomb.explosion = explosion;
+        bomb.explosionSound = explosionSound;
         return bomb;
     }
 
@@ -70,6 +72,7 @@ public class Bomb : MonoBehaviour
 
         // Myles's explosion effect, from a pool that lives on the BombPlacer.
         explosion.Play(pos, Quaternion.identity);
+        Sfx.Play(explosionSound, pos);
         Destroy(gameObject);
         yield break;
     }

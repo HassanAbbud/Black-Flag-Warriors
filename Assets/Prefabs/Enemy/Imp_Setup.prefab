@@ -143,6 +143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Ahoy.Enemies::Ahoy.Enemies.Monster
   animator: {fileID: 5176140108312161917}
+  deathSound: {fileID: 8300000, guid: 56412d81dd76849979a9bfae41908af0, type: 3}
 --- !u!114 &4508294772898236832
 MonoBehaviour:
   m_ObjectHideFlags: 0

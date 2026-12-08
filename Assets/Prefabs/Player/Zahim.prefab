@@ -1016,6 +1016,8 @@ MonoBehaviour:
   hitstop: {fileID: 5677997043511607594}
   playerCamera: {fileID: 3268586980667851866}
   lockOn: {fileID: 8316293858127091791}
+  deathSound: {fileID: 8300000, guid: d3627a470a9544f4587f4cf2e82409af, type: 3}
+  dodgeSound: {fileID: 8300000, guid: bd02c6396d08f4f41b280f86cce6c061, type: 3}
 --- !u!114 &8306070750648030001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1068,7 +1070,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Ahoy.Player::Ahoy.Player.PlayerDebugHUD
   health: {fileID: 8306070750648030001}
-  lockOn: {fileID: 8316293858127091791}
   show: 1
   barRect:
     serializedVersion: 2
@@ -1187,6 +1188,12 @@ MonoBehaviour:
   block: {fileID: 8281075571684876799}
   slash: {fileID: 1698083196984151458}
   strongSlash: {fileID: 500456793543715626}
+  lightSwingSound: {fileID: 8300000, guid: 25281bfcaa1a6489894271887d9c2fae, type: 3}
+  strongSwingSound: {fileID: 8300000, guid: c7fd862fc1d73442fb2cc18541d8587d, type: 3}
+  lightHitSound: {fileID: 8300000, guid: 404fa545311b948e99178fb52a4106f6, type: 3}
+  heavyHitSound: {fileID: 8300000, guid: fccc5cf3652f744a88de5710fae07123, type: 3}
+  damagedSound: {fileID: 8300000, guid: 89b59250b5ad5439c944556968692f88, type: 3}
+  blockedSound: {fileID: 8300000, guid: 91d015bba63fa4cce8884dd5b289b95c, type: 3}
   shieldOffset: {x: 0, y: 1.2, z: 0.5}
 --- !u!114 &8316293858127091791
 MonoBehaviour:

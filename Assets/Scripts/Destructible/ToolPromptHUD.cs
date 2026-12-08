@@ -18,6 +18,7 @@ public sealed class ToolPromptHUD : MonoBehaviour
     [SerializeField] private float bottomMargin = 190f;
     [SerializeField] private float bannerSeconds = 5f;
     [SerializeField] private float fadeSpeed = 6f;
+    [SerializeField] private AudioClip unlockSound;
 
     private float alpha;
     private string key, text;
@@ -39,6 +40,7 @@ public sealed class ToolPromptHUD : MonoBehaviour
         bannerTitle = bomb ? "BOMBS OBTAINED" : "HARPOON OBTAINED";
         bannerText = bomb ? $"On foot, press {Key(Control.Bomb)} near cracked rocks" : $"At sea, press {Key(Control.Harpoon)} near a barricade";
         bannerUntil = Time.unscaledTime + bannerSeconds;
+        Sfx.Play(unlockSound, Camera.main != null ? Camera.main.transform.position : transform.position);
     }
 
     private static string Key(Control c) => ControlGlyphs.Key(c);

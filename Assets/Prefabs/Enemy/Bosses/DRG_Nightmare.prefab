@@ -352,6 +352,9 @@ MonoBehaviour:
   animator: {fileID: 3774065177959725249}
   player: {fileID: 0}
   locationId: 0
+  roarSound: {fileID: 8300000, guid: 19147dd5b198543c5bbd3fde52126c11, type: 3}
+  warningSound: {fileID: 8300000, guid: 183ed21aed5d245b6ac307d4420f0b06, type: 3}
+  deathSound: {fileID: 8300000, guid: b5552dc8658b24a8e9ba58c7d4befe6c, type: 3}
 --- !u!114 &4271831153008886419
 MonoBehaviour:
   m_ObjectHideFlags: 0

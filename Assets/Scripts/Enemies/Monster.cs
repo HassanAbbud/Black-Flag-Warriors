@@ -223,6 +223,7 @@ namespace Ahoy.Enemies
             DropToken();
             SetState(MonsterState.Dead);
             EnemyCombat.Play(animator, MonsterAnimatorIds.Death, def.animationCrossFade);
+            Sfx.Play(deathSound, transform.position);
             manager.NotifyDied(this);
         }
 

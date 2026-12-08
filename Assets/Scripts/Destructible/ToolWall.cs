@@ -16,6 +16,7 @@ public sealed class ToolWall : MonoBehaviour
     [Tooltip("Switched on when the wall falls, e.g. the sea dragon the barricade at 8 hides.")]
     [SerializeField] private GameObject[] revealOnBreak = new GameObject[0];
     [SerializeField] private float fallTime = 0.8f;
+    [SerializeField] private AudioClip breakSound;
 
     public ToolType Tool => tool;
     public bool Broken { get; private set; }
@@ -55,6 +56,7 @@ public sealed class ToolWall : MonoBehaviour
         foreach (GameObject go in revealOnBreak)
             if (go != null) go.SetActive(true);
         Debug.Log($"{name}: opened by the {tool}", this);
+        Sfx.Play(breakSound, transform.position);
         StartCoroutine(Fall());
     }
 

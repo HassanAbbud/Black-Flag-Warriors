@@ -22,6 +22,14 @@ namespace Ahoy.Player
         [Tooltip("The arc on strong swings and the Smash, in its own colour. Empty = the light arc.")]
         [SerializeField] VfxPool strongSlash;
 
+        [Header("Sounds (Myles's combat SFX)")]
+        [SerializeField] AudioClip lightSwingSound;
+        [SerializeField] AudioClip strongSwingSound;
+        [SerializeField] AudioClip lightHitSound;
+        [SerializeField] AudioClip heavyHitSound;
+        [SerializeField] AudioClip damagedSound;
+        [SerializeField] AudioClip blockedSound;
+
         [Tooltip("Where block sparks appear, in Zahim's local space (metres).")]
         [SerializeField] Vector3 shieldOffset = new Vector3(0f, 1.2f, 0.5f);
 
@@ -50,24 +58,32 @@ namespace Ahoy.Player
             VfxPool pool = hit.Attack.hitVfx == HitVfxKind.Heavy ? heavyHit : lightHit;
             pool.Play(hit.Point, facing);
 
-            // One shake per swing beat, not one per scuttler.
-            if (hit.Hitstopped) shake.AddTrauma(hit.Attack.shakeTrauma);
+            // One shake and one hit sound per swing beat, not one per scuttler.
+            if (!hit.Hitstopped) return;
+            shake.AddTrauma(hit.Attack.shakeTrauma);
+            Sfx.Play(hit.Attack.hitVfx == HitVfxKind.Heavy ? heavyHitSound : lightHitSound, hit.Point);
         }
 
         // An arc around Zahim at the swing's height, facing the way he swings.
-        void OnSwung(AttackDef swing) =>
-            (swing.hitVfx == HitVfxKind.Heavy && strongSlash != null ? strongSlash : slash).Play(transform.position + Vector3.up * swing.hitboxCenter.y, transform.rotation);
+        void OnSwung(AttackDef swing)
+        {
+            bool strong = swing.hitVfx == HitVfxKind.Heavy;
+            (strong && strongSlash != null ? strongSlash : slash).Play(transform.position + Vector3.up * swing.hitboxCenter.y, transform.rotation);
+            Sfx.Play(strong ? strongSwingSound : lightSwingSound, transform.position);
+        }
 
         void OnDamaged(Vector3 origin)
         {
             flash.Flash();
             shake.AddTrauma(balance.playerHitTrauma);
+            Sfx.Play(damagedSound, transform.position);
         }
 
         void OnBlocked(Vector3 origin)
         {
             block.Play(transform.TransformPoint(shieldOffset), transform.rotation);
             shake.AddTrauma(balance.blockTrauma);
+            Sfx.Play(blockedSound, transform.position);
         }
     }
 }

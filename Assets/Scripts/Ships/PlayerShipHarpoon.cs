@@ -14,6 +14,7 @@ namespace Ahoy.Ships
         [SerializeField] private float flightTime = 0.4f;
         [Tooltip("Where the rope leaves the ship, above its pivot.")]
         [SerializeField] private float launchHeight = 4f;
+        [SerializeField] private AudioClip fireSound;
 
         private InputAction fire;
         private LineRenderer rope;
@@ -62,6 +63,7 @@ namespace Ahoy.Ships
             target = ToolWall.Nearest(ToolType.Harpoon, transform.position);
             if (target == null) return;
             flown = 0f;
+            Sfx.Play(fireSound, from);
             rope.SetPosition(0, from);
             rope.SetPosition(1, from);
             rope.enabled = true;

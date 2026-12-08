@@ -20,6 +20,7 @@ namespace Ahoy.Player
         [SerializeField] PlayerCamera playerCamera;
         [SerializeField] LockOn lockOn;
         [SerializeField] private AudioClip deathSound;
+        [SerializeField] private AudioClip dodgeSound;
 
         // previous, next. Raised only when the state actually changes.
         public event Action<MotorState, MotorState> StateChanged;
@@ -144,7 +145,7 @@ namespace Ahoy.Player
             if (State == MotorState.Dead) return;
             SetState(MotorState.Dead);
             animator.CrossFadeInFixedTime(PlayerAnimatorIds.Death, balance.animationCrossFade);
-            
+            Sfx.Play(deathSound, transform.position);
         }
 
         public void Teleport(Vector3 position, Quaternion rotation)
@@ -335,6 +336,7 @@ namespace Ahoy.Player
         void StartDodge()
         {
             dodgeBuffer.Clear();
+            Sfx.Play(dodgeSound, transform.position);
 
             Vector3 direction = CameraRelative(moveInput);
             direction = direction.sqrMagnitude > 0f ? direction.normalized : transform.forward;

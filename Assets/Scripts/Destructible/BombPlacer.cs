@@ -8,6 +8,7 @@ public class BombPlacer : MonoBehaviour
 {
     [Tooltip("The explosion effect each bomb plays when it goes off.")]
     [SerializeField] private VfxPool explosion;
+    [SerializeField] private AudioClip explosionSound;
 
     [SerializeField]
     private InputAction placeAction = new InputAction(
@@ -34,7 +35,7 @@ public class BombPlacer : MonoBehaviour
     private void OnPlace(InputAction.CallbackContext ctx)
     {
         if (!ToolUnlocks.Has(ToolType.Bomb)) return;   // W8.2: the elder's reward for mission 4
-        Bomb.Spawn(transform.position + transform.forward * 1.5f + Vector3.up * 0.5f, explosion);
+        Bomb.Spawn(transform.position + transform.forward * 1.5f + Vector3.up * 0.5f, explosion, explosionSound);
     }
 }
 

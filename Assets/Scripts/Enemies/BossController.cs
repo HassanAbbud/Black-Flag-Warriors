@@ -206,6 +206,7 @@ namespace Ahoy.Enemies
         {
             SetState(BossState.Dead);
             EnemyCombat.Play(animator, MonsterAnimatorIds.Death, def.animationCrossFade);
+            Sfx.Play(deathSound, transform.position, 0.8f);
             controller.enabled = false;
             Died?.Invoke(this);
             BattleEvents.RaiseUnitKilled(this, null);   // KO count and the battle simulation (R64)
@@ -246,6 +247,7 @@ namespace Ahoy.Enemies
                             SetState(BossState.Roar);
                             stateSeconds = def.roarSeconds;
                             EnemyCombat.Play(animator, MonsterAnimatorIds.Roar, def.animationCrossFade);
+                            Sfx.Play(roarSound, transform.position, 0.6f);
                         }
                         else SetState(BossState.Chase);
                     }
@@ -507,7 +509,11 @@ namespace Ahoy.Enemies
             if (next != BossState.Recover && next != BossState.Punish) punishOpen = false;
 
             if (previous == BossState.Telegraph && next != BossState.Telegraph) TelegraphEnded?.Invoke();
-            if (next == BossState.Telegraph) TelegraphStarted?.Invoke(attack);
+            if (next == BossState.Telegraph)
+            {
+                Sfx.Play(warningSound, transform.position);   // the wind-up: dodge, or hit the diamond
+                TelegraphStarted?.Invoke(attack);
+            }
             if ((next == BossState.Idle || next == BossState.Chase) &&
                 previous != BossState.Idle && previous != BossState.Chase)
                 EnemyCombat.Play(animator, MonsterAnimatorIds.Locomotion, def.animationCrossFade);

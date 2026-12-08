@@ -18,9 +18,8 @@ namespace Ahoy.Player
             if (player == null || !player.IsAlive) return;
 
             player.Heal(balance.potionHealAmount);
+            Sfx.Play(pickupSound, transform.position);
             gameObject.SetActive(false);
-
-            
         }
     }
 }

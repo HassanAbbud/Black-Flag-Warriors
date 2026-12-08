@@ -48384,6 +48384,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombPlacer
   explosion: {fileID: 908960997}
+  explosionSound: {fileID: 8300000, guid: 55af71f83db7d48489998fbaf8dd7035, type: 3}
   placeAction:
     m_Name: PlaceBomb
     m_Type: 1
@@ -120948,6 +120949,7 @@ MonoBehaviour:
   reach: 14
   revealOnBreak: []
   fallTime: 0.8
+  breakSound: {fileID: 8300000, guid: f338b745ffa8a469ab02f22e1e11133e, type: 3}
 --- !u!65 &733474029
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -121893,6 +121895,7 @@ MonoBehaviour:
   reach: 30
   revealOnBreak: []
   fallTime: 0.8
+  breakSound: {fileID: 8300000, guid: 0830dfb6a614b40c5aed6f0eb8b42855, type: 3}
 --- !u!4 &739329919
 Transform:
   m_ObjectHideFlags: 0
@@ -218216,6 +218219,7 @@ MonoBehaviour:
   reach: 14
   revealOnBreak: []
   fallTime: 0.8
+  breakSound: {fileID: 8300000, guid: f338b745ffa8a469ab02f22e1e11133e, type: 3}
 --- !u!65 &1337800384
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -263951,6 +263955,7 @@ MonoBehaviour:
   revealOnBreak:
   - {fileID: 744784290}
   fallTime: 0.8
+  breakSound: {fileID: 8300000, guid: 0830dfb6a614b40c5aed6f0eb8b42855, type: 3}
 --- !u!1001 &1616690092
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -264594,6 +264599,7 @@ MonoBehaviour:
   bottomMargin: 190
   bannerSeconds: 5
   fadeSpeed: 6
+  unlockSound: {fileID: 8300000, guid: a5f6f9a7711be4364a3d6625a8cb886b, type: 3}
 --- !u!114 &1620747267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276775,6 +276781,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7042679658888533827, guid: b34fed6350bd42809df177886ae6e979, type: 3}
   m_PrefabInstance: {fileID: 1689484841}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1690473141
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1690473143}
+  - component: {fileID: 1690473142}
+  m_Layer: 0
+  m_Name: SFX Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1690473142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690473141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f62269a30a1496e9d6d1eff6c613d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Audio::Ahoy.Audio.SfxPlayer
+  voices: 24
+  output: {fileID: -3654980257071778613, guid: f4b23d79db3dcde4889915c8321b5493, type: 2}
+  pitchJitter: 0.06
+  minGap: 0.05
+  fallbackVolume: 0.8
+--- !u!4 &1690473143
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690473141}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1691338994
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -349150,3 +349205,4 @@ SceneRoots:
   - {fileID: 1390744294}
   - {fileID: 1620747268}
   - {fileID: 785444464}
+  - {fileID: 1690473143}
