@@ -11,9 +11,12 @@ namespace Ahoy.Ships
         [SerializeField] private Transform berth;
         [Tooltip("Where Zahim stands when he steps off, and the spot he must be near to board.")]
         [SerializeField] private Transform landing;
+        [Tooltip("Optional. A harpoon wall that closes this port until it is pulled down (W8.2).")]
+        [SerializeField] private ToolWall blocker;
 
         public Transform Berth => berth;
         public Transform Landing => landing;
+        public bool Open => blocker == null || blocker.Broken;
 
         private void Awake()
         {

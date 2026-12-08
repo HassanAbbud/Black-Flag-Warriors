@@ -26,20 +26,51 @@ public class QuestManager : MonoBehaviour
         Instance = this;
     }
 
-    private void OnEnable() => GameEvents.OnTargetDestroyed += HandleTargetDestroyed;
-    private void OnDisable() => GameEvents.OnTargetDestroyed -= HandleTargetDestroyed;
+    private void OnEnable()
+    {
+        GameEvents.OnTargetDestroyed += HandleTargetDestroyed;
+        BattleEvents.LocationChanged += HandleLocationChanged;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnTargetDestroyed -= HandleTargetDestroyed;
+        BattleEvents.LocationChanged -= HandleLocationChanged;
+    }
 
     public void StartQuest(QuestData data)
     {
-        activeQuests.Add(new QuestProgress { data = data });
+        var q = new QuestProgress { data = data };
+        activeQuests.Add(q);
         Debug.Log($"accept mission：{data.title}");
+        // W8.2: a location quest already won before the elder gave it counts at once.
+        if (data.locationId != 0 && BattleContext.Progress.TryGetLocation(data.locationId, out BattleLocationStatus status)
+            && status.Holder == Faction.Village)
+            Complete(q);
+    }
+
+    // W8.2: an elder's mission is won when its location falls to the village.
+    private void HandleLocationChanged(int locationId, Faction holder)
+    {
+        if (holder != Faction.Village) return;
+        foreach (var q in activeQuests)
+            if (!q.completed && q.data.locationId == locationId) Complete(q);
+    }
+
+    private void Complete(QuestProgress q)
+    {
+        q.current = Mathf.Max(1, q.data.requiredAmount);
+        q.completed = true;
+        OnQuestUpdated?.Invoke(q);
+        OnQuestCompleted?.Invoke(q);
+        BattleEvents.RaiseQuestCompleted(q.data.questId);   // score on the game-over screen
     }
 
     private void HandleTargetDestroyed(Faction targetFaction)
     {
         foreach (var q in activeQuests)
         {
-            if (q.completed || q.data.targetFaction != targetFaction) continue;
+            if (q.completed || q.data.locationId != 0 || q.data.targetFaction != targetFaction) continue;
 
             q.current++;
             OnQuestUpdated?.Invoke(q);
