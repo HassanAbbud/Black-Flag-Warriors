@@ -118,15 +118,11 @@ namespace Ahoy.Portal
             if (monsters != null) monsters.UnitDied += OnCrowdDied;
             BattleEvents.LocationChanged += OnLocationChanged;
 
-
-
             // Get the portal's minimap marker
             if (gameObject.TryGetComponent(out minimapMarker))
             {
-                minimapMarker = gameObject.GetComponent<MinimapMarker>();
                 Sealed += ChangeMiniMapColor;
             }
-
         }
 
         void OnDisable()
@@ -146,6 +142,15 @@ namespace Ahoy.Portal
             BattleEvents.RaisePortalPhaseChanged(locationId, phase);
             BattleEvents.RaisePortalMeterChanged(locationId, Progress);
 
+            // Register this portal as a guide target (if the marker is marked as one).
+            // If the portal starts already sealed, register-then-immediately-unregister so the queue
+            // skips it.
+            if (minimapMarker != null && minimapMarker.isGuideTarget)
+            {
+                MinimapController.RegisterGuide(minimapMarker);
+                if (phase == PortalPhase.Sealed)
+                    MinimapController.UnregisterGuide(minimapMarker);
+            }
         }
 
         // Change the minimap marker color to grey when the portal is sealed
@@ -165,6 +170,14 @@ namespace Ahoy.Portal
             alive.Clear();
             warnedPoolDry = false;
             Debug.Log($"{name}: left undefended, the portal reopened", this);
+
+            // The portal is reopening: put it back at the front of the guide queue.
+            if (minimapMarker != null && minimapMarker.isGuideTarget)
+            {
+                minimapMarker.color = Color.white; // restore the marker color (ChangeMiniMapColor greyed it)
+                MinimapController.RegisterGuide(minimapMarker);
+            }
+
             SetPhase(PortalPhase.Open);
         }
 
@@ -237,6 +250,10 @@ namespace Ahoy.Portal
                     RemoveMinions();
                     Debug.Log($"{name}: boss defeated, portal sealed", this);
                     Sealed?.Invoke();
+
+                    // The portal is completed: advance the minimap guide queue to the next target.
+                    if (minimapMarker != null && minimapMarker.isGuideTarget)
+                        MinimapController.UnregisterGuide(minimapMarker);
                     break;
             }
             PhaseChanged?.Invoke(next);
