@@ -88037,9 +88037,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecc3624dcff9b40c68a8d458ecd3881d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.SeaPortalGuardian
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalGuardian
   locationId: 8
   guardian: {fileID: 744784288}
+  portal: {fileID: 150343831}
+  look: {fileID: 11400000, guid: a8f435ab372001c4cabb3eeee2986fb9, type: 2}
 --- !u!1001 &541155599
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -112574,9 +112576,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecc3624dcff9b40c68a8d458ecd3881d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.SeaPortalGuardian
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalGuardian
   locationId: 5
   guardian: {fileID: 85993120}
+  portal: {fileID: 381378213}
+  look: {fileID: 11400000, guid: a8f435ab372001c4cabb3eeee2986fb9, type: 2}
 --- !u!1001 &686100839
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -123686,9 +123690,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecc3624dcff9b40c68a8d458ecd3881d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.SeaPortalGuardian
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalGuardian
   locationId: 2
   guardian: {fileID: 1151971259}
+  portal: {fileID: 857132300}
+  look: {fileID: 11400000, guid: a8f435ab372001c4cabb3eeee2986fb9, type: 2}
 --- !u!1001 &751993552
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -41,6 +41,15 @@ namespace Ahoy.Bosses
         public float fireballDamage = 60f;
         public HitReaction fireballReaction = HitReaction.Knockback;
 
+        [Header("Swoop (the window to hit it)")]
+        [Tooltip("Metres above the sea it dives down to before each volley. Low enough that the ship's " +
+                 "cannon (10° barrel, ~4 m of rise) can reach its hitbox.")]
+        public float swoopAltitude = 3f;
+        [Tooltip("Seconds it stays low after breathing before it climbs back out of reach.")]
+        public float lowSeconds = 2.5f;
+        [Tooltip("Longest a dive may take; if it is still not low by then it breathes anyway.")]
+        public float maxDiveSeconds = 3f;
+
         [Header("Death")]
         [Tooltip("Seconds it falls into the sea before it is switched off.")]
         public float deathSeconds = 4f;

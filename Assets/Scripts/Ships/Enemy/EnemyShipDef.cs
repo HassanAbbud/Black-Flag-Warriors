@@ -66,6 +66,16 @@ namespace Ahoy.Ships
         [Tooltip("Fastest it is shoved sideways out of an overlap, metres per second. Keeps a collision a push, not a teleport.")]
         public float maxPushSpeed = 12f;
 
+        [Header("Staying at sea")]
+        [Tooltip("The seabed must be at least this far below the hull's waterline, metres. Land and shallows count as blocked.")]
+        public float keelClearance = 0.15f;
+        [Tooltip("Rocks, docks, towers: colliders on these layers block it. Ships are left to the avoidance.")]
+        public LayerMask obstacleMask = 1 | (1 << 8);   // Default, Obstacle
+        [Tooltip("Metres past the bow it looks for land before steering round it.")]
+        public float landLookAhead = 18f;
+        [Tooltip("Degrees between the headings it tries when the way ahead is blocked.")]
+        public float landProbeStep = 25f;
+
         [Header("Cannons")]
         [Tooltip("Seconds between broadsides from the same side.")]
         public float fireCooldown = 3f;

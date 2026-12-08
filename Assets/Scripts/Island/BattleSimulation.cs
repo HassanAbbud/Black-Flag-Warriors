@@ -294,8 +294,10 @@ namespace Ahoy.Island
 
             if (location.holder == Faction.Village)
             {
-                // The village itself never changes hands; it loses integrity instead.
-                if (d.kind == LocationKind.Village || location.seen) return;
+                // The village itself never changes hands; it loses integrity instead. Nor does a place
+                // reached only by sea: no village soldiers are out there to lose it, so a sunk sea
+                // guardian stays sunk (SeaPortalGuardian never brings it back).
+                if (d.kind == LocationKind.Village || !location.OnLand || location.seen) return;
                 if (location.allies <= empty && location.monsters >= d.captureStrength)
                     SetHolder(location, Faction.Monsters);
                 return;
