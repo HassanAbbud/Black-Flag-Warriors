@@ -11599,6 +11599,8 @@ MonoBehaviour:
   color: {r: 0.2941177, g: 0, b: 0.509804, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &70313248
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16355,6 +16357,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &98424424
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17527,6 +17531,8 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &107674554
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41869,6 +41875,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &244899046
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44960,6 +44968,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 1, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &267696246
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48393,6 +48403,8 @@ MonoBehaviour:
   color: {r: 0.482353, g: 0.4078432, b: 0.9333334, a: 1}
   clampToEdge: 0
   rotateWithTarget: 1
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!114 &291934805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55253,6 +55265,8 @@ MonoBehaviour:
   color: {r: 1, g: 1, b: 1, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &331460905
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -79893,6 +79907,8 @@ MonoBehaviour:
   color: {r: 0, g: 1, b: 0.9825753, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &490567373
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100491,6 +100507,8 @@ MonoBehaviour:
   color: {r: 0.5450981, g: 0.2705882, b: 0.07450981, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &606613638
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141296,6 +141314,8 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 1
+  guideOrder: 1
 --- !u!1001 &857555400
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -142576,6 +142596,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!114 &864092691 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2985946835245338432, guid: bdae10cb7446b422f888574026229096, type: 3}
@@ -146169,6 +146191,8 @@ MonoBehaviour:
   color: {r: 0.5450981, g: 0.2705882, b: 0.07450981, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &884894422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -174268,6 +174292,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1057274962
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -187235,6 +187261,8 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 1
+  guideOrder: 0
 --- !u!1001 &1144764848
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -193560,6 +193588,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1189924746
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -193757,6 +193787,8 @@ MonoBehaviour:
   color: {r: 0.2941177, g: 0, b: 0.509804, a: 1}
   clampToEdge: 0
   rotateWithTarget: 1
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1192797182
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -195645,6 +195677,8 @@ MonoBehaviour:
   color: {r: 0.5450981, g: 0.2705882, b: 0.07450981, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1202097593
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -211724,6 +211758,9 @@ MonoBehaviour:
   bigMapScreenFraction: 0.92
   transitionTime: 0.25
   bigMapIconScale: 0.8
+  guideBlinkSpeed: 3
+  guideBlinkMinAlpha: 0.15
+  guideScalePulse: 0.25
 --- !u!1001 &1296152251
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -224899,6 +224936,8 @@ MonoBehaviour:
   color: {r: 0.5450981, g: 0.2705882, b: 0.07450981, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1376677799
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -238442,6 +238481,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 1, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1463837948
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -243612,6 +243653,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 1, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1496569828
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -249100,6 +249143,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1531607696
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -255377,6 +255422,8 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1564042171
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -257414,6 +257461,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1575223477
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -269827,6 +269876,8 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1650846102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -274762,6 +274813,8 @@ MonoBehaviour:
   color: {r: 0.5450981, g: 0.2705882, b: 0.07450981, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1678658192
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -287789,6 +287842,8 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1756331468
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -290439,6 +290494,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1774036779
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -293804,6 +293861,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 1, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1797456138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -302603,6 +302662,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 1, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1863444502
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -304100,6 +304161,8 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1873517676
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -307700,6 +307763,8 @@ MonoBehaviour:
   color: {r: 0.5450981, g: 0.2705882, b: 0.07450981, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1892336227
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -315995,6 +316060,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1939896992
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -320805,6 +320872,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &1974580202
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -327810,6 +327879,8 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!4 &2016003698 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8697861937377469752, guid: 917ff4d24e124413b9e6e05c83ddfc57, type: 3}
@@ -338419,6 +338490,8 @@ MonoBehaviour:
   color: {r: 0.2941177, g: 0, b: 0.509804, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &2077002852
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -346878,6 +346951,8 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &2138156917
 PrefabInstance:
   m_ObjectHideFlags: 0
