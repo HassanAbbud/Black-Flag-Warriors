@@ -43,10 +43,11 @@ MonoBehaviour:
   fireCooldown: 1.6
   cannonStagger: 0.08
   broadsideArc: 45
-  muzzleSpeed: 35
-  aimSpread: 2
+  muzzleSpeed: 26
+  aimSpread: 3
   aimHeight: 1
-  leadFraction: 0.5
+  leadFraction: 0
   cannonDamage: 80
   hitReaction: 2
+  bossName: Boss Warship
   burnSeconds: 3

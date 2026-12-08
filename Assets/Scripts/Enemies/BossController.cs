@@ -21,7 +21,7 @@ namespace Ahoy.Enemies
     //      guardian outright; a giant loses a share of its health and lies Downed for a while.
     // Swings hit Zahim and any ally standing in the hitbox. Allies never drain the gauge.
     [RequireComponent(typeof(CharacterController))]
-    public sealed class BossController : MonoBehaviour, IUnit
+    public sealed class BossController : MonoBehaviour, IUnit, IBossHealth
     {
         public enum BossState { Idle, Chase, Telegraph, Strike, Recover, Punish, Staggered, Downed, Dead, Roar }
 
@@ -88,6 +88,15 @@ namespace Ahoy.Enemies
         public float Strength => def.strength;   // R64
         public IWeakPoint WeakPoint { get; private set; }
 
+        // ── IBossHealth: the bar at the bottom of the screen ─────────────────────────
+        // Guardians, giants and heralds only; watchtower captains are not bosses.
+        public string BossName => !string.IsNullOrEmpty(def.displayName) ? def.displayName : def.name;
+        public bool IsEngaged =>
+            def.showHealthBar && def.tier >= Tier.Guardian && IsAlive && state != BossState.Idle && PlayerPresent();
+
+        bool PlayerPresent() =>
+            motor != null && !motor.IsDead && (playerObject == null || playerObject.activeInHierarchy);
+
         void Awake()
         {
             health = def.maxHealth;
@@ -106,11 +115,13 @@ namespace Ahoy.Enemies
         void OnEnable()
         {
             if (gauge != null) gauge.SmashLanded += OnSmashLanded;
+            BattleContext.Bosses.Add(this);
         }
 
         void OnDisable()
         {
             if (gauge != null) gauge.SmashLanded -= OnSmashLanded;
+            BattleContext.Bosses.Remove(this);
         }
 
         void Start()

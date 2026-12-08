@@ -42,6 +42,8 @@ namespace Ahoy.Ships
         public PlayMode Mode { get; private set; } = PlayMode.OnFoot;
         // True while a press of Interact would switch right now. For a prompt HUD to read.
         public bool CanSwitch { get; private set; }
+        // The player ship's root object, e.g. for the ship's HP bar.
+        public GameObject Ship => ship;
 
         private IPlayerMotor zahimMotor;
         private PlayerInput zahimInput;

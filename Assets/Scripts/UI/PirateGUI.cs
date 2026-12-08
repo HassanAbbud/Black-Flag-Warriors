@@ -64,6 +64,26 @@ public static class PirateGUI
         GUI.color = old;
     }
 
+    // A health panel (boss, Zahim, ship): name in gold on the left, HP text on the right, and a bar
+    // along the bottom: gold rule, dark track, pale damage trail, then the fill. fill and trail are
+    // 0..1. s is the 1080p scale. The caller makes the styles once and sets their font sizes.
+    public static void HealthPanel(Rect box, float s, float barHeight, string title, string hpText,
+                                   float fill, float trail, Color fillColor, Color trailColor,
+                                   GUIStyle titleStyle, GUIStyle hpStyle)
+    {
+        float pad = 16f * s;
+        float x = box.x + pad, inner = box.width - pad * 2f;
+        GUI.Box(box, GUIContent.none, Panel);
+        GUI.Label(new Rect(x, box.y + 7f * s, inner * 0.62f, 24f * s), title, titleStyle);
+        GUI.Label(new Rect(x + inner * 0.4f, box.y + 7f * s, inner * 0.6f, 24f * s), hpText, hpStyle);
+
+        Rect bar = new Rect(x, box.yMax - barHeight - 16f * s, inner, barHeight);
+        Fill(new Rect(bar.x - 1.5f * s, bar.y - 1.5f * s, bar.width + 3f * s, bar.height + 3f * s), GoldDark);
+        Fill(bar, new Color(0.05f, 0.03f, 0.02f, 1f));
+        Fill(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(trail), bar.height), trailColor);
+        Fill(new Rect(bar.x, bar.y, bar.width * Mathf.Clamp01(fill), bar.height), fillColor);
+    }
+
     private static GUIStyle MakeBox(int radius, float border, Color fill, Color edge, TextAnchor anchor)
     {
         var tex = new Texture2D(TextureSize, TextureSize, TextureFormat.RGBA32, false)

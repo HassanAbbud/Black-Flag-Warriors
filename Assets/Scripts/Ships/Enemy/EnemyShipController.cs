@@ -11,7 +11,7 @@ namespace Ahoy.Ships
     // Dead: health hit 0 - cannons fall silent, it burns, then it is switched off (never destroyed).
     // Targets are found by tag (PlayerShip / Player), so respawned ones are picked up on their own.
     [DisallowMultipleComponent]
-    public sealed class EnemyShipController : ShipController, IShipDamageable
+    public sealed class EnemyShipController : ShipController, IShipDamageable, IBossHealth
     {
         // State: one enum, one switch, every transition through SetState.
         public enum ShipState { Wander, Idle, Engage, Bombard, Dead }
@@ -21,14 +21,14 @@ namespace Ahoy.Ships
         // Below this squared length a heading is noise, and its direction flips frame to frame.
         // A numerical guard, not a tuning value.
         private const float MinSteer = 0.01f;
-        private const int MaxObstacleHits = 8;   // query buffer capacity, not a tuning value
-        private const int WanderPointTries = 6;  // attempts at a wander point that is open sea
 
         [SerializeField] private EnemyShipDef def;
         [Tooltip("Told who to shoot at while engaging. Found on this ship automatically if left empty.")]
         [SerializeField] private EnemyShipCannons cannons;
         [Tooltip("Keeps it clear of other ships. Found on this ship automatically if left empty.")]
         [SerializeField] private EnemyShipAvoidance avoidance;
+        [Tooltip("Keeps it off islands and rocks. Found on this ship automatically if left empty; without one it sails straight through land.")]
+        [SerializeField] private EnemyShipLandAvoidance land;
         [Tooltip("A vfx_Flames_01 instance placed as a child of this ship. Played when the ship is destroyed.")]
         [SerializeField] private ParticleSystem deathFlames;
 
@@ -42,6 +42,13 @@ namespace Ahoy.Ships
         private bool isAlive = true;
         public bool IsAlive => isAlive;
 
+        // IBossHealth: only ships whose def names them a boss show a bar, while they fight.
+        public string BossName => def.bossName;
+        public float Health => Mathf.Max(0, shipHealth);
+        public float MaxHealth => maxHealth;
+        public bool IsEngaged => !string.IsNullOrEmpty(def.bossName) && isAlive
+                                 && (state == ShipState.Engage || state == ShipState.Bombard);
+
         private ShipState state;
         private Transform target;   // the player ship (Engage) or the player on land (Bombard)
         private readonly System.Collections.Generic.List<GameObject> tagged = new System.Collections.Generic.List<GameObject>(4);
@@ -54,12 +61,6 @@ namespace Ahoy.Ships
         private int maxHealth;
         private float orbitSign = 1f;   // +1 anticlockwise / -1 clockwise, seen from above
         private float engageRadius;     // this ship's own circling distance for the current fight
-        private float halfLength;       // pivot to bow, metres (scaled)
-        private float halfWidth;        // pivot to side, metres (scaled)
-        private readonly Collider[] obstacleHits = new Collider[MaxObstacleHits];
-        // Obstacles the hull already sat in when it spawned (e.g. the sea portal a guardian floats
-        // in). It could never sail out of them if they counted, so they are ignored.
-        private readonly System.Collections.Generic.List<Collider> spawnedInside = new System.Collections.Generic.List<Collider>(4);
 
         // Own components are resolved once here, never per frame.
         private void Awake()
@@ -68,33 +69,17 @@ namespace Ahoy.Ships
                 TryGetComponent(out cannons);
             if (avoidance == null)
                 TryGetComponent(out avoidance);
+            if (land == null)
+                TryGetComponent(out land);
+            if (land != null)
+                land.Init();   // ready before OnEnable picks the first wander point
             maxHealth = shipHealth;
-            MeasureHull();
-        }
-
-        // Hull size for the land checks, from its box collider (in the ship's own axes), else a
-        // rough guess from its meshes.
-        private void MeasureHull()
-        {
-            Vector3 scale = transform.lossyScale;
-            if (TryGetComponent(out BoxCollider box))
-            {
-                halfLength = box.size.z * Mathf.Abs(scale.z) * 0.5f;
-                halfWidth = box.size.x * Mathf.Abs(scale.x) * 0.5f;
-                return;
-            }
-            Bounds bounds = new Bounds(transform.position, Vector3.zero);
-            foreach (MeshRenderer r in GetComponentsInChildren<MeshRenderer>())
-                bounds.Encapsulate(r.bounds);
-            halfLength = Mathf.Max(bounds.extents.x, bounds.extents.z, 1f);
-            halfWidth = Mathf.Max(Mathf.Min(bounds.extents.x, bounds.extents.z), 1f);
         }
 
         // Pooled or respawned ships reset their own state here.
         private void OnEnable()
         {
             home = transform.position;
-            RememberSpawnOverlaps();
             speed = 0f;
             nextScanAt = 0f;
             target = null;
@@ -102,8 +87,12 @@ namespace Ahoy.Ships
             isAlive = true;
             if (deathFlames != null)
                 deathFlames.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (!string.IsNullOrEmpty(def.bossName))
+                BattleContext.Bosses.Add(this);
             SetState(ShipState.Wander);
         }
+
+        private void OnDisable() => BattleContext.Bosses.Remove(this);
 
         private void Update()
         {
@@ -296,8 +285,8 @@ namespace Ahoy.Ships
             }
             if (direction.sqrMagnitude < MinSteer)
                 direction = transform.forward;   // wants and avoidance cancel out: hold course rather than flip
-            if (targetSpeed > 0f)
-                direction = ClearHeading(direction);   // round islands and rocks, not through them
+            if (targetSpeed > 0f && land != null)
+                direction = land.ClearHeading(direction);   // round islands and rocks, not through them
             if (direction.sqrMagnitude > 0.0001f)
             {
                 Quaternion wanted = Quaternion.LookRotation(direction);
@@ -310,7 +299,7 @@ namespace Ahoy.Ships
             // Last resort, as the player ship does: never sail the bow into land or a rock. It
             // stops dead and keeps turning toward the clear heading until it can go again.
             Vector3 next = transform.position + transform.forward * (speed * dt);
-            if (speed > 0f && Blocked(next + transform.forward * halfLength, next.y))
+            if (speed > 0f && land != null && land.BowBlocked(next))
             {
                 speed = 0f;
                 return;
@@ -318,100 +307,15 @@ namespace Ahoy.Ships
             transform.position = next;
         }
 
-        // The wanted heading if the sea ahead is clear; otherwise the nearest clear one, trying
-        // further and further round on both sides (the side the bow already points first, so it
-        // doesn't flip between the two). Nothing clear: turn back.
-        private Vector3 ClearHeading(Vector3 wanted)
-        {
-            wanted.y = 0f;
-            if (wanted.sqrMagnitude < 0.0001f)
-                return wanted;
-            wanted.Normalize();
-            if (PathClear(wanted))
-                return wanted;
-
-            float step = Mathf.Max(5f, def.landProbeStep);
-            for (float angle = step; angle <= 180f; angle += step)
-            {
-                Vector3 left = Quaternion.Euler(0f, -angle, 0f) * wanted;
-                Vector3 right = Quaternion.Euler(0f, angle, 0f) * wanted;
-                bool leftFirst = Vector3.Dot(left, transform.forward) >= Vector3.Dot(right, transform.forward);
-                Vector3 first = leftFirst ? left : right;
-                Vector3 second = leftFirst ? right : left;
-                if (PathClear(first))
-                    return first;
-                if (PathClear(second))
-                    return second;
-            }
-            return -transform.forward;
-        }
-
-        // Open sea from the bow out to landLookAhead along this heading.
-        private bool PathClear(Vector3 heading)
-        {
-            Vector3 position = transform.position;
-            Vector3 bow = position + heading * halfLength;
-            float reach = Mathf.Max(def.landLookAhead, halfWidth);
-            return !Blocked(bow + heading * (reach * 0.5f), position.y)
-                && !Blocked(bow + heading * reach, position.y);
-        }
-
-        // Land or shallows under the point, or a rock, dock or tower at it. Ships (this one, other
-        // enemy ships, the player ship) and loose physics objects such as cannonballs don't count:
-        // EnemyShipAvoidance handles ships.
-        private bool Blocked(Vector3 point, float waterline)
-        {
-            Terrain terrain = Terrain.activeTerrain;
-            if (terrain != null && terrain.SampleHeight(point) + terrain.transform.position.y > waterline - def.keelClearance)
-                return true;
-
-            // Above the waterline, so the seabed in the shallows never counts as a rock.
-            float radius = Mathf.Max(0.5f, halfWidth * 0.8f);
-            Vector3 centre = new Vector3(point.x, waterline + radius + 0.5f, point.z);
-            int count = Physics.OverlapSphereNonAlloc(centre, radius, obstacleHits, def.obstacleMask, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < count; i++)
-            {
-                Collider hit = obstacleHits[i];
-                if (hit.transform.IsChildOf(transform) || spawnedInside.Contains(hit))
-                    continue;
-                Rigidbody body = hit.attachedRigidbody;
-                if (body != null && !body.isKinematic)
-                    continue;   // cannonballs, fireballs, debris
-                if (hit.GetComponentInParent<EnemyShipController>() != null || IsPlayerShip(hit.transform))
-                    continue;
-                return true;
-            }
-            return false;
-        }
-
-        private static bool IsPlayerShip(Transform t)
-        {
-            for (; t != null; t = t.parent)
-                if (t.CompareTag(PlayerShipTag))
-                    return true;
-            return false;
-        }
-
-        private void RememberSpawnOverlaps()
-        {
-            spawnedInside.Clear();
-            Vector3 halfExtents = new Vector3(halfWidth, 3f, halfLength);
-            int count = Physics.OverlapBoxNonAlloc(transform.position + Vector3.up * 2f, halfExtents, obstacleHits,
-                                                   transform.rotation, def.obstacleMask, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < count; i++)
-                if (!obstacleHits[i].transform.IsChildOf(transform))
-                    spawnedInside.Add(obstacleHits[i]);
-        }
-
         // A random point near home, preferring open sea: a point on land could never be reached.
         private Vector3 PickWanderPoint()
         {
             Vector3 point = home;
-            for (int i = 0; i < WanderPointTries; i++)
+            for (int i = 0; i < def.wanderPointTries; i++)
             {
                 Vector2 offset = UnityEngine.Random.insideUnitCircle * def.wanderRadius;
                 point = home + new Vector3(offset.x, 0f, offset.y);
-                if (!Blocked(point, home.y))
+                if (land == null || land.IsOpenSea(point, home.y))
                     return point;
             }
             return point;   // all tries on land: the timeout picks again later

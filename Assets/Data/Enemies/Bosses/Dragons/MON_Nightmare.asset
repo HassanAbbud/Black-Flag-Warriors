@@ -44,3 +44,4 @@ MonoBehaviour:
   roarSeconds: 2.8000002
   hitFlinchCooldown: 2
   fidgetEvery: {x: 4, y: 9}
+  displayName: Nightmare
