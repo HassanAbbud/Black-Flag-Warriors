@@ -27,7 +27,7 @@ namespace Ahoy.Ships
         [Tooltip("The seabed must be at least this far below the hull's waterline, metres. Land and shallows stop the ship.")]
         public float keelClearance = 0.15f;
         [Tooltip("Rocks, docks, towers: anything on these layers stops the ship.")]
-        public LayerMask obstacleMask = 1 | (1 << 7);   // Default, Obstacle
+        public LayerMask obstacleMask = 1 | (1 << 8);   // Default, Obstacle (layer 7 is Monster)
         [Tooltip("Input below this length counts as no input (stick drift).")]
         public float inputDeadZone = 0.1f;
 
