@@ -75,6 +75,15 @@ namespace Ahoy.Ships
         public float landLookAhead = 18f;
         [Tooltip("Degrees between the headings it tries when the way ahead is blocked.")]
         public float landProbeStep = 25f;
+        [Tooltip("Rock probe radius as a share of the hull's half width.")]
+        public float obstacleProbeWidth = 0.8f;
+        [Tooltip("Metres above the waterline the rock probe sits, so the seabed in the shallows never counts.")]
+        public float obstacleProbeLift = 0.5f;
+        [Tooltip("Half height of the box, metres, that finds what the hull already sits in when it spawns " +
+                 "(e.g. its sea portal). Those are ignored, or it could never leave.")]
+        public float spawnOverlapHalfHeight = 3f;
+        [Tooltip("Tries at a wander point on open sea before it settles for the last one.")]
+        public int wanderPointTries = 6;
 
         [Header("Cannons")]
         [Tooltip("Seconds between broadsides from the same side.")]
@@ -95,6 +104,11 @@ namespace Ahoy.Ships
         public float cannonDamage = 50f;
         [Tooltip("How a hit target reacts.")]
         public HitReaction hitReaction = HitReaction.Knockback;
+
+        [Header("Boss health bar")]
+        [Tooltip("Set for a boss ship (e.g. the boss warship): its health bar and this name show at the bottom " +
+                 "of the screen while it fights. Empty for ordinary enemy ships, which show no bar.")]
+        public string bossName = "";
 
         [Header("Destroyed")]
         [Tooltip("Seconds it burns after its health reaches 0 before it disappears.")]

@@ -29,3 +29,4 @@ MonoBehaviour:
   fireballDamage: 60
   fireballReaction: 2
   deathSeconds: 4
+  displayName: Soul Eater

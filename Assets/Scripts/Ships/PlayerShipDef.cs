@@ -43,6 +43,14 @@ namespace Ahoy.Ships
         [Tooltip("Seconds a fire press is remembered while the cannon reloads.")]
         public float fireBuffer = 0.2f;
 
+        [Header("Sinking")]
+        [Tooltip("Metres per second the hull settles into the sea once its health reaches 0.")]
+        public float sinkSpeed = 1.2f;
+        [Tooltip("Metres below the waterline it stops sinking (the game-over screen is up by then).")]
+        public float sinkDepth = 6f;
+        [Tooltip("Degrees it rolls onto its side while it sinks.")]
+        public float sinkRoll = 25f;
+
         [Header("Aim arrow")]
         [Tooltip("Metres from the ship's centre to the arrow.")]
         public float arrowDistance = 8f;

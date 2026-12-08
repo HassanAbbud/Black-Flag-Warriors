@@ -16,7 +16,7 @@ namespace Ahoy.Bosses
     // Hit by the player's cannons through IShipDamageable, like an enemy ship; its fireballs fly
     // through a CannonballPool, so they hurt the ship (and Zahim on land) like enemy cannon fire.
     [RequireComponent(typeof(Collider))]
-    public sealed class SeaDragonBoss : MonoBehaviour, IShipDamageable
+    public sealed class SeaDragonBoss : MonoBehaviour, IShipDamageable, IBossHealth
     {
         enum DragonState { Patrol, Engage, Dive, Volley, Low, Dead }
 
@@ -30,7 +30,6 @@ namespace Ahoy.Bosses
         const float CrossFade = 0.15f;
         const string PlayerShipTag = "PlayerShip";
         const float GroundGravity = 9.81f;
-        const float DiveArrival = 0.5f;      // metres from swoopAltitude that count as down
 
         [SerializeField] SeaDragonDef def;
         [Tooltip("States: Fly (default), Shoot, Glide (falling), Die.")]
@@ -56,6 +55,13 @@ namespace Ahoy.Bosses
         public float Health01 => (float)health / def.maxHealth;
         public event Action Died;
 
+        // IBossHealth: the bar shows while it is after the player ship.
+        public string BossName => !string.IsNullOrEmpty(def.displayName) ? def.displayName : def.name;
+        public float Health => health;
+        public float MaxHealth => def.maxHealth;
+        public bool IsEngaged => state == DragonState.Engage || state == DragonState.Dive
+                                 || state == DragonState.Volley || state == DragonState.Low;
+
         public void SetTarget(Transform ship) => target = ship;
 
         void Awake()
@@ -71,7 +77,10 @@ namespace Ahoy.Bosses
             jolt = Vector3.zero;
             nextVolleyAt = Time.time + def.volleyCooldown;
             SetState(DragonState.Patrol);
+            BattleContext.Bosses.Add(this);
         }
+
+        void OnDisable() => BattleContext.Bosses.Remove(this);
 
         public void TakeDamage(int damage)
         {
@@ -114,7 +123,7 @@ namespace Ahoy.Bosses
                 case DragonState.Dive:
                     if (!TargetInRange()) { SetState(DragonState.Patrol); break; }
                     Circle(target.position, def.engageRadius, def.swoopAltitude, dt);
-                    bool down = transform.position.y - (lair.y + def.swoopAltitude) <= DiveArrival;
+                    bool down = transform.position.y - (lair.y + def.swoopAltitude) <= def.diveArrival;
                     if (down || stateTime >= def.maxDiveSeconds) SetState(DragonState.Volley);
                     break;
 

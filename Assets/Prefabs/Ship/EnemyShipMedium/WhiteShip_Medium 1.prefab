@@ -139,6 +139,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4036450271147707057}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6730148215590824213}
   m_SourcePrefab: {fileID: 100100000, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
 --- !u!1 &1462477847421148841 stripped
 GameObject:
@@ -311,3 +314,15 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2990565645700352911, guid: 8fa5143051527e949b0ae174c8430414, type: 3}
   m_PrefabInstance: {fileID: 5051312772452849150}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6730148215590824213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462477847421148841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 737f59498ea44811aee25c77000cf3c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.EnemyShipLandAvoidance
