@@ -8,6 +8,7 @@ namespace Ahoy.Player
     public class HealthPotion : MonoBehaviour
     {
         [SerializeField] BalanceConfig balance;
+        [SerializeField] private AudioClip pickupSound;
 
         void Reset() => GetComponent<Collider>().isTrigger = true;
 
@@ -18,6 +19,8 @@ namespace Ahoy.Player
 
             player.Heal(balance.potionHealAmount);
             gameObject.SetActive(false);
+
+            
         }
     }
 }

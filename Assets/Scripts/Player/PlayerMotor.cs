@@ -19,6 +19,7 @@ namespace Ahoy.Player
         [SerializeField] HitstopReceiver hitstop;
         [SerializeField] PlayerCamera playerCamera;
         [SerializeField] LockOn lockOn;
+        [SerializeField] private AudioClip deathSound;
 
         // previous, next. Raised only when the state actually changes.
         public event Action<MotorState, MotorState> StateChanged;
@@ -143,6 +144,7 @@ namespace Ahoy.Player
             if (State == MotorState.Dead) return;
             SetState(MotorState.Dead);
             animator.CrossFadeInFixedTime(PlayerAnimatorIds.Death, balance.animationCrossFade);
+            
         }
 
         public void Teleport(Vector3 position, Quaternion rotation)

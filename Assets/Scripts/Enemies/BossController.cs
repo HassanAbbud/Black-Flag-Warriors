@@ -36,6 +36,10 @@ namespace Ahoy.Enemies
         [SerializeField] GameObject player;
         [Tooltip("Home portal (R8). Overwritten by Initialize.")]
         [SerializeField] int locationId;
+        [Header("Boss Sounds")]
+        [SerializeField] private AudioClip roarSound;
+        [SerializeField] private AudioClip warningSound;
+        [SerializeField] private AudioClip deathSound;
 
         public event Action<IUnit> Died;
         public event Action<float, float> HealthChanged;   // current, max
