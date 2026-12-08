@@ -43044,6 +43044,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4648744744628523134, guid: ab25310c65224d8fa7df7e0a58529e25, type: 3}
   m_PrefabInstance: {fileID: 251514946}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &251905213
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 251905214}
+  - component: {fileID: 251905215}
+  m_Layer: 0
+  m_Name: ShipCombatFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &251905214
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251905213}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &251905215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251905213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abe7886b88be99040be9203a94a76905, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.ShipCombatFeedback
+  muzzleFlash: {fileID: 1773511456}
+  shipHit: {fileID: 908960997}
+  landHit: {fileID: 908960997}
+  splash: {fileID: 1526220636}
+  shipSunk: {fileID: 908960997}
 --- !u!1001 &252067779
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48326,6 +48375,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5133171474917059430, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 908960998}
+    - targetCorrespondingSourceObject: {fileID: 5133171474917059430, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1526220635}
+    - targetCorrespondingSourceObject: {fileID: 5133171474917059430, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1773511455}
+    - targetCorrespondingSourceObject: {fileID: 5133171474917059430, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 794266286}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5509979248307810780, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
       insertIndex: -1
@@ -131351,6 +131409,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8075895503936385206, guid: d85b0b99ba2541fc8d1d67b661fcae64, type: 3}
   m_PrefabInstance: {fileID: 793426668}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &794266285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 794266286}
+  - component: {fileID: 794266287}
+  m_Layer: 0
+  m_Name: VFX_HitHeavy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &794266286
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794266285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 291934785}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &794266287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794266285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c266a05c09fc4c3f8060d2025d06c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Feel::Ahoy.Feel.VfxPool
+  balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
+  prefab: {fileID: 7472437721655194890, guid: b227c9b8fce70402b9bc68c183943fdc, type: 3}
 --- !u!1001 &795086922
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -210997,6 +211101,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1753123199896028295, guid: a1681f2c6482435aa351534ad2219738, type: 3}
   m_PrefabInstance: {fileID: 1289633122}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1289916299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1289916300}
+  - component: {fileID: 1289916301}
+  m_Layer: 0
+  m_Name: KillBurst
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1289916300
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289916299}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1289916301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289916299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2994d449d18c95a48841b08046cd95b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Feel::Ahoy.Feel.KillBurst
+  burst: {fileID: 794266287}
+  height: 1
 --- !u!1001 &1290280834
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -248409,6 +248559,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8697861937377469752, guid: 917ff4d24e124413b9e6e05c83ddfc57, type: 3}
   m_PrefabInstance: {fileID: 103925619}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1526220634
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1526220635}
+  - component: {fileID: 1526220636}
+  m_Layer: 0
+  m_Name: VFX_Splash
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1526220635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1526220634}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 291934785}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1526220636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1526220634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c266a05c09fc4c3f8060d2025d06c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Feel::Ahoy.Feel.VfxPool
+  balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
+  prefab: {fileID: 7125596086617765595, guid: f8b5985d11ebf304087123093d95dfa9, type: 3}
 --- !u!1001 &1526520277
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -290461,6 +290657,52 @@ MonoBehaviour:
   color: {r: 0.4117647, g: 0.4117647, b: 0.4117647, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+--- !u!1 &1773511454
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1773511455}
+  - component: {fileID: 1773511456}
+  m_Layer: 0
+  m_Name: VFX_MuzzleFlash
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1773511455
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773511454}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 291934785}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1773511456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773511454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c266a05c09fc4c3f8060d2025d06c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Feel::Ahoy.Feel.VfxPool
+  balance: {fileID: 11400000, guid: b91341cbfcac543fc84e338de7a03244, type: 2}
+  prefab: {fileID: 5467819724145437202, guid: 152e61470dfc6444b82ddf83ac13887b, type: 3}
 --- !u!1001 &1774036779
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -349206,3 +349448,5 @@ SceneRoots:
   - {fileID: 1620747268}
   - {fileID: 785444464}
   - {fileID: 1690473143}
+  - {fileID: 251905214}
+  - {fileID: 1289916300}

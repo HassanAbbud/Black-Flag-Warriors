@@ -117,6 +117,7 @@ namespace Ahoy.Ships
             Sfx.Play(fireSound, muzzlePoint.position);
             if (shot.TryGetComponent(out ShipBullet bullet))
                 bullet.SetDamage(ship.CannonDamage);
+            ShipEvents.RaiseCannonFired(muzzlePoint.position, muzzlePoint.rotation);
         }
     }
 }

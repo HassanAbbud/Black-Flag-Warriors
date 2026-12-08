@@ -52,6 +52,9 @@ namespace Ahoy.Ships
         private int maxHealth;
         private float orbitSign = 1f;   // +1 anticlockwise / -1 clockwise, seen from above
         private float engageRadius;     // this ship's own circling distance for the current fight
+        private float blockedFor;       // seconds the bow has been held up by land or a wall
+        // How many random points a wander pick tries before giving up and staying home.
+        private const int WanderTries = 8;
 
         // Own components are resolved once here, never per frame.
         private void Awake()
@@ -75,6 +78,13 @@ namespace Ahoy.Ships
             if (deathFlames != null)
                 deathFlames.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             SetState(ShipState.Wander);
+        }
+
+        // Avoidance has measured the hull by now, so the first wander point can be checked.
+        private void Start()
+        {
+            if (state == ShipState.Wander)
+                wanderPoint = PickWanderPoint();
         }
 
         private void Update()
@@ -137,9 +147,9 @@ namespace Ahoy.Ships
             switch (next)
             {
                 case ShipState.Wander:
-                    Vector2 offset = UnityEngine.Random.insideUnitCircle * def.wanderRadius;
-                    wanderPoint = home + new Vector3(offset.x, 0f, offset.y);
+                    wanderPoint = PickWanderPoint();
                     stateUntil = Time.time + def.wanderTimeout;
+                    blockedFor = 0f;
                     break;
                 case ShipState.Idle:
                     stateUntil = Time.time + UnityEngine.Random.Range(def.idleSeconds.x, def.idleSeconds.y);
@@ -150,6 +160,7 @@ namespace Ahoy.Ships
                     break;
                 case ShipState.Dead:
                     target = null;
+                    ShipEvents.RaiseShipSunk(transform.position);
                     stateUntil = Time.time + def.burnSeconds;
                     if (deathFlames != null)
                         deathFlames.Play(true);
@@ -158,6 +169,20 @@ namespace Ahoy.Ships
             if (cannons != null)
                 cannons.SetTarget(next == ShipState.Engage || next == ShipState.Bombard ? target : null);
             StateChanged?.Invoke(next);
+        }
+
+        // A random point near home that has sea under it and no wall in the way, so it never
+        // sets out for the shore. Stays put if every try lands on land.
+        private Vector3 PickWanderPoint()
+        {
+            for (int i = 0; i < WanderTries; i++)
+            {
+                Vector2 offset = UnityEngine.Random.insideUnitCircle * def.wanderRadius;
+                Vector3 point = home + new Vector3(offset.x, 0f, offset.y);
+                if (avoidance == null || avoidance.HullClear(point, transform.forward))
+                    return point;
+            }
+            return home;
         }
 
         private void Scan()
@@ -277,7 +302,17 @@ namespace Ahoy.Ships
                 targetSpeed *= Mathf.Lerp(1f, def.turnSlowdown, turning);
             }
             speed = Mathf.MoveTowards(speed, targetSpeed, def.acceleration * dt);
-            transform.position += transform.forward * (speed * dt);
+            Vector3 next = transform.position + transform.forward * (speed * dt);
+            if (avoidance != null && speed > 0f && !avoidance.HullClear(next, transform.forward))
+            {
+                speed = 0f;   // aground or against a wall: stop dead and turn off, as the player ship does
+                blockedFor += dt;
+                if (state == ShipState.Wander && blockedFor >= def.stuckSeconds)
+                    SetState(ShipState.Wander);   // that point is unreachable - pick another
+                return;
+            }
+            blockedFor = 0f;
+            transform.position = next;
         }
 
         private float FlatDistance(Vector3 point)

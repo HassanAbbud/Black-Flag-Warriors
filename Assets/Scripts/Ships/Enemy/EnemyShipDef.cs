@@ -66,6 +66,26 @@ namespace Ahoy.Ships
         [Tooltip("Fastest it is shoved sideways out of an overlap, metres per second. Keeps a collision a push, not a teleport.")]
         public float maxPushSpeed = 12f;
 
+        [Header("Keeping off land and walls")]
+        [Tooltip("The seabed must be at least this far below the hull's waterline, metres. Land and shallows stop the ship, as they do the player's.")]
+        public float keelClearance = 0.15f;
+        [Tooltip("Walls, rocks, docks and cliffs: anything solid on these layers stops the ship. Ships, units and projectiles on them are ignored. Leave Water and UI off.")]
+        public LayerMask wallLayers = ~((1 << 4) | (1 << 5));
+        [Tooltip("Metres ahead it looks for land or a wall and starts turning away. Should be a little more than it needs to stop.")]
+        public float wallLookAhead = 20f;
+        [Tooltip("Degrees to each side of the bow that the two side probes look.")]
+        [Range(10f, 80f)] public float wallProbeAngle = 40f;
+        [Tooltip("How hard it turns away from land, compared with where it wants to go (1 = equally).")]
+        public float wallAvoidStrength = 3f;
+        [Tooltip("How fast the turn away from land builds and eases off, per second (1 = a full turn in one second). Lower is smoother.")]
+        public float wallSteerRate = 2f;
+        [Tooltip("Seconds it keeps turning after the probes clear, so it does not swing back at the wall and wobble.")]
+        public float wallHoldSeconds = 0.8f;
+        [Tooltip("Seconds between look-ahead checks. The hard stop at the bow still runs every frame.")]
+        public float wallProbeInterval = 0.1f;
+        [Tooltip("Seconds a wandering ship may be held up by land or a wall before it picks another point.")]
+        public float stuckSeconds = 1.5f;
+
         [Header("Cannons")]
         [Tooltip("Seconds between broadsides from the same side.")]
         public float fireCooldown = 3f;
