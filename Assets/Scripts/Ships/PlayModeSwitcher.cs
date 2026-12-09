@@ -44,6 +44,8 @@ namespace Ahoy.Ships
         public bool CanSwitch { get; private set; }
         // The player ship's root object, e.g. for the ship's HP bar.
         public GameObject Ship => ship;
+        // Every port, e.g. for the guide arrow to pick the dock to board or land at.
+        public System.Collections.Generic.IReadOnlyList<Port> Ports => ports;
 
         private IPlayerMotor zahimMotor;
         private PlayerInput zahimInput;

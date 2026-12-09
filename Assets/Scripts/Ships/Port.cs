@@ -17,6 +17,7 @@ namespace Ahoy.Ships
         public Transform Berth => berth;
         public Transform Landing => landing;
         public bool Open => blocker == null || blocker.Broken;
+        public ToolWall Blocker => blocker;
 
         private void Awake()
         {

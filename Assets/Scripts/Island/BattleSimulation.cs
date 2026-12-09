@@ -306,7 +306,7 @@ namespace Ahoy.Island
             // Portals are only sealed by beating their guardian (PortalCamp reports it). A watchtower
             // keeps its captain out and falls the moment Zahim beats it, grunts or not. Outposts and
             // strongholds fall to the village once Zahim clears them in person, a stronghold only after its guardian.
-            bool cleared = location.monsters <= empty;
+            bool cleared = location.monsters <= Mathf.Max(empty, d.maxMonsterStrength * def.clearedShare);
             if (d.kind == LocationKind.Keep)
             {
                 if (location.captainBeaten) SetHolder(location, Faction.Village);
