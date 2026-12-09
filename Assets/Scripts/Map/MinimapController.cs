@@ -5,7 +5,13 @@ using UnityEngine.UI;
 public class MinimapController : MonoBehaviour
 {
     static MinimapController instance;
-    void Awake() => instance = this;
+    void Awake()
+    {
+        instance = this;
+        // Guide markers that registered before this Awake missed the queue; add them now.
+        foreach (var m in markers)
+            if (m != null && m.isGuideTarget) AddToGuideQueue(m);
+    }
     void OnDestroy() { if (instance == this) instance = null; }
 
     // One entry per marker type: icon, size, layer and big map visibility
