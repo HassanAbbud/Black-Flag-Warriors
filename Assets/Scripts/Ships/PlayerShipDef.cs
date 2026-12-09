@@ -28,6 +28,8 @@ namespace Ahoy.Ships
         public float keelClearance = 0.15f;
         [Tooltip("Rocks, docks, towers: anything on these layers stops the ship.")]
         public LayerMask obstacleMask = 1 | (1 << 8);   // Default, Obstacle (layer 7 is Monster)
+        [Tooltip("W11.1: metres inside the terrain's edge the ship must stay, so it can never sail off the map.")]
+        public float mapEdgeMargin = 30f;
         [Tooltip("Input below this length counts as no input (stick drift).")]
         public float inputDeadZone = 0.1f;
 

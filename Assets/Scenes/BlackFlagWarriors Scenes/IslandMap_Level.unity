@@ -4058,6 +4058,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 948824190066632780, guid: ced8aa8282584fec9788f9e159996331, type: 3}
   m_PrefabInstance: {fileID: 25502741}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &26188044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 7
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &26689426
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62391,6 +62406,21 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 917ff4d24e124413b9e6e05c83ddfc57, type: 3}
+--- !u!114 &371570377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 8
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &371915897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98758,6 +98788,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8075895503936385206, guid: d85b0b99ba2541fc8d1d67b661fcae64, type: 3}
   m_PrefabInstance: {fileID: 591133727}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &592360766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 13
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &593062554
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -154505,6 +154550,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5133252817059170629, guid: 5ba2f4314eef48eb8b35f0fe12b899c9, type: 3}
   m_PrefabInstance: {fileID: 149896470}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &936983426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 9
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &937019639
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -188807,6 +188867,21 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5614d1d498e642a596c812b8e8097835, type: 3}
+--- !u!114 &1147371801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 11
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &1147781366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -227770,6 +227845,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7030909085155073036, guid: 3262da84c1664da7b1fee590d10fa651, type: 3}
   m_PrefabInstance: {fileID: 1391325503}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1391359606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 15
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &1391603746
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -263264,6 +263354,7 @@ GameObject:
   - component: {fileID: 1601638073}
   - component: {fileID: 1601638075}
   - component: {fileID: 1601638074}
+  - component: {fileID: 1601638076}
   m_Layer: 0
   m_Name: Flag_Objective_1
   m_TagString: Untagged
@@ -263343,6 +263434,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1601638072}
   m_Mesh: {fileID: 6242813155764975586, guid: b589e8cf9e6702941872e4cd00ddf48f, type: 3}
+--- !u!114 &1601638076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1601638072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 1
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &1602804840
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -283580,6 +283686,146 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7030909085155073036, guid: 3262da84c1664da7b1fee590d10fa651, type: 3}
   m_PrefabInstance: {fileID: 1724341167}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509812 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3384946288177745045, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509813 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1011272212812554933, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509814 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6750591169275605868, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509815 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8482526123973850518, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509816 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1653517204019311957, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509817 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7087521160636997789, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509818 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7998216578631300330, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509819 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8403876472033583089, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509820 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2128289737485181137, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509821 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3638067611153899088, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509822 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7453423271734811109, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509823 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8545882308618056462, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1724509824 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 869797643542396861, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+  m_PrefabInstance: {fileID: 2449525178939259567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1724509825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 6
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
+--- !u!114 &1724509826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 5
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
+--- !u!114 &1724509827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 4
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
+--- !u!114 &1724509828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 3
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
+--- !u!114 &1724509829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 2
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &1725342011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -340369,6 +340615,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7042679658888533827, guid: b34fed6350bd42809df177886ae6e979, type: 3}
   m_PrefabInstance: {fileID: 2079803849}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2080217105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 14
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &2080689684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -348093,6 +348354,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 948824190066632780, guid: ced8aa8282584fec9788f9e159996331, type: 3}
   m_PrefabInstance: {fileID: 2135781537}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2135783884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724509813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4c78a2c2e704f6d9620d5071b4f8a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.BaseFlag
+  locationId: 12
+  enemyFlag: {fileID: 2100000, guid: 8595970c77fae47b7bd66d007e3ee065, type: 2}
+  conqueredFlag: {fileID: 2100000, guid: 1939db4947951466daf08e0429aa5512, type: 2}
 --- !u!1001 &2136136883
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -349917,6 +350193,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8238838073690609130, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1376182349}
+    - targetCorrespondingSourceObject: {fileID: 869797643542396861, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1724509829}
     - targetCorrespondingSourceObject: {fileID: 2885302554668326794, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 70161743}
@@ -349959,21 +350238,57 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5444285273107015348, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 98390180}
+    - targetCorrespondingSourceObject: {fileID: 8545882308618056462, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1724509828}
     - targetCorrespondingSourceObject: {fileID: 5259358789228757484, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 106629318}
+    - targetCorrespondingSourceObject: {fileID: 7453423271734811109, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1724509827}
+    - targetCorrespondingSourceObject: {fileID: 3638067611153899088, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1724509826}
     - targetCorrespondingSourceObject: {fileID: 6667811451663824913, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 884349075}
+    - targetCorrespondingSourceObject: {fileID: 2128289737485181137, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1724509825}
     - targetCorrespondingSourceObject: {fileID: 7395993577194187212, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1649409937}
+    - targetCorrespondingSourceObject: {fileID: 8403876472033583089, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 26188044}
     - targetCorrespondingSourceObject: {fileID: 3749754363110008703, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 606130498}
+    - targetCorrespondingSourceObject: {fileID: 7998216578631300330, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 371570377}
     - targetCorrespondingSourceObject: {fileID: 984696722887161740, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1678275994}
+    - targetCorrespondingSourceObject: {fileID: 7087521160636997789, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 936983426}
+    - targetCorrespondingSourceObject: {fileID: 1653517204019311957, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 592360766}
+    - targetCorrespondingSourceObject: {fileID: 8482526123973850518, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2080217105}
+    - targetCorrespondingSourceObject: {fileID: 6750591169275605868, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1391359606}
+    - targetCorrespondingSourceObject: {fileID: 1011272212812554933, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2135783884}
+    - targetCorrespondingSourceObject: {fileID: 3384946288177745045, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1147371801}
   m_SourcePrefab: {fileID: 100100000, guid: 0a332d9ac51d44c34bde43a4961d1c23, type: 3}
 --- !u!4 &2449525178939259568 stripped
 Transform:

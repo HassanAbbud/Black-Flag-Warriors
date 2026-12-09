@@ -150,12 +150,22 @@ namespace Ahoy.Ships
         {
             Vector3 tip = position + transform.forward * (direction * halfLength);
             Vector3 side = transform.right * (halfWidth * 0.7f);
+            if (!InsideMap(tip)) return false;   // the edge of the world: no sailing off the map
             float keel = position.y - def.keelClearance;
             if (Ground(tip) > keel || Ground(tip + side) > keel || Ground(tip - side) > keel)
                 return false;
             // Above the waterline, so the seabed in the shallows never counts as a rock.
             float radius = halfWidth * 0.8f;
             return !Physics.CheckSphere(tip + Vector3.up * (radius + 0.5f), radius, def.obstacleMask, QueryTriggerInteraction.Ignore);
+        }
+
+        private bool InsideMap(Vector3 p)
+        {
+            Terrain terrain = Terrain.activeTerrain;
+            if (terrain == null) return true;
+            Vector3 min = terrain.transform.position, size = terrain.terrainData.size;
+            float m = def.mapEdgeMargin;
+            return p.x > min.x + m && p.x < min.x + size.x - m && p.z > min.z + m && p.z < min.z + size.z - m;
         }
 
         private static float Ground(Vector3 point)
