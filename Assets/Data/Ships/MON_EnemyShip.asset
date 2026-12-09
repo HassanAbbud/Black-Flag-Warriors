@@ -19,17 +19,17 @@ MonoBehaviour:
   wanderTimeout: 20
   turnSpeed: 35
   turnSlowdown: 0.5
-  acceleration: 2
+  acceleration: 5
   detectRange: 75
   viewAngle: 360
   loseRange: 100
-  loseSightSeconds: 3
+  loseSightSeconds: 8
   scanInterval: 0.2
   lookoutHeight: 6
   sightBlockers:
     serializedVersion: 2
     m_Bits: 0
-  engageSpeed: 6
+  engageSpeed: 9
   engageDistance: 50
   avoidDistance: 15
   avoidStrength: 2

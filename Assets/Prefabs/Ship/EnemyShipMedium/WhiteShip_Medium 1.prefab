@@ -70,6 +70,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9173195763934475305, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
     - target: {fileID: -8679921383154817045, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 59.3
@@ -110,10 +114,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a8e6c2365097d479eac0c48fecdfb45b, type: 2}
+    - target: {fileID: -649136622991167490, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
     - target: {fileID: 919132149155446097, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
       propertyPath: m_Name
       value: WhiteShip_Medium 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4496413189768569120, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
+    - target: {fileID: 6574771330368568952, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
+    - target: {fileID: 7514106100042079374, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

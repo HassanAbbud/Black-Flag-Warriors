@@ -60,6 +60,9 @@ namespace Ahoy.Ships
         private float orbitSign = 1f;   // +1 anticlockwise / -1 clockwise, seen from above
         private float engageRadius;     // this ship's own circling distance for the current fight
         private float blockedFor;       // seconds the bow has been held up by land or a wall
+        private Vector3 targetVelocity; // smoothed, so a chase cuts the player off instead of trailing it
+        private Vector3 lastTargetPos;
+        private bool chasing;
         // How many random points a wander pick tries before giving up and staying home.
         private const int WanderTries = 8;
 
@@ -138,7 +141,11 @@ namespace Ahoy.Ships
                         break;
                     }
                     if (state == ShipState.Engage)
-                        Steer(EngageHeading(), def.engageSpeed);
+                    {
+                        TrackTarget();
+                        Vector3 heading = EngageHeading();
+                        Steer(heading, chasing ? def.chaseSpeed : def.engageSpeed);
+                    }
                     else
                         Steer(BroadsideHeading(), 0f);   // turn in place, never sail toward land
                     break;
@@ -168,6 +175,8 @@ namespace Ahoy.Ships
                 case ShipState.Engage:
                 case ShipState.Bombard:
                     lastSeenAt = Time.time;
+                    targetVelocity = Vector3.zero;
+                    lastTargetPos = target != null ? target.position : transform.position;
                     break;
                 case ShipState.Dead:
                     target = null;
@@ -272,6 +281,15 @@ namespace Ahoy.Ships
             float distance = toPlayer.magnitude;
             if (distance < 0.01f)
                 return transform.forward;
+            // Far off: stop circling and chase, aiming where the player ship will be, not where it is.
+            chasing = distance > engageRadius * def.chaseBeyond;
+            if (chasing)
+            {
+                float lead = Mathf.Min(def.leadSeconds, distance / Mathf.Max(1f, def.chaseSpeed));
+                Vector3 intercept = target.position + targetVelocity * lead - transform.position;
+                intercept.y = 0f;
+                return intercept.sqrMagnitude > 0.01f ? intercept : toPlayer;
+            }
             Vector3 radial = toPlayer / distance;
             // Every ship circles the same way: ships going opposite ways round one ring met head-on,
             // and avoidance plus the overlap push made them jiggle and reverse.
@@ -308,7 +326,8 @@ namespace Ahoy.Ships
             if (direction.sqrMagnitude > 0.0001f)
             {
                 Quaternion wanted = Quaternion.LookRotation(direction);
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, wanted, def.turnSpeed * dt);
+                float turnRate = chasing && state == ShipState.Engage ? def.chaseTurnSpeed : def.turnSpeed;
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, wanted, turnRate * dt);
                 float turning = Quaternion.Angle(transform.rotation, wanted) / 180f;   // 0..1
                 targetSpeed *= Mathf.Lerp(1f, def.turnSlowdown, turning);
             }
@@ -324,6 +343,18 @@ namespace Ahoy.Ships
             }
             blockedFor = 0f;
             transform.position = next;
+        }
+
+        // The player ship's velocity, eased so one jolt (a port, a wave) does not swing the lead.
+        private void TrackTarget()
+        {
+            float dt = Time.deltaTime;
+            if (dt <= 0f) return;
+            Vector3 v = (target.position - lastTargetPos) / dt;
+            v.y = 0f;
+            if (v.sqrMagnitude > 40f * 40f) v = Vector3.zero;   // teleported (boarded at a port): not a real speed
+            targetVelocity = Vector3.Lerp(targetVelocity, v, 1f - Mathf.Exp(-4f * dt));
+            lastTargetPos = target.position;
         }
 
         private float FlatDistance(Vector3 point)

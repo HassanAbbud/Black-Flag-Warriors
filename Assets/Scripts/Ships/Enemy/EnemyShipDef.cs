@@ -56,6 +56,16 @@ namespace Ahoy.Ships
         [Tooltip("Which way round every ship circles the player, seen from above. All ships go the same way so they follow each other instead of meeting head-on.")]
         public bool circleClockwise = true;
 
+        [Header("Chasing")]
+        [Tooltip("Speed while the player ship is beyond its circling ring, metres per second. Just under the player's top speed: full sail escapes, slowing down does not.")]
+        public float chaseSpeed = 16f;
+        [Tooltip("Beyond this many times its circling distance it stops circling and chases.")]
+        public float chaseBeyond = 1.4f;
+        [Tooltip("Most seconds ahead it aims at where the player ship is heading, to cut it off.")]
+        public float leadSeconds = 2f;
+        [Tooltip("Degrees per second it turns while chasing (circling uses turnSpeed).")]
+        public float chaseTurnSpeed = 60f;
+
         [Header("Keeping clear of other ships")]
         [Tooltip("Metres of clearance at which it starts steering away from another ship.")]
         public float avoidDistance = 15f;

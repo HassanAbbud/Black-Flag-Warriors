@@ -271,6 +271,8 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!114 &995280746464957441
 MonoBehaviour:
   m_ObjectHideFlags: 0
