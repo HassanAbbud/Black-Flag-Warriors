@@ -1,11 +1,14 @@
 using Ahoy.Core;
 using UnityEngine;
 
-namespace Ahoy.Island
+namespace Ahoy.Portal
 {
     // W7.1: a sea portal is sealed by sinking its guardian (a boss warship or a sea dragon), fought
     // from Zahim's ship. Watches the guardian through IShipDamageable and, the moment it is gone,
-    // tells the battle the portal is sealed, as a PortalCamp does on land.
+    // tells the battle the portal is sealed, as a PortalCamp does on land. The portal's own
+    // SeaPortalLook hears that and greys it out.
+    // A sealed sea portal stays sealed: there are no village soldiers at sea to hold or lose it, so
+    // the guardian never comes back (BattleSimulation never hands a sea location back either).
     public sealed class SeaPortalGuardian : MonoBehaviour
     {
         [Tooltip("The sea location this guardian holds (2, 5 or 8).")]

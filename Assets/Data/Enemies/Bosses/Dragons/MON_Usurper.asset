@@ -44,3 +44,4 @@ MonoBehaviour:
   roarSeconds: 3.3333335
   hitFlinchCooldown: 2
   fidgetEvery: {x: 4, y: 9}
+  displayName: Usurper

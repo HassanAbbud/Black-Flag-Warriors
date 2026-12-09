@@ -43,3 +43,4 @@ MonoBehaviour:
   roarSeconds: 2.6666667
   hitFlinchCooldown: 2
   fidgetEvery: {x: 5, y: 10}
+  displayName: Golem

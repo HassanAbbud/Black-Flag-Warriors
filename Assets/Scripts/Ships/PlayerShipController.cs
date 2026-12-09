@@ -24,6 +24,7 @@ namespace Ahoy.Ships
 
         // Observer: local news, e.g. for a HUD or respawn listener. Announces, never commands.
         public event Action Died;
+        public event Action<int, int> HealthChanged;   // current, max
 
         public PlayerShipDef Def => def;
         public ShipState State => state;
@@ -31,6 +32,7 @@ namespace Ahoy.Ships
         public Faction Faction => Faction.Village;
         public GameObject Cannonball => shipBullet;
         public int CannonDamage => shipAttack + playerAttackInherited;
+        public int MaxHealth => maxHealth;
 
         private ShipState state;
         private Vector2 moveInput;
@@ -42,6 +44,7 @@ namespace Ahoy.Ships
         private int maxHealth;
         private float halfLength;   // from the hull collider: where the bow and stern are
         private float halfWidth;
+        private float waterline;    // pivot height when it sank, to sink from and float back to
 
         // Own components are resolved once here, never per frame.
         private void Awake()
@@ -55,10 +58,18 @@ namespace Ahoy.Ships
             halfWidth = hull.radius * transform.lossyScale.x;
         }
 
-        // A respawned ship resets its own state here.
+        // Runs every time Zahim boards (PlayModeSwitcher turns this on at sea and off on foot), so
+        // damage is kept between boardings: stepping ashore is not a free repair. Only a sunk ship
+        // comes back whole, as nothing else respawns it yet.
         private void OnEnable()
         {
-            shipHealth = maxHealth;
+            if (state == ShipState.Dead)
+            {
+                shipHealth = maxHealth;
+                Vector3 p = transform.position;
+                transform.position = new Vector3(p.x, waterline, p.z);   // refloat the wreck
+            }
+            HealthChanged?.Invoke(shipHealth, maxHealth);
             speed = speedVelocity = turnRate = turnVelocity = 0f;
             moveInput = Vector2.zero;
             heading = transform.eulerAngles.y;
@@ -73,7 +84,8 @@ namespace Ahoy.Ships
                     Sail();
                     break;
                 case ShipState.Dead:
-                    break;   // no steering while it sinks
+                    Sink();   // no steering while it sinks
+                    break;
             }
         }
 
@@ -85,8 +97,12 @@ namespace Ahoy.Ships
                 case ShipState.Sailing:
                     break;
                 case ShipState.Dead:
-                    speed = 0f;
+                    speed = speedVelocity = turnRate = turnVelocity = 0f;
+                    moveInput = Vector2.zero;
+                    waterline = transform.position.y;
                     Died?.Invoke();
+                    // Zahim goes down with his ship: the same game over as dying on foot (R3).
+                    BattleEvents.RaisePlayerDied();
                     break;
             }
         }
@@ -116,6 +132,16 @@ namespace Ahoy.Ships
                 return;
             }
             transform.position = next;
+        }
+
+        // Settles into the sea and rolls over, down to sinkDepth, then stays there.
+        private void Sink()
+        {
+            Vector3 p = transform.position;
+            float depth = Mathf.Min(waterline - p.y + def.sinkSpeed * Time.deltaTime, def.sinkDepth);
+            transform.position = new Vector3(p.x, waterline - depth, p.z);
+            float roll = def.sinkRoll * (def.sinkDepth > 0f ? depth / def.sinkDepth : 1f);
+            transform.rotation = Quaternion.Euler(0f, heading, roll);
         }
 
         // The end of the hull that leads (bow forward, stern in reverse) must have sea under it
@@ -160,6 +186,7 @@ namespace Ahoy.Ships
             if (!IsAlive)
                 return;
             shipHealth -= Mathf.Max(damage - shipDefense, 1);   // a weak hit still scratches, never heals
+            HealthChanged?.Invoke(shipHealth, maxHealth);
             if (shipHealth <= 0)
                 SetState(ShipState.Dead);
         }

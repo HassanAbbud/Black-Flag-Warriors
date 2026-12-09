@@ -25839,6 +25839,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5267220257045601236, guid: dff6cffc9212fc94c805178d770488da, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1873261450}
+    - targetCorrespondingSourceObject: {fileID: 5267220257045601236, guid: dff6cffc9212fc94c805178d770488da, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1873261451}
   m_SourcePrefab: {fileID: 100100000, guid: dff6cffc9212fc94c805178d770488da, type: 3}
 --- !u!4 &150343831 stripped
 Transform:
@@ -63695,6 +63698,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3155328128734391359, guid: 562fceccea2d5aa49811f865d83bc505, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1564003636}
+    - targetCorrespondingSourceObject: {fileID: 3155328128734391359, guid: 562fceccea2d5aa49811f865d83bc505, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1564003637}
   m_SourcePrefab: {fileID: 100100000, guid: 562fceccea2d5aa49811f865d83bc505, type: 3}
 --- !u!4 &381378213 stripped
 Transform:
@@ -88111,7 +88117,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecc3624dcff9b40c68a8d458ecd3881d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.SeaPortalGuardian
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalGuardian
   locationId: 8
   guardian: {fileID: 744784288}
 --- !u!1001 &541155599
@@ -112650,7 +112656,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecc3624dcff9b40c68a8d458ecd3881d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.SeaPortalGuardian
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalGuardian
   locationId: 5
   guardian: {fileID: 85993120}
 --- !u!1001 &686100839
@@ -115970,6 +115976,7 @@ GameObject:
   - component: {fileID: 706796820}
   - component: {fileID: 706796819}
   - component: {fileID: 706796822}
+  - component: {fileID: 706796823}
   m_Layer: 0
   m_Name: QuestManager
   m_TagString: Untagged
@@ -115993,6 +116000,27 @@ MonoBehaviour:
   width: 340
   margin: 15
   minimapHeight: 470
+--- !u!114 &706796823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706796818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cf931f2c7504066aa679f23d8ee2622, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossHealthHUD
+  font: {fileID: 12800000, guid: 15ab20dd58d14e7458401b5ef221a4a1, type: 3}
+  width: 640
+  bottomMargin: 36
+  lingerSeconds: 1.5
+  fadeSeconds: 0.25
+  trailDelay: 0.5
+  trailSpeed: 0.6
+  fillColor: {r: 0.78, g: 0.13, b: 0.1, a: 1}
+  trailColor: {r: 0.98, g: 0.86, b: 0.6, a: 0.85}
 --- !u!114 &706796820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123907,7 +123935,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecc3624dcff9b40c68a8d458ecd3881d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Ahoy.Island::Ahoy.Island.SeaPortalGuardian
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalGuardian
   locationId: 2
   guardian: {fileID: 1151971259}
 --- !u!1001 &751993552
@@ -141493,6 +141521,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2871189489522850848, guid: 522758ef51a73954d9495e474a484992, type: 3}
       insertIndex: -1
       addedObject: {fileID: 857132301}
+    - targetCorrespondingSourceObject: {fileID: 2871189489522850848, guid: 522758ef51a73954d9495e474a484992, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 857132302}
   m_SourcePrefab: {fileID: 100100000, guid: 522758ef51a73954d9495e474a484992, type: 3}
 --- !u!4 &857132300 stripped
 Transform:
@@ -209691,13 +209722,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1281005902}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 12.830002, y: -1.9000015, z: -0.5400009}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 490182354}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!1001 &1281045071
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -264962,6 +264993,7 @@ GameObject:
   - component: {fileID: 1620747267}
   - component: {fileID: 1620747266}
   - component: {fileID: 1620747269}
+  - component: {fileID: 1620747270}
   m_Layer: 0
   m_Name: ToolUnlocks
   m_TagString: Untagged
@@ -265036,6 +265068,33 @@ MonoBehaviour:
   font: {fileID: 12800000, guid: 15ab20dd58d14e7458401b5ef221a4a1, type: 3}
   margin: 20
   lockCheckInterval: 0.25
+--- !u!114 &1620747270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620747265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bc9cc9424ce4192b31fd56aeda68e64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShipHealthHUD
+  switcher: {fileID: 1067617}
+  font: {fileID: 12800000, guid: 15ab20dd58d14e7458401b5ef221a4a1, type: 3}
+  shipName: Ship
+  panel:
+    serializedVersion: 2
+    x: 20
+    y: 20
+    width: 300
+    height: 64
+  fillColor: {r: 0.78, g: 0.13, b: 0.1, a: 1}
+  lowFillColor: {r: 0.45, g: 0.02, b: 0.02, a: 1}
+  trailColor: {r: 0.98, g: 0.86, b: 0.6, a: 0.85}
+  lowHealthShare: 0.25
+  trailDelay: 0.5
+  trailSpeed: 0.6
 --- !u!1001 &1621627194
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -349671,3 +349730,45 @@ SceneRoots:
   - {fileID: 251905214}
   - {fileID: 1289916300}
   - {fileID: 727478089}
+--- !u!114 &857132302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603331054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c53695d003394a2e9619a9a5dcc9633e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalLook
+  locationId: 2
+  look: {fileID: 11400000, guid: a8f435ab372001c4cabb3eeee2986fb9, type: 2}
+--- !u!114 &1564003637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1564003635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c53695d003394a2e9619a9a5dcc9633e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalLook
+  locationId: 5
+  look: {fileID: 11400000, guid: a8f435ab372001c4cabb3eeee2986fb9, type: 2}
+--- !u!114 &1873261451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1873261449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c53695d003394a2e9619a9a5dcc9633e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalLook
+  locationId: 8
+  look: {fileID: 11400000, guid: a8f435ab372001c4cabb3eeee2986fb9, type: 2}

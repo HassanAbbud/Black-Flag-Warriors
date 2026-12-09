@@ -11,7 +11,7 @@ namespace Ahoy.Ships
     // Dead: health hit 0 - cannons fall silent, it burns, then it is switched off (never destroyed).
     // Targets are found by tag (PlayerShip / Player), so respawned ones are picked up on their own.
     [DisallowMultipleComponent]
-    public sealed class EnemyShipController : ShipController, IShipDamageable
+    public sealed class EnemyShipController : ShipController, IShipDamageable, IBossHealth
     {
         // State: one enum, one switch, every transition through SetState.
         public enum ShipState { Wander, Idle, Engage, Bombard, Dead }
@@ -39,6 +39,13 @@ namespace Ahoy.Ships
 
         private bool isAlive = true;
         public bool IsAlive => isAlive;
+
+        // IBossHealth: only ships whose def names them a boss show a bar, while they fight.
+        public string BossName => def.bossName;
+        public float Health => Mathf.Max(0, shipHealth);
+        public float MaxHealth => maxHealth;
+        public bool IsEngaged => !string.IsNullOrEmpty(def.bossName) && isAlive
+                                 && (state == ShipState.Engage || state == ShipState.Bombard);
 
         private ShipState state;
         private Transform target;   // the player ship (Engage) or the player on land (Bombard)
@@ -77,6 +84,8 @@ namespace Ahoy.Ships
             isAlive = true;
             if (deathFlames != null)
                 deathFlames.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (!string.IsNullOrEmpty(def.bossName))
+                BattleContext.Bosses.Add(this);
             SetState(ShipState.Wander);
         }
 
@@ -86,6 +95,8 @@ namespace Ahoy.Ships
             if (state == ShipState.Wander)
                 wanderPoint = PickWanderPoint();
         }
+
+        private void OnDisable() => BattleContext.Bosses.Remove(this);
 
         private void Update()
         {

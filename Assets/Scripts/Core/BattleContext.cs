@@ -18,6 +18,7 @@ namespace Ahoy.Core
     public static class BattleContext
     {
         static readonly VillageList village = new VillageList();
+        static readonly BossList bosses = new BossList();
         static ICrowdQuery crowd = NullCrowd.Instance;
         static IBattleProgress progress = NullProgress.Instance;
         static ISpawnPacing pacing = NullPacing.Instance;
@@ -26,6 +27,8 @@ namespace Ahoy.Core
 
         public static ICrowdQuery Crowd => crowd;
         public static IVillageTargets Village => village;
+        // Bosses that may show a health bar (BossHealthHUD reads it).
+        public static IBossRoster Bosses => bosses;
         public static IBattleProgress Progress => progress;
         public static ISpawnPacing Pacing => pacing;
 
@@ -76,6 +79,7 @@ namespace Ahoy.Core
             monsterSpawner = NullSpawner.Instance;
             allySpawner = NullSpawner.Instance;
             village.Clear();
+            bosses.Clear();
         }
 
         sealed class VillageList : IVillageTargets
@@ -91,6 +95,22 @@ namespace Ahoy.Core
             }
 
             public void Remove(ITargetable target) => list.Remove(target);
+            public void Clear() => list.Clear();
+        }
+
+        sealed class BossList : IBossRoster
+        {
+            readonly List<IBossHealth> list = new List<IBossHealth>(8);
+
+            public int Count => list.Count;
+            public IBossHealth this[int index] => list[index];
+
+            public void Add(IBossHealth boss)
+            {
+                if (boss != null && !list.Contains(boss)) list.Add(boss);
+            }
+
+            public void Remove(IBossHealth boss) => list.Remove(boss);
             public void Clear() => list.Clear();
         }
 

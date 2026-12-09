@@ -8,6 +8,13 @@ namespace Ahoy.Enemies
     [CreateAssetMenu(menuName = "Ahoy/Boss Def", fileName = "MON_")]
     public sealed class BossDef : MonsterDef
     {
+        [Header("Boss health bar")]
+        [Tooltip("Name over its health bar. Empty: the asset name.")]
+        public string displayName = "";
+        [Tooltip("Show the health bar at the bottom of the screen while it fights. Captains (below Guardian " +
+                 "tier) never show one; untick to hide it for this boss too.")]
+        public bool showHealthBar = true;
+
         [Header("Combos")]
         [Tooltip("R33: the first attack of the encounter. Usually the unguardable one that leaves a punish window.")]
         public BossPatternDef openingPattern;
