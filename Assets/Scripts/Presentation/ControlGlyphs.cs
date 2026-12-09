@@ -35,6 +35,21 @@ namespace Ahoy.Presentation
             listener?.Dispose();
             UsingGamepad = Gamepad.current != null;   // a connected pad is the likely controller until a key says otherwise
             listener = InputSystem.onAnyButtonPress.Call(control => UsingGamepad = control.device is Gamepad);
+            InputSystem.onAfterUpdate -= Poll;
+            InputSystem.onAfterUpdate += Poll;
+        }
+
+        // Button presses alone miss a player who only steers: sailing is all sticks and triggers.
+        // A pushed stick or trigger means the pad; the mouse moving means keyboard and mouse.
+        static void Poll()
+        {
+            Gamepad pad = Gamepad.current;
+            if (pad != null && (pad.leftStick.ReadValue().sqrMagnitude > 0.25f || pad.rightStick.ReadValue().sqrMagnitude > 0.25f
+                                || pad.leftTrigger.ReadValue() > 0.5f || pad.rightTrigger.ReadValue() > 0.5f))
+                UsingGamepad = true;
+            Mouse mouse = Mouse.current;
+            if (mouse != null && mouse.delta.ReadValue().sqrMagnitude > 25f)
+                UsingGamepad = false;
         }
     }
 }
