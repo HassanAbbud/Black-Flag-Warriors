@@ -11,16 +11,17 @@ namespace Ahoy.Ships
         private Rigidbody rigidbody;
 
         public int TotalDamage => totalDamage;
+        // The ball's Type Object (damage, force, sea level), e.g. for the cannon to predict where it lands.
+        public ShipCannonBall Def => shipBullet;
 
         private void Awake()
         {
             rigidbody = GetComponent<Rigidbody>();
         }
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        // No timer: a ball ends only when it hits something or drops below the sea (Update).
         void OnEnable()
         {
-            Invoke("RemoveMe", shipBullet.lifetime);
             totalDamage = shipDamage + shipBullet.damage;
             rigidbody.AddForce(transform.forward * shipBullet.addedForce, ForceMode.Impulse);
         }
@@ -37,7 +38,6 @@ namespace Ahoy.Ships
 
         void RemoveMe()
         {
-            CancelInvoke(nameof(RemoveMe));   // returned on a hit: don't let the lifetime timer return it again once reused
             rigidbody.linearVelocity = Vector3.zero;
             rigidbody.angularVelocity = Vector3.zero;
             PoolManager.Instance.ReturnObject(gameObject.name, gameObject);

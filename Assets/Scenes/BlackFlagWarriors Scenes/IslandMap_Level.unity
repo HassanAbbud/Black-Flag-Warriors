@@ -105836,6 +105836,10 @@ Transform:
   - {fileID: 685680634}
   - {fileID: 744784289}
   - {fileID: 540979737}
+  - {fileID: 1303017104}
+  - {fileID: 1541254323}
+  - {fileID: 987369820}
+  - {fileID: 1436228207}
   m_Father: {fileID: 1643670951}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &630797654
@@ -163081,6 +163085,72 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8430646028472544862, guid: 4ab044ede82546f0b0578ad72081d51f, type: 3}
   m_PrefabInstance: {fileID: 987305097}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &987369819
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 630441728}
+    m_Modifications:
+    - target: {fileID: 1876750119222502823, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: locationId
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -387.60162
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 326.63297
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7768676931526590066, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_Name
+      value: Minionship_SeaPortal_5_2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+--- !u!4 &987369820 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+  m_PrefabInstance: {fileID: 987369819}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &988225845
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -213745,6 +213815,72 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8075895503936385206, guid: d85b0b99ba2541fc8d1d67b661fcae64, type: 3}
   m_PrefabInstance: {fileID: 1302918191}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1303017103
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 630441728}
+    m_Modifications:
+    - target: {fileID: 1876750119222502823, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: locationId
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -29.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -55.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7768676931526590066, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_Name
+      value: Minionship_SeaPortal_2_1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+--- !u!4 &1303017104 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+  m_PrefabInstance: {fileID: 1303017103}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1303216879
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -236072,6 +236208,72 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7042679658888533827, guid: b34fed6350bd42809df177886ae6e979, type: 3}
   m_PrefabInstance: {fileID: 1435919927}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1436228206
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 630441728}
+    m_Modifications:
+    - target: {fileID: 1876750119222502823, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: locationId
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -376.2468
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 282.98642
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7768676931526590066, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_Name
+      value: Minionship_SeaPortal_5_3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+--- !u!4 &1436228207 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+  m_PrefabInstance: {fileID: 1436228206}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1436295299
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -252075,6 +252277,72 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 336350499698991150, guid: 6117edfabfc34861a5f11525a3dd6716, type: 3}
   m_PrefabInstance: {fileID: 1541146061}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1541254322
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 630441728}
+    m_Modifications:
+    - target: {fileID: 1876750119222502823, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: locationId
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -412.95737
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 280.401
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7768676931526590066, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+      propertyPath: m_Name
+      value: Minionship_SeaPortal_5_1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+--- !u!4 &1541254323 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6954738901287806152, guid: 18b12087ccad6c84bbacf26dcac80863, type: 3}
+  m_PrefabInstance: {fileID: 1541254322}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1541273011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -265861,6 +266129,7 @@ GameObject:
   - component: {fileID: 1620747266}
   - component: {fileID: 1620747269}
   - component: {fileID: 1620747270}
+  - component: {fileID: 1620747271}
   m_Layer: 0
   m_Name: ToolUnlocks
   m_TagString: Untagged
@@ -265960,6 +266229,25 @@ MonoBehaviour:
   lowHealthShare: 0.25
   trailDelay: 0.5
   trailSpeed: 0.6
+--- !u!114 &1620747271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620747265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 785f62d04ad248848f562f8a8b8bcb7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShipAimReticle
+  switcher: {fileID: 1067617}
+  view: {fileID: 0}
+  size: 46
+  color: {r: 0.96, g: 0.91, b: 0.78, a: 1}
+  outlineColor: {r: 0.14, g: 0.08, b: 0.04, a: 0.85}
+  reloadingAlpha: 0.4
+  fadeSpeed: 6
 --- !u!1001 &1621627194
 PrefabInstance:
   m_ObjectHideFlags: 0
