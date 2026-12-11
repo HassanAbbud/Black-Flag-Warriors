@@ -190,7 +190,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 291e40e6ef5c646e1bdb43c1ddf2ce60, type: 2}
     - target: {fileID: 2786879437377754292, guid: 8b852d84fb683a54fae6f13f04328c12, type: 3}
       propertyPath: shipHealth
-      value: 4500
+      value: 2000
       objectReference: {fileID: 0}
     - target: {fileID: 2941181195331496698, guid: 8b852d84fb683a54fae6f13f04328c12, type: 3}
       propertyPath: m_Name

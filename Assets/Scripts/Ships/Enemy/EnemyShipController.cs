@@ -395,5 +395,15 @@ namespace Ahoy.Ships
                 }
             }
         }
+
+        // Sinks the ship outright, whatever its health or defence: same burn-and-switch-off as a
+        // killing shot. Used when something else decides its fate (e.g. its sea portal is sealed).
+        public void Sink()
+        {
+            if (!isAlive) return;
+            shipHealth = 0;
+            isAlive = false;
+            SetState(ShipState.Dead);
+        }
     }
 }
