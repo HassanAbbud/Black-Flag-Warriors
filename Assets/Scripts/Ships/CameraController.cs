@@ -5,7 +5,8 @@ namespace Ahoy.Ships
 {
     // Follow camera for the sea, Black Flag style (W8.5): sits behind the ship and swings round as
     // A/D turn it. The right stick or mouse (Look) orbits it around the ship, and the cannon aims
-    // where it looks; a few seconds after the last look input it drifts back behind the stern.
+    // where it looks. With the def's autoRecenter on, it drifts back behind the stern a few seconds
+    // after the last look input; off, the view stays where it was left.
     public sealed class CameraController : MonoBehaviour
     {
         [SerializeField] private Transform target;
@@ -91,7 +92,7 @@ namespace Ahoy.Ships
                 lookYaw = Mathf.Repeat(lookYaw + turn.x + 180f, 360f) - 180f;
                 lookPitch -= turn.y;
             }
-            else if (Time.time - lastLookAt > def.recenterDelay)
+            else if (def.autoRecenter && Time.time - lastLookAt > def.recenterDelay)
             {
                 float back = 1f - Mathf.Exp(-def.yawSharpness * dt);
                 lookYaw = Mathf.Lerp(lookYaw, 0f, back);

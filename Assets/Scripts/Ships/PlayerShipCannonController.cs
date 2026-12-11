@@ -245,7 +245,12 @@ namespace Ahoy.Ships
             yaw = Mathf.MoveTowardsAngle(yaw, wanted, def.cannonTurnSpeed * dt);
             elevation = Mathf.MoveTowards(elevation, wantedElevation, def.cannonPitchSpeed * dt);
             // Unity is left-handed: a negative x rotation raises the barrel.
-            transform.localRotation = Quaternion.Euler(-elevation, yaw, 0f);
+            // Measured from the ship as if it sat level: the hull heels in a turn, and a heeled
+            // frame would tip a sideways barrel up or down, throwing the splash (and the
+            // reticle) metres nearer or further. Any offset the parent has from the ship is kept.
+            Quaternion level = Quaternion.Euler(0f, shipTransform.eulerAngles.y, 0f);
+            Quaternion parentFromShip = Quaternion.Inverse(shipTransform.rotation) * transform.parent.rotation;
+            transform.rotation = level * parentFromShip * Quaternion.Euler(-elevation, yaw, 0f);
         }
 
         private void TryConsumeFire()

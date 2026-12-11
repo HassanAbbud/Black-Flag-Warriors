@@ -8,6 +8,9 @@ using PlayMode = Ahoy.Core.PlayMode;
 // device to read here: the cannon works out where the ball ends (PlayerShipCannonController.TryPredictImpact)
 // and this only puts it on screen. Dimmed while the cannon reloads. Drawn in the pirate look from
 // OnGUI like the other HUD pieces, so it needs no Canvas.
+// Runs after the default order so its LateUpdate sees this frame's camera (CameraController moves
+// it and CameraZoom sets its field of view, both in LateUpdate); otherwise it lags a frame and shakes.
+[DefaultExecutionOrder(100)]
 public sealed class PlayerShipAimReticle : MonoBehaviour
 {
     [Tooltip("Says when Zahim is at sea, and which object is the ship.")]

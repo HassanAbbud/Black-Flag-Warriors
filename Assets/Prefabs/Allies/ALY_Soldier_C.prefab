@@ -63,6 +63,8 @@ MonoBehaviour:
   color: {r: 0.5176471, g: 0.4392157, b: 1, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &2353070810362510364
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -73,31 +75,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 43753d817f006c34db695618237af0e3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43753d817f006c34db695618237af0e3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.5986247
+      value: -1.549
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43753d817f006c34db695618237af0e3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.06373286
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 43753d817f006c34db695618237af0e3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.99399847
+      value: 0.017
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43753d817f006c34db695618237af0e3, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.014399139
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 43753d817f006c34db695618237af0e3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.108431
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 43753d817f006c34db695618237af0e3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.0015707414
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 43753d817f006c34db695618237af0e3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -173,6 +163,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8531248215242998404, guid: 7ac4013fe9615a54cb482d0fe4950e5d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 60284951a1914b0884ebcdb4cc132bf7, type: 2}
     - target: {fileID: 919132149155446097, guid: 7ac4013fe9615a54cb482d0fe4950e5d, type: 3}
       propertyPath: m_Name
       value: Superhero_Male_Head
