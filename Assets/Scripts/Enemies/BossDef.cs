@@ -35,9 +35,9 @@ namespace Ahoy.Enemies
                  "to last the whole stun, through the StunSpeed parameter. Empty, Stagger plays at its own speed.")]
         public AnimationClip staggerClip;
 
+        // roarSeconds (the entrance roar, state Roar) is MonsterDef's: a second copy here is
+        // the same serialized name twice, which a player build refuses.
         [Header("Presence (each needs its animator state; 0 turns it off)")]
-        [Tooltip("Seconds of the entrance roar (state Roar) the first time it sees Zahim.")]
-        public float roarSeconds;
         [Tooltip("Least seconds between two hit flinches (state Hit) while it is not attacking.")]
         public float hitFlinchCooldown;
         [Tooltip("Seconds between idle fidgets (states Fidget, Fidget2) while it waits.")]

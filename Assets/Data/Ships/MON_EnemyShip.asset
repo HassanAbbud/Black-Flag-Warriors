@@ -19,23 +19,42 @@ MonoBehaviour:
   wanderTimeout: 20
   turnSpeed: 35
   turnSlowdown: 0.5
-  acceleration: 2
+  acceleration: 5
   detectRange: 75
   viewAngle: 360
   loseRange: 100
-  loseSightSeconds: 3
+  loseSightSeconds: 8
   scanInterval: 0.2
   lookoutHeight: 6
   sightBlockers:
     serializedVersion: 2
     m_Bits: 0
-  engageSpeed: 6
+  engageSpeed: 9
   engageDistance: 50
+  engageBackOff: 0.2
+  engageDistanceSpread: 10
+  circleClockwise: 1
+  chaseSpeed: 16
+  chaseBeyond: 1.4
+  leadSeconds: 2
+  chaseTurnSpeed: 60
   avoidDistance: 15
   avoidStrength: 2
   shipLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  maxPushSpeed: 12
+  keelClearance: 0.15
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 65991
+  wallLookAhead: 20
+  wallProbeAngle: 40
+  wallAvoidStrength: 3
+  wallSteerRate: 2
+  wallHoldSeconds: 0.8
+  wallProbeInterval: 0.1
+  stuckSeconds: 1.5
   fireCooldown: 3
   cannonStagger: 0.15
   broadsideArc: 45
@@ -45,3 +64,5 @@ MonoBehaviour:
   leadFraction: 0.5
   cannonDamage: 50
   hitReaction: 2
+  bossName: 
+  burnSeconds: 3

@@ -37,13 +37,20 @@ public sealed class ToolPromptHUD : MonoBehaviour
     private void OnUnlocked(ToolType tool)
     {
         bool bomb = tool == ToolType.Bomb;
-        bannerTitle = bomb ? "BOMBS OBTAINED" : "HARPOON OBTAINED";
-        bannerText = bomb ? $"On foot, press {Key(Control.Bomb)} near cracked rocks" : $"At sea, press {Key(Control.Harpoon)} near a barricade";
-        bannerUntil = Time.unscaledTime + bannerSeconds;
+        ShowBanner(bomb ? "BOMBS OBTAINED" : "HARPOON OBTAINED",
+                   bomb ? $"On foot, press {Key(Control.Bomb)} near cracked rocks" : $"At sea, press {Key(Control.Harpoon)} near a barricade");
         Sfx.Play(unlockSound, Camera.main != null ? Camera.main.transform.position : transform.position);
     }
 
     private static string Key(Control c) => ControlGlyphs.Key(c);
+
+    // A big centred message for a few seconds: a tool obtained, or new missions from an elder.
+    public void ShowBanner(string title, string text)
+    {
+        bannerTitle = title;
+        bannerText = text;
+        bannerUntil = Time.unscaledTime + bannerSeconds;
+    }
 
     private void Update()
     {
@@ -62,8 +69,8 @@ public sealed class ToolPromptHUD : MonoBehaviour
         else
         {
             key = null;
-            text = atSea ? $"A harpoon could pull this down. Win mission {unlocks.HarpoonMission}."
-                         : $"Cracked rocks. Bombs come with mission {unlocks.BombMission}.";
+            text = atSea ? "A harpoon could pull this down. The north Elder has one."
+                         : "Cracked rocks. The village Elder has bombs.";
         }
     }
 
@@ -75,7 +82,7 @@ public sealed class ToolPromptHUD : MonoBehaviour
             labelStyle = PirateGUI.Label(font, TextAnchor.MiddleLeft, FontStyle.Bold, PirateGUI.Parchment);
             titleStyle = PirateGUI.Label(font, TextAnchor.MiddleCenter, FontStyle.Bold, PirateGUI.Gold);
         }
-        float s = Screen.height / 1080f;
+        float s = PirateGUI.Scale;
         if (Time.unscaledTime < bannerUntil) DrawBanner(s);
         if (alpha > 0.01f) DrawPrompt(s);
     }

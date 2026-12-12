@@ -46,6 +46,9 @@ namespace Ahoy.Enemies
         // The weak-point track listens: the counter window is the telegraph.
         public event Action<MonsterAttackDef> TelegraphStarted;
         public event Action TelegraphEnded;
+        // While the attack's hitbox is live. Effects listen (BreathFlame), nothing obeys.
+        public event Action<MonsterAttackDef> StrikeStarted;
+        public event Action StrikeEnded;
 
         IPlayerMotor motor;
         GameObject playerObject;   // inactive while Zahim is at sea in the ship (R39)
@@ -83,6 +86,8 @@ namespace Ahoy.Enemies
 
         public Faction Faction => Faction.Monsters;
         public bool IsAlive => state != BossState.Dead;
+        // In the wind-up of an attack (the tell). Effects use it to notice a wind-up cut off.
+        public bool IsWindingUp => state == BossState.Telegraph;
         public Tier Tier => def.tier;
         public int LocationId => locationId;
         public float Strength => def.strength;   // R64
@@ -221,8 +226,19 @@ namespace Ahoy.Enemies
             controller.enabled = false;
             Died?.Invoke(this);
             BattleEvents.RaiseUnitKilled(this, null);   // KO count and the battle simulation (R64)
+            DropLoot();
             // Named units are not pooled: the body plays its death, then goes.
             Destroy(gameObject, def.corpseSeconds);
+        }
+
+        // A chance at an HP Recovery heart where it fell (BalanceConfig, pooled). Every boss
+        // shares one chance and one heal amount, so they are tuned in one place.
+        void DropLoot()
+        {
+            GameObject heart = balance.bossHeartPrefab;
+            if (heart == null || UnityEngine.Random.value >= balance.bossHeartDropChance) return;
+            Vector3 at = transform.position + Vector3.up * balance.bossHeartDropHeight;
+            PoolManager.Instance.GetObject(heart.name, heart, at, Quaternion.identity);
         }
 
         // ── State machine ────────────────────────────────────────────────────────────
@@ -520,6 +536,8 @@ namespace Ahoy.Enemies
             if (next != BossState.Recover && next != BossState.Punish) punishOpen = false;
 
             if (previous == BossState.Telegraph && next != BossState.Telegraph) TelegraphEnded?.Invoke();
+            if (previous == BossState.Strike && next != BossState.Strike) StrikeEnded?.Invoke();
+            if (next == BossState.Strike) StrikeStarted?.Invoke(attack);
             if (next == BossState.Telegraph)
             {
                 Sfx.Play(warningSound, transform.position);   // the wind-up: dodge, or hit the diamond

@@ -70,6 +70,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9173195763934475305, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
     - target: {fileID: -8679921383154817045, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
       propertyPath: m_LocalPosition.x
       value: 168.94505
@@ -110,6 +114,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a8e6c2365097d479eac0c48fecdfb45b, type: 2}
     - target: {fileID: -3306813550804760141, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -134,6 +142,22 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 4496413189768569120, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
+    - target: {fileID: 6574771330368568952, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
+    - target: {fileID: 8176631105490410626, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
+    - target: {fileID: 8481651310646275762, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
     - target: {fileID: 8713684817533930046, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -163,9 +187,6 @@ PrefabInstance:
       addedObject: {fileID: 3136388161875222337}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4417305829163027761}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1362041793675580724}
   m_SourcePrefab: {fileID: 100100000, guid: 487fa9ca111ea05419fb5960aa97f999, type: 3}
 --- !u!4 &2565640127774371904 stripped
@@ -190,10 +211,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39cb734ab50848b3ae3d1c9426c94aac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.EnemyShipController
+  shipForwardSpeed: 10
+  shipReverseSpeed: 5
+  shipRotationSpeed: 100
+  shipHealth: 1000
+  shipAttack: 100
+  shipDefense: 100
+  shipBullet: {fileID: 0}
   def: {fileID: 11400000, guid: 5736198c8d1d48408b719342f53acd96, type: 2}
-  playerShip: {fileID: 0}
   cannons: {fileID: 4368831526675977982}
   avoidance: {fileID: 0}
+  deathFlames: {fileID: 0}
 --- !u!114 &4368831526675977982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,15 +273,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4.800001, y: 10.027846, z: 12.994724}
   m_Center: {x: 1.4013292e-16, y: 5.013923, z: -0.052639008}
---- !u!114 &4417305829163027761
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2941181195331496698}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 737f59498ea44811aee25c77000cf3c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.EnemyShipLandAvoidance

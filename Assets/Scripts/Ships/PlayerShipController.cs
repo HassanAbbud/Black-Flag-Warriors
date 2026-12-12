@@ -32,7 +32,9 @@ namespace Ahoy.Ships
         public Faction Faction => Faction.Village;
         public GameObject Cannonball => shipBullet;
         public int CannonDamage => shipAttack + playerAttackInherited;
-        public int MaxHealth => maxHealth;
+        // Zahim's shared HP once PlayModeSwitcher has handed it over (ShareHealth); the ship's own before.
+        public int CurrentHealth => vitals != null ? Mathf.CeilToInt(vitals.Current) : shipHealth;
+        public int MaxHealth => vitals != null ? Mathf.RoundToInt(vitals.Max) : maxHealth;
 
         private ShipState state;
         private Vector2 moveInput;
@@ -45,6 +47,8 @@ namespace Ahoy.Ships
         private float halfLength;   // from the hull collider: where the bow and stern are
         private float halfWidth;
         private float waterline;    // pivot height when it sank, to sink from and float back to
+        private IPlayerVitals vitals;   // Zahim's HP, shared on foot and at sea; null: the ship's own
+        private bool listening;
 
         // Own components are resolved once here, never per frame.
         private void Awake()
@@ -58,22 +62,61 @@ namespace Ahoy.Ships
             halfWidth = hull.radius * transform.lossyScale.x;
         }
 
+        // Ship and Zahim share one HP pool (IPlayerVitals): cannon hits on the ship come off his bar,
+        // and whatever he lost ashore is what the ship sails with. Called by PlayModeSwitcher.
+        public void ShareHealth(IPlayerVitals shared)
+        {
+            StopListening();
+            vitals = shared;
+            if (isActiveAndEnabled) Listen();
+            HealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        }
+
         // Runs every time Zahim boards (PlayModeSwitcher turns this on at sea and off on foot), so
-        // damage is kept between boardings: stepping ashore is not a free repair. Only a sunk ship
-        // comes back whole, as nothing else respawns it yet.
+        // the bar shows the HP he boards with. A sunk ship refloats (its own HP back to full when
+        // nothing is shared; shared HP at 0 is already the game over).
         private void OnEnable()
         {
             if (state == ShipState.Dead)
             {
-                shipHealth = maxHealth;
+                if (vitals == null) shipHealth = maxHealth;
                 Vector3 p = transform.position;
                 transform.position = new Vector3(p.x, waterline, p.z);   // refloat the wreck
             }
-            HealthChanged?.Invoke(shipHealth, maxHealth);
+            Listen();
+            HealthChanged?.Invoke(CurrentHealth, MaxHealth);
             speed = speedVelocity = turnRate = turnVelocity = 0f;
             moveInput = Vector2.zero;
             heading = transform.eulerAngles.y;
             SetState(ShipState.Sailing);
+        }
+
+        private void OnDisable() => StopListening();
+        private void OnDestroy() => StopListening();
+
+        private void Listen()
+        {
+            if (vitals == null || listening) return;
+            vitals.HealthChanged += OnSharedHealthChanged;
+            vitals.Died += OnSharedDied;
+            listening = true;
+        }
+
+        private void StopListening()
+        {
+            if (vitals == null || !listening) return;
+            vitals.HealthChanged -= OnSharedHealthChanged;
+            vitals.Died -= OnSharedDied;
+            listening = false;
+        }
+
+        private void OnSharedHealthChanged(float current, float max) =>
+            HealthChanged?.Invoke(Mathf.CeilToInt(current), Mathf.RoundToInt(max));
+
+        // Zahim's HP ran out while he sails: the ship goes down with him.
+        private void OnSharedDied()
+        {
+            if (state != ShipState.Dead) SetState(ShipState.Dead);
         }
 
         private void Update()
@@ -102,7 +145,8 @@ namespace Ahoy.Ships
                     waterline = transform.position.y;
                     Died?.Invoke();
                     // Zahim goes down with his ship: the same game over as dying on foot (R3).
-                    BattleEvents.RaisePlayerDied();
+                    // With shared HP, PlayerHealth has already announced it.
+                    if (vitals == null) BattleEvents.RaisePlayerDied();
                     break;
             }
         }
@@ -150,12 +194,22 @@ namespace Ahoy.Ships
         {
             Vector3 tip = position + transform.forward * (direction * halfLength);
             Vector3 side = transform.right * (halfWidth * 0.7f);
+            if (!InsideMap(tip)) return false;   // the edge of the world: no sailing off the map
             float keel = position.y - def.keelClearance;
             if (Ground(tip) > keel || Ground(tip + side) > keel || Ground(tip - side) > keel)
                 return false;
             // Above the waterline, so the seabed in the shallows never counts as a rock.
             float radius = halfWidth * 0.8f;
             return !Physics.CheckSphere(tip + Vector3.up * (radius + 0.5f), radius, def.obstacleMask, QueryTriggerInteraction.Ignore);
+        }
+
+        private bool InsideMap(Vector3 p)
+        {
+            Terrain terrain = Terrain.activeTerrain;
+            if (terrain == null) return true;
+            Vector3 min = terrain.transform.position, size = terrain.terrainData.size;
+            float m = def.mapEdgeMargin;
+            return p.x > min.x + m && p.x < min.x + size.x - m && p.z > min.z + m && p.z < min.z + size.z - m;
         }
 
         private static float Ground(Vector3 point)
@@ -185,7 +239,13 @@ namespace Ahoy.Ships
         {
             if (!IsAlive)
                 return;
-            shipHealth -= Mathf.Max(damage - shipDefense, 1);   // a weak hit still scratches, never heals
+            int loss = Mathf.Max(damage - shipDefense, 1);   // a weak hit still scratches, never heals
+            if (vitals != null)
+            {
+                vitals.Damage(loss);   // the bar and a sinking come back through the shared events
+                return;
+            }
+            shipHealth -= loss;
             HealthChanged?.Invoke(shipHealth, maxHealth);
             if (shipHealth <= 0)
                 SetState(ShipState.Dead);

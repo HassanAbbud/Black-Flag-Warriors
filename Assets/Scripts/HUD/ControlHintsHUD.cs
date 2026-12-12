@@ -77,7 +77,7 @@ public sealed class ControlHintsHUD : MonoBehaviour
             labelStyle = PirateGUI.Label(font, TextAnchor.MiddleLeft, FontStyle.Bold, PirateGUI.Parchment);
             headerStyle = PirateGUI.Label(font, TextAnchor.MiddleCenter, FontStyle.Bold, PirateGUI.Gold);
         }
-        float s = Screen.height / 1080f;
+        float s = PirateGUI.Scale;
         bool locked = switcher.Mode == PlayMode.OnFoot && lockOn.HasTarget;
         if (locked) DrawLockMarker(s);
 

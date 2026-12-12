@@ -33,7 +33,7 @@ namespace Ahoy.Ships
             if (labelStyle == null)
                 labelStyle = PirateGUI.Label(font, TextAnchor.MiddleLeft, FontStyle.Bold, PirateGUI.Parchment);
 
-            float s = Screen.height / 1080f;
+            float s = PirateGUI.Scale;
             float keyW = (Ahoy.Presentation.ControlGlyphs.UsingGamepad ? 110f : 38f) * s;   // "D-Pad Up" needs room
             float w = 212f * s + keyW, h = 60f * s;
             Rect box = new Rect((Screen.width - w) * 0.5f, Screen.height - bottomMargin * s - h, w, h);

@@ -44,6 +44,8 @@ namespace Ahoy.Ships
         public bool CanSwitch { get; private set; }
         // The player ship's root object, e.g. for the ship's HP bar.
         public GameObject Ship => ship;
+        // Every port, e.g. for the guide arrow to pick the dock to board or land at.
+        public System.Collections.Generic.IReadOnlyList<Port> Ports => ports;
 
         private IPlayerMotor zahimMotor;
         private PlayerInput zahimInput;
@@ -64,6 +66,14 @@ namespace Ahoy.Ships
             zahimInput = zahim.GetComponent<PlayerInput>();
             // The ship's own prefab may ship inactive; it must be live to sit at a berth.
             if (!ship.activeSelf) ship.SetActive(true);
+
+            // One HP pool for both bodies: the ship's hits come off Zahim's bar (IPlayerVitals).
+            var vitals = zahim.GetComponentInChildren<IPlayerVitals>(true);
+            var shipController = ship.GetComponent<PlayerShipController>();
+            if (vitals != null && shipController != null)
+                shipController.ShareHealth(vitals);
+            else
+                Debug.LogWarning($"{name}: Zahim needs PlayerHealth and the ship a PlayerShipController to share HP; the ship keeps its own.", this);
 
             // One standalone action reads E / D-pad up whoever owns the devices, and works even
             // if the Input Actions asset has no Interact (unchecked: the asset was not available).

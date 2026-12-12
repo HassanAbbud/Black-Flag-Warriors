@@ -70,6 +70,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9173195763934475305, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
     - target: {fileID: -8679921383154817045, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 59.3
@@ -110,10 +114,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a8e6c2365097d479eac0c48fecdfb45b, type: 2}
+    - target: {fileID: -649136622991167490, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
     - target: {fileID: 919132149155446097, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
       propertyPath: m_Name
-      value: WhiteShip_Medium 1
+      value: WhiteShip_Small
       objectReference: {fileID: 0}
+    - target: {fileID: 4496413189768569120, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
+    - target: {fileID: 6574771330368568952, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
+    - target: {fileID: 7514106100042079374, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 722b9f0e16fdc44ecb364438b4df3d73, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -141,7 +165,7 @@ PrefabInstance:
       addedObject: {fileID: 4036450271147707057}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6730148215590824213}
+      addedObject: {fileID: 7318260415529371004}
   m_SourcePrefab: {fileID: 100100000, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
 --- !u!1 &1462477847421148841 stripped
 GameObject:
@@ -163,7 +187,7 @@ MonoBehaviour:
   shipForwardSpeed: 10
   shipReverseSpeed: 5
   shipRotationSpeed: 100
-  shipHealth: 1000
+  shipHealth: 200
   shipAttack: 100
   shipDefense: 100
   shipBullet: {fileID: 0}
@@ -222,6 +246,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4.8, y: 9.96352, z: 10.599999}
   m_Center: {x: 0, y: 4.98176, z: 0}
+--- !u!114 &7318260415529371004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462477847421148841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e049fc9794011c40b7dfcd61cc2e18a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Portal.SeaPortalMinion
+  locationId: 0
 --- !u!4 &2233806813002335251 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 44ba9411281a21e4bae834eb263c8fcd, type: 3}
@@ -314,15 +351,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2990565645700352911, guid: 8fa5143051527e949b0ae174c8430414, type: 3}
   m_PrefabInstance: {fileID: 5051312772452849150}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6730148215590824213
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1462477847421148841}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 737f59498ea44811aee25c77000cf3c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Ships.EnemyShipLandAvoidance

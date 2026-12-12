@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7df1c75261f984120b91bafb4800712b, type: 3}
   m_Name: SEA_SoulEater
   m_EditorClassIdentifier: Assembly-CSharp::Ahoy.Bosses.SeaDragonDef
-  maxHealth: 6000
+  displayName: Soul Eater
+  maxHealth: 2500
   altitude: 14
   flySpeed: 9
   turnSpeed: 90
@@ -28,5 +29,8 @@ MonoBehaviour:
   fireballSpeed: 22
   fireballDamage: 60
   fireballReaction: 2
+  swoopAltitude: 3
+  lowSeconds: 2.5
+  maxDiveSeconds: 3
+  diveArrival: 0.5
   deathSeconds: 4
-  displayName: Soul Eater

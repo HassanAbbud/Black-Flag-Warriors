@@ -56,6 +56,16 @@ namespace Ahoy.Ships
         [Tooltip("Which way round every ship circles the player, seen from above. All ships go the same way so they follow each other instead of meeting head-on.")]
         public bool circleClockwise = true;
 
+        [Header("Chasing")]
+        [Tooltip("Speed while the player ship is beyond its circling ring, metres per second. Just under the player's top speed: full sail escapes, slowing down does not.")]
+        public float chaseSpeed = 16f;
+        [Tooltip("Beyond this many times its circling distance it stops circling and chases.")]
+        public float chaseBeyond = 1.4f;
+        [Tooltip("Most seconds ahead it aims at where the player ship is heading, to cut it off.")]
+        public float leadSeconds = 2f;
+        [Tooltip("Degrees per second it turns while chasing (circling uses turnSpeed).")]
+        public float chaseTurnSpeed = 60f;
+
         [Header("Keeping clear of other ships")]
         [Tooltip("Metres of clearance at which it starts steering away from another ship.")]
         public float avoidDistance = 15f;
@@ -66,24 +76,25 @@ namespace Ahoy.Ships
         [Tooltip("Fastest it is shoved sideways out of an overlap, metres per second. Keeps a collision a push, not a teleport.")]
         public float maxPushSpeed = 12f;
 
-        [Header("Staying at sea")]
-        [Tooltip("The seabed must be at least this far below the hull's waterline, metres. Land and shallows count as blocked.")]
+        [Header("Keeping off land and walls")]
+        [Tooltip("The seabed must be at least this far below the hull's waterline, metres. Land and shallows stop the ship, as they do the player's.")]
         public float keelClearance = 0.15f;
-        [Tooltip("Rocks, docks, towers: colliders on these layers block it. Ships are left to the avoidance.")]
-        public LayerMask obstacleMask = 1 | (1 << 8);   // Default, Obstacle
-        [Tooltip("Metres past the bow it looks for land before steering round it.")]
-        public float landLookAhead = 18f;
-        [Tooltip("Degrees between the headings it tries when the way ahead is blocked.")]
-        public float landProbeStep = 25f;
-        [Tooltip("Rock probe radius as a share of the hull's half width.")]
-        public float obstacleProbeWidth = 0.8f;
-        [Tooltip("Metres above the waterline the rock probe sits, so the seabed in the shallows never counts.")]
-        public float obstacleProbeLift = 0.5f;
-        [Tooltip("Half height of the box, metres, that finds what the hull already sits in when it spawns " +
-                 "(e.g. its sea portal). Those are ignored, or it could never leave.")]
-        public float spawnOverlapHalfHeight = 3f;
-        [Tooltip("Tries at a wander point on open sea before it settles for the last one.")]
-        public int wanderPointTries = 6;
+        [Tooltip("Walls, rocks, docks and cliffs: anything solid on these layers stops the ship. Ships, units and projectiles on them are ignored. Leave Water and UI off.")]
+        public LayerMask wallLayers = ~((1 << 4) | (1 << 5));
+        [Tooltip("Metres ahead it looks for land or a wall and starts turning away. Should be a little more than it needs to stop.")]
+        public float wallLookAhead = 20f;
+        [Tooltip("Degrees to each side of the bow that the two side probes look.")]
+        [Range(10f, 80f)] public float wallProbeAngle = 40f;
+        [Tooltip("How hard it turns away from land, compared with where it wants to go (1 = equally).")]
+        public float wallAvoidStrength = 3f;
+        [Tooltip("How fast the turn away from land builds and eases off, per second (1 = a full turn in one second). Lower is smoother.")]
+        public float wallSteerRate = 2f;
+        [Tooltip("Seconds it keeps turning after the probes clear, so it does not swing back at the wall and wobble.")]
+        public float wallHoldSeconds = 0.8f;
+        [Tooltip("Seconds between look-ahead checks. The hard stop at the bow still runs every frame.")]
+        public float wallProbeInterval = 0.1f;
+        [Tooltip("Seconds a wandering ship may be held up by land or a wall before it picks another point.")]
+        public float stuckSeconds = 1.5f;
 
         [Header("Cannons")]
         [Tooltip("Seconds between broadsides from the same side.")]

@@ -53,7 +53,7 @@ namespace Ahoy.Player
             };
 
             // Scaled like the canvas HUD (1080p reference), so small windows don't overlap the top bar.
-            float s = Screen.height / 1080f;
+            float s = Mathf.Min(Screen.width / 1920f, Screen.height / 1080f);   // as PirateGUI.Scale (not referenced from this assembly)
             Rect barRect = new Rect(this.barRect.x * s, this.barRect.y * s, this.barRect.width * s, this.barRect.height * s);
             labelStyle.fontSize = Mathf.RoundToInt(16f * s);
             float t = health.Max > 0f ? Mathf.Clamp01(health.Current / health.Max) : 0f;

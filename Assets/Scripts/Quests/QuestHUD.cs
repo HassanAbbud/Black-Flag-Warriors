@@ -52,8 +52,11 @@ public class QuestHUD : MonoBehaviour
             countText = $"{next.current}/{required}";
         }
 
-        float s = Screen.height / 1080f;
-        float w = width * s, h = 112f * s, pad = 16f * s;
+        // Second line: the boss of the mission's location, 0/1 (a completed quest is not shown).
+        bool bossRow = next.data.locationId != 0 && !string.IsNullOrEmpty(next.data.bossLine);
+
+        float s = PirateGUI.Scale;
+        float w = width * s, h = (bossRow ? 136f : 112f) * s, pad = 16f * s;
         Rect box = new Rect(Screen.width - w - margin * s, (minimapHeight + margin) * s, w, h);   // scaled like the minimap canvas
         float x = box.x + pad, inner = box.width - pad * 2f;
 
@@ -76,5 +79,10 @@ public class QuestHUD : MonoBehaviour
 
         GUI.Label(new Rect(x, box.y + 82f * s, inner - 60f * s, 22f * s), detailText, detailStyle);
         GUI.Label(new Rect(x + inner - 60f * s, box.y + 82f * s, 60f * s, 22f * s), countText, countStyle);
+        if (bossRow)
+        {
+            GUI.Label(new Rect(x, box.y + 106f * s, inner - 60f * s, 22f * s), next.data.bossLine, detailStyle);
+            GUI.Label(new Rect(x + inner - 60f * s, box.y + 106f * s, 60f * s, 22f * s), "0/1", countStyle);
+        }
     }
 }

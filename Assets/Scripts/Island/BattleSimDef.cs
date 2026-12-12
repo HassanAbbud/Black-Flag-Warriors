@@ -12,6 +12,8 @@ namespace Ahoy.Island
         public float killRate = 0.04f;
         [Tooltip("Below this a side counts as gone.")]
         public float emptyStrength = 0.05f;
+        [Tooltip("An outpost or stronghold counts as cleared once its monsters fall to this share of its maximum. Stragglers keep marching in from other locations, so waiting for exactly zero left it stuck at 99%.")]
+        [Range(0f, 0.3f)] public float clearedShare = 0.05f;
 
         [Header("Village")]
         public float villageIntegrity = 100f;

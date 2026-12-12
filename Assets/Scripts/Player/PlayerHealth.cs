@@ -6,7 +6,8 @@ using UnityEngine;
 namespace Ahoy.Player
 {
     // Takes damage. The lose condition (R3) belongs to Systems, which subscribes to Died.
-    public sealed class PlayerHealth : MonoBehaviour, IDamageable
+    // Also the ship's HP at sea (IPlayerVitals): PlayModeSwitcher hands it to the ship.
+    public sealed class PlayerHealth : MonoBehaviour, IDamageable, IPlayerVitals
     {
         [SerializeField] BalanceConfig balance;
         [SerializeField] PlayerMotor motor;
@@ -45,8 +46,23 @@ namespace Ahoy.Player
                 motor.ApplyHitReaction(info.Reaction, info.Origin);
                 return;
             }
+            Die();
+        }
 
-            motor.Kill();
+        // Hits on the ship (IPlayerVitals): HP only. Zahim's object is switched off at sea, so no
+        // reaction, hitstop or flinch.
+        public void Damage(float amount)
+        {
+            if (!IsAlive || amount <= 0f) return;
+            Current = Mathf.Max(0f, Current - amount);
+            HealthChanged?.Invoke(Current, Max);
+            if (Current <= 0f) Die();
+        }
+
+        void Die()
+        {
+            // At sea he is switched off; the ship sinks instead (it listens to Died).
+            if (motor.isActiveAndEnabled) motor.Kill();
             Died?.Invoke();
             BattleEvents.RaisePlayerDied();   // R3: the game-over screen (Presentation) listens here
         }

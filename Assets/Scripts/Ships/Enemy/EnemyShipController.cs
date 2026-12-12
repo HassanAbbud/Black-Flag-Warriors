@@ -27,8 +27,6 @@ namespace Ahoy.Ships
         [SerializeField] private EnemyShipCannons cannons;
         [Tooltip("Keeps it clear of other ships. Found on this ship automatically if left empty.")]
         [SerializeField] private EnemyShipAvoidance avoidance;
-        [Tooltip("Keeps it off islands and rocks. Found on this ship automatically if left empty; without one it sails straight through land.")]
-        [SerializeField] private EnemyShipLandAvoidance land;
         [Tooltip("A vfx_Flames_01 instance placed as a child of this ship. Played when the ship is destroyed.")]
         [SerializeField] private ParticleSystem deathFlames;
 
@@ -61,6 +59,12 @@ namespace Ahoy.Ships
         private int maxHealth;
         private float orbitSign = 1f;   // +1 anticlockwise / -1 clockwise, seen from above
         private float engageRadius;     // this ship's own circling distance for the current fight
+        private float blockedFor;       // seconds the bow has been held up by land or a wall
+        private Vector3 targetVelocity; // smoothed, so a chase cuts the player off instead of trailing it
+        private Vector3 lastTargetPos;
+        private bool chasing;
+        // How many random points a wander pick tries before giving up and staying home.
+        private const int WanderTries = 8;
 
         // Own components are resolved once here, never per frame.
         private void Awake()
@@ -69,10 +73,6 @@ namespace Ahoy.Ships
                 TryGetComponent(out cannons);
             if (avoidance == null)
                 TryGetComponent(out avoidance);
-            if (land == null)
-                TryGetComponent(out land);
-            if (land != null)
-                land.Init();   // ready before OnEnable picks the first wander point
             maxHealth = shipHealth;
         }
 
@@ -90,6 +90,13 @@ namespace Ahoy.Ships
             if (!string.IsNullOrEmpty(def.bossName))
                 BattleContext.Bosses.Add(this);
             SetState(ShipState.Wander);
+        }
+
+        // Avoidance has measured the hull by now, so the first wander point can be checked.
+        private void Start()
+        {
+            if (state == ShipState.Wander)
+                wanderPoint = PickWanderPoint();
         }
 
         private void OnDisable() => BattleContext.Bosses.Remove(this);
@@ -134,7 +141,11 @@ namespace Ahoy.Ships
                         break;
                     }
                     if (state == ShipState.Engage)
-                        Steer(EngageHeading(), def.engageSpeed);
+                    {
+                        TrackTarget();
+                        Vector3 heading = EngageHeading();
+                        Steer(heading, chasing ? def.chaseSpeed : def.engageSpeed);
+                    }
                     else
                         Steer(BroadsideHeading(), 0f);   // turn in place, never sail toward land
                     break;
@@ -156,6 +167,7 @@ namespace Ahoy.Ships
                 case ShipState.Wander:
                     wanderPoint = PickWanderPoint();
                     stateUntil = Time.time + def.wanderTimeout;
+                    blockedFor = 0f;
                     break;
                 case ShipState.Idle:
                     stateUntil = Time.time + UnityEngine.Random.Range(def.idleSeconds.x, def.idleSeconds.y);
@@ -163,9 +175,12 @@ namespace Ahoy.Ships
                 case ShipState.Engage:
                 case ShipState.Bombard:
                     lastSeenAt = Time.time;
+                    targetVelocity = Vector3.zero;
+                    lastTargetPos = target != null ? target.position : transform.position;
                     break;
                 case ShipState.Dead:
                     target = null;
+                    ShipEvents.RaiseShipSunk(transform.position);
                     stateUntil = Time.time + def.burnSeconds;
                     if (deathFlames != null)
                         deathFlames.Play(true);
@@ -174,6 +189,20 @@ namespace Ahoy.Ships
             if (cannons != null)
                 cannons.SetTarget(next == ShipState.Engage || next == ShipState.Bombard ? target : null);
             StateChanged?.Invoke(next);
+        }
+
+        // A random point near home that has sea under it and no wall in the way, so it never
+        // sets out for the shore. Stays put if every try lands on land.
+        private Vector3 PickWanderPoint()
+        {
+            for (int i = 0; i < WanderTries; i++)
+            {
+                Vector2 offset = UnityEngine.Random.insideUnitCircle * def.wanderRadius;
+                Vector3 point = home + new Vector3(offset.x, 0f, offset.y);
+                if (avoidance == null || avoidance.HullClear(point, transform.forward))
+                    return point;
+            }
+            return home;
         }
 
         private void Scan()
@@ -252,6 +281,15 @@ namespace Ahoy.Ships
             float distance = toPlayer.magnitude;
             if (distance < 0.01f)
                 return transform.forward;
+            // Far off: stop circling and chase, aiming where the player ship will be, not where it is.
+            chasing = distance > engageRadius * def.chaseBeyond;
+            if (chasing)
+            {
+                float lead = Mathf.Min(def.leadSeconds, distance / Mathf.Max(1f, def.chaseSpeed));
+                Vector3 intercept = target.position + targetVelocity * lead - transform.position;
+                intercept.y = 0f;
+                return intercept.sqrMagnitude > 0.01f ? intercept : toPlayer;
+            }
             Vector3 radial = toPlayer / distance;
             // Every ship circles the same way: ships going opposite ways round one ring met head-on,
             // and avoidance plus the overlap push made them jiggle and reverse.
@@ -285,40 +323,38 @@ namespace Ahoy.Ships
             }
             if (direction.sqrMagnitude < MinSteer)
                 direction = transform.forward;   // wants and avoidance cancel out: hold course rather than flip
-            if (targetSpeed > 0f && land != null)
-                direction = land.ClearHeading(direction);   // round islands and rocks, not through them
             if (direction.sqrMagnitude > 0.0001f)
             {
                 Quaternion wanted = Quaternion.LookRotation(direction);
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, wanted, def.turnSpeed * dt);
+                float turnRate = chasing && state == ShipState.Engage ? def.chaseTurnSpeed : def.turnSpeed;
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, wanted, turnRate * dt);
                 float turning = Quaternion.Angle(transform.rotation, wanted) / 180f;   // 0..1
                 targetSpeed *= Mathf.Lerp(1f, def.turnSlowdown, turning);
             }
             speed = Mathf.MoveTowards(speed, targetSpeed, def.acceleration * dt);
-
-            // Last resort, as the player ship does: never sail the bow into land or a rock. It
-            // stops dead and keeps turning toward the clear heading until it can go again.
             Vector3 next = transform.position + transform.forward * (speed * dt);
-            if (speed > 0f && land != null && land.BowBlocked(next))
+            if (avoidance != null && speed > 0f && !avoidance.HullClear(next, transform.forward))
             {
-                speed = 0f;
+                speed = 0f;   // aground or against a wall: stop dead and turn off, as the player ship does
+                blockedFor += dt;
+                if (state == ShipState.Wander && blockedFor >= def.stuckSeconds)
+                    SetState(ShipState.Wander);   // that point is unreachable - pick another
                 return;
             }
+            blockedFor = 0f;
             transform.position = next;
         }
 
-        // A random point near home, preferring open sea: a point on land could never be reached.
-        private Vector3 PickWanderPoint()
+        // The player ship's velocity, eased so one jolt (a port, a wave) does not swing the lead.
+        private void TrackTarget()
         {
-            Vector3 point = home;
-            for (int i = 0; i < def.wanderPointTries; i++)
-            {
-                Vector2 offset = UnityEngine.Random.insideUnitCircle * def.wanderRadius;
-                point = home + new Vector3(offset.x, 0f, offset.y);
-                if (land == null || land.IsOpenSea(point, home.y))
-                    return point;
-            }
-            return point;   // all tries on land: the timeout picks again later
+            float dt = Time.deltaTime;
+            if (dt <= 0f) return;
+            Vector3 v = (target.position - lastTargetPos) / dt;
+            v.y = 0f;
+            if (v.sqrMagnitude > 40f * 40f) v = Vector3.zero;   // teleported (boarded at a port): not a real speed
+            targetVelocity = Vector3.Lerp(targetVelocity, v, 1f - Mathf.Exp(-4f * dt));
+            lastTargetPos = target.position;
         }
 
         private float FlatDistance(Vector3 point)
@@ -358,6 +394,16 @@ namespace Ahoy.Ships
                     SetState(ShipState.Dead);   // also clears the cannons' target, so it stops firing
                 }
             }
+        }
+
+        // Sinks the ship outright, whatever its health or defence: same burn-and-switch-off as a
+        // killing shot. Used when something else decides its fate (e.g. its sea portal is sealed).
+        public void Sink()
+        {
+            if (!isAlive) return;
+            shipHealth = 0;
+            isAlive = false;
+            SetState(ShipState.Dead);
         }
     }
 }

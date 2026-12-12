@@ -11,6 +11,12 @@ public static class PirateGUI
     public static readonly Color ParchmentDim = new Color(0.96f, 0.91f, 0.78f, 0.72f);
     public static readonly Color Ink = new Color(0.14f, 0.08f, 0.04f, 1f);
 
+    // HUD pieces are laid out for 1920x1080 and multiplied by this. The smaller of the two ratios,
+    // so the whole 1920x1080 layout always fits: ultrawide adds space at the sides, 16:10 and 4:3
+    // add it at the top and bottom, and nothing runs off an edge. Matches the canvases' Expand
+    // scale mode, so OnGUI pieces placed next to canvas UI (minimap, progress bar) stay lined up.
+    public static float Scale => Mathf.Min(Screen.width / 1920f, Screen.height / 1080f);
+
     private const int TextureSize = 32;
     private static GUIStyle panel, keyCap;
 

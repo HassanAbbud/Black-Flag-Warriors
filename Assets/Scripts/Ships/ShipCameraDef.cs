@@ -26,7 +26,9 @@ namespace Ahoy.Ships
         public float mouseSensitivity = 0.12f;
         [Tooltip("Degrees per second at full right-stick deflection.")]
         public float stickSpeed = 150f;
-        [Tooltip("Seconds after the last look input before the camera swings back behind the ship.")]
+        [Tooltip("Swing back behind the ship by itself once looking stops. Off: the view stays where it was left.")]
+        public bool autoRecenter = false;
+        [Tooltip("Seconds after the last look input before the camera swings back behind the ship (only with Auto Recenter).")]
         public float recenterDelay = 2.5f;
 
         [Header("Heading")]

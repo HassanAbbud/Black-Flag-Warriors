@@ -323,6 +323,7 @@ GameObject:
   - component: {fileID: 8045420090224564883}
   - component: {fileID: 3191686775546443702}
   - component: {fileID: 2100450520073431403}
+  - component: {fileID: 1545268264674081929}
   m_Layer: 7
   m_Name: DRG_TerrorBringer
   m_TagString: Untagged
@@ -423,6 +424,32 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
+--- !u!114 &1545268264674081929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3672315200760301477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b976087dd5f545f39274f222b4cbf519, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Enemies::Ahoy.Enemies.BreathFlame
+  flamePrefab: {fileID: 389821699222927281, guid: 856f1f18fb8861d4499813c38a5963ae, type: 3}
+  breathAttacks:
+  - {fileID: 11400000, guid: 0dcebae962bb54a90a77ab312dc91616, type: 2}
+  fireDelay: 0.45
+  upperJawBone: UpperHead2
+  lowerJawBone: Jaw3
+  mouthForward: 0
+  mouthUp: 0
+  pitchDown: 10
+  flameScale: 2.5
+  mouthGlow: 0.15
+  mouthGlowPart: Flare
 --- !u!1 &4419068927518621198
 GameObject:
   m_ObjectHideFlags: 0
