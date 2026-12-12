@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3326086979060049154}
   - component: {fileID: 4496653505217539735}
   - component: {fileID: 239195152299801316}
+  - component: {fileID: 3940061769585982966}
   m_Layer: 7
   m_Name: DRG_Usurper
   m_TagString: Untagged
@@ -113,6 +114,32 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
+--- !u!114 &3940061769585982966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419712110641289123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b976087dd5f545f39274f222b4cbf519, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Enemies::Ahoy.Enemies.BreathFlame
+  flamePrefab: {fileID: 389821699222927281, guid: 856f1f18fb8861d4499813c38a5963ae, type: 3}
+  breathAttacks:
+  - {fileID: 11400000, guid: 24715cd5569504d2e84496bf5b5fdeaf, type: 2}
+  fireDelay: 0.8
+  upperJawBone: UpperMouth02
+  lowerJawBone: Jaw02
+  mouthForward: 0
+  mouthUp: 0
+  pitchDown: 10
+  flameScale: 2.5
+  mouthGlow: 0.25
+  mouthGlowPart: Flare
 --- !u!1 &691013116093971665
 GameObject:
   m_ObjectHideFlags: 0

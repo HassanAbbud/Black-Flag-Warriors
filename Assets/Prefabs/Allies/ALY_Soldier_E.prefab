@@ -83,7 +83,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7f913399130dd814fbc40aae6f7b5095, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.015
+      value: 0.014
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7f913399130dd814fbc40aae6f7b5095, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

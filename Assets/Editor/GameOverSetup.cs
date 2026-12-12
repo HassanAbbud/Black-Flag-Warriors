@@ -106,7 +106,8 @@ namespace Ahoy.Tools
             menuGroup.interactable = false;
             menuGroup.blocksRaycasts = false;
 
-            MakeText(menu.transform, "Title", 72f, TitleColor, FontStyles.Bold | FontStyles.SmallCaps).text = "Game Over";
+            TMP_Text title = MakeText(menu.transform, "Title", 72f, TitleColor, FontStyles.Bold | FontStyles.SmallCaps);
+            title.text = "Game Over";   // GameOverScreen rewrites it for each ending
             TMP_Text stats = MakeText(menu.transform, "Stats", 32f, StatsColor, FontStyles.Normal);
             stats.lineSpacing = 12f;
             stats.text = "Monsters Defeated   0\nBosses Defeated   0\nBases Claimed   0\nQuests Completed   0\nTime   00:00";
@@ -119,6 +120,7 @@ namespace Ahoy.Tools
             so.FindProperty("balance").objectReferenceValue = balance;
             so.FindProperty("darken").objectReferenceValue = darkenGroup;
             so.FindProperty("menu").objectReferenceValue = menuGroup;
+            so.FindProperty("title").objectReferenceValue = title;
             so.FindProperty("stats").objectReferenceValue = stats;
             so.FindProperty("score").objectReferenceValue = score;
             so.FindProperty("mainMenuButton").objectReferenceValue = button;

@@ -79,7 +79,17 @@ public class QuestManager : MonoBehaviour
     {
         foreach (var q in activeQuests)
         {
-            if (q.completed || q.data.locationId != 0 || q.data.targetFaction != targetFaction) continue;
+            if (q.completed || q.data.targetFaction != targetFaction) continue;
+
+            // A location quest only shows its kills: it ends when the location is won (its boss
+            // beaten), not when the count is reached. A full bar means the boss is out.
+            if (q.data.locationId != 0)
+            {
+                if (q.data.requiredAmount <= 1 || q.current >= q.data.requiredAmount) continue;
+                q.current++;
+                OnQuestUpdated?.Invoke(q);
+                continue;
+            }
 
             q.current++;
             OnQuestUpdated?.Invoke(q);

@@ -41,6 +41,8 @@ namespace Ahoy.Presentation
         [Header("End of battle")]
         [SerializeField] GameObject endBanner;
         [SerializeField] TMP_Text endLabel;
+        [Tooltip("Show this banner when the battle ends. Off: GameOverScreen shows the victory and village-fallen screens instead.")]
+        [SerializeField] bool showEndBanner;
 
         float nextRefreshAt;
 
@@ -98,7 +100,7 @@ namespace Ahoy.Presentation
 
         void OnBattleEnded(bool won)
         {
-            if (endBanner == null) return;
+            if (!showEndBanner || endBanner == null) return;
             endBanner.SetActive(true);
             endLabel.SetText(won ? "VICTORY" : "THE VILLAGE HAS FALLEN");
         }

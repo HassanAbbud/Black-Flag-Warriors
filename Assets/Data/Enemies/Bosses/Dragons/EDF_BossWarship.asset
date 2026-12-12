@@ -47,7 +47,7 @@ MonoBehaviour:
   aimSpread: 3
   aimHeight: 1
   leadFraction: 0
-  cannonDamage: 80
+  cannonDamage: 70
   hitReaction: 2
   bossName: Boss Warship
   burnSeconds: 3

@@ -131,7 +131,7 @@ MonoBehaviour:
   lockOnMaxPullBack: 6
   potionHealAmount: 50
   bossHeartPrefab: {fileID: 4084923933895571958, guid: 09266ac8112374f47be9bcfaa8ab4ed3, type: 3}
-  bossHeartDropChance: 0.5
+  bossHeartDropChance: 0.6
   bossHeartHealAmount: 250
   bossHeartDropHeight: 1
   bossHeartPopDistance: {x: 2.5, y: 4.5}

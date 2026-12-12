@@ -549,6 +549,7 @@ MonoBehaviour:
   mainMenuScene: MainMenu
   darken: {fileID: 1352413493262612929}
   menu: {fileID: 1130669697564981510}
+  title: {fileID: 5044424562611220373}
   stats: {fileID: 8123818657408873010}
   score: {fileID: 4653177160216382427}
   mainMenuButton: {fileID: 1321532620961666361}
