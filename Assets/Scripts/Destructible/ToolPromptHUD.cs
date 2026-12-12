@@ -82,7 +82,7 @@ public sealed class ToolPromptHUD : MonoBehaviour
             labelStyle = PirateGUI.Label(font, TextAnchor.MiddleLeft, FontStyle.Bold, PirateGUI.Parchment);
             titleStyle = PirateGUI.Label(font, TextAnchor.MiddleCenter, FontStyle.Bold, PirateGUI.Gold);
         }
-        float s = Screen.height / 1080f;
+        float s = PirateGUI.Scale;
         if (Time.unscaledTime < bannerUntil) DrawBanner(s);
         if (alpha > 0.01f) DrawPrompt(s);
     }

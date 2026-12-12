@@ -67,6 +67,14 @@ namespace Ahoy.Ships
             // The ship's own prefab may ship inactive; it must be live to sit at a berth.
             if (!ship.activeSelf) ship.SetActive(true);
 
+            // One HP pool for both bodies: the ship's hits come off Zahim's bar (IPlayerVitals).
+            var vitals = zahim.GetComponentInChildren<IPlayerVitals>(true);
+            var shipController = ship.GetComponent<PlayerShipController>();
+            if (vitals != null && shipController != null)
+                shipController.ShareHealth(vitals);
+            else
+                Debug.LogWarning($"{name}: Zahim needs PlayerHealth and the ship a PlayerShipController to share HP; the ship keeps its own.", this);
+
             // One standalone action reads E / D-pad up whoever owns the devices, and works even
             // if the Input Actions asset has no Interact (unchecked: the asset was not available).
             interact = new InputAction("Interact", InputActionType.Button);

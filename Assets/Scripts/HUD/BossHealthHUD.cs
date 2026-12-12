@@ -10,7 +10,7 @@ public sealed class BossHealthHUD : MonoBehaviour
 {
     [Tooltip("Optional. Drag a TTF/OTF font here for a custom look (the other HUD pieces use the project font).")]
     [SerializeField] private Font font;
-    [Tooltip("Panel width at 1080p, pixels. Scales with the screen height.")]
+    [Tooltip("Panel width at 1080p, pixels. Scales with the screen (PirateGUI.Scale).")]
     [SerializeField] private float width = 640f;
     [Tooltip("Gap between the panel and the bottom of the screen at 1080p, pixels.")]
     [SerializeField] private float bottomMargin = 36f;
@@ -109,7 +109,7 @@ public sealed class BossHealthHUD : MonoBehaviour
             hpStyle = PirateGUI.Label(font, TextAnchor.MiddleRight, FontStyle.Bold, PirateGUI.Parchment);
         }
 
-        float s = Screen.height / 1080f;
+        float s = PirateGUI.Scale;
         float w = Mathf.Min(width * s, Screen.width - 32f * s), h = 74f * s;
         Rect box = new Rect((Screen.width - w) * 0.5f, Screen.height - h - bottomMargin * s, w, h);
 

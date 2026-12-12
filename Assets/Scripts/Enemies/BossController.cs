@@ -221,8 +221,19 @@ namespace Ahoy.Enemies
             controller.enabled = false;
             Died?.Invoke(this);
             BattleEvents.RaiseUnitKilled(this, null);   // KO count and the battle simulation (R64)
+            DropLoot();
             // Named units are not pooled: the body plays its death, then goes.
             Destroy(gameObject, def.corpseSeconds);
+        }
+
+        // A chance at an HP Recovery heart where it fell (BalanceConfig, pooled). Every boss
+        // shares one chance and one heal amount, so they are tuned in one place.
+        void DropLoot()
+        {
+            GameObject heart = balance.bossHeartPrefab;
+            if (heart == null || UnityEngine.Random.value >= balance.bossHeartDropChance) return;
+            Vector3 at = transform.position + Vector3.up * balance.bossHeartDropHeight;
+            PoolManager.Instance.GetObject(heart.name, heart, at, Quaternion.identity);
         }
 
         // ── State machine ────────────────────────────────────────────────────────────

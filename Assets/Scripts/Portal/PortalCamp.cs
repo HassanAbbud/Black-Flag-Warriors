@@ -54,7 +54,7 @@ namespace Ahoy.Portal
         [SerializeField] PortalCampDef def;
         [Tooltip("Zahim.")]
         [SerializeField] Transform player;
-        [Tooltip("Where the boss appears. Left empty, the portal itself.")]
+        [Tooltip("Where the boss appears. Left empty, the ground under the portal; it walks out through the portal's colliders.")]
         [SerializeField] Transform bossSpawnPoint;
         [Tooltip("The portal's centre mesh, using the Custom/URP Portal Swirl shader. Greyed out when sealed.")]
         [SerializeField] Renderer swirl;
@@ -75,6 +75,7 @@ namespace Ahoy.Portal
         readonly RaycastHit[] groundHits = new RaycastHit[GroundHitCapacity];
         PortalPhase enteredPhase = PortalPhase.Open;
         MaterialPropertyBlock swirlBlock;
+        Collider[] portalColliders;   // the boss walks through these (IgnorePortalColliders)
         IDamageable boss;
         int spawned;
         int crowdAlive;     // pooled monsters of this portal still standing
@@ -111,6 +112,7 @@ namespace Ahoy.Portal
                     Debug.LogError($"{name}: {def.name} lists monsterSpecies but the scene has no MonsterManager", this);
             }
             swirlBlock = new MaterialPropertyBlock();
+            portalColliders = GetComponentsInChildren<Collider>(true);
         }
 
         void OnEnable()
@@ -232,14 +234,22 @@ namespace Ahoy.Portal
                     break;
 
                 case PortalPhase.SpawnBoss:
-                    Transform point = bossSpawnPoint != null ? bossSpawnPoint : transform;
                     boss = null;
                     if (def.bossPrefab != null)
                     {
-                        // A boss always comes out; if no ground is found it falls back to the point itself.
+                        // The boss steps out of the portal itself, on the ground under it (TryGround
+                        // skips the portal's own colliders), facing Zahim. A placed spawn point wins.
+                        Transform point = bossSpawnPoint != null ? bossSpawnPoint : transform;
                         Vector3 bossAt = TryGround(point.position, out Vector3 grounded) ? grounded : point.position;
-                        boss = Spawn(def.bossPrefab, bossAt, point.rotation, out GameObject bossRoot);
-                        if (boss != null) InitializeBoss(bossRoot);
+                        Quaternion bossFacing = bossSpawnPoint != null || player == null
+                            ? point.rotation
+                            : Quaternion.LookRotation(Flat(player.position - bossAt, transform.forward));
+                        boss = Spawn(def.bossPrefab, bossAt, bossFacing, out GameObject bossRoot);
+                        if (boss != null)
+                        {
+                            IgnorePortalColliders(bossRoot);
+                            InitializeBoss(bossRoot);
+                        }
                     }
                     if (def.bossPrefab == null) Debug.LogError($"{name}: no boss prefab in {def.name}, the camp cannot be sealed", this);
                     Debug.Log($"{name}: {Kills} kills, the boss is out", this);
@@ -373,6 +383,20 @@ namespace Ahoy.Portal
 
             Debug.LogError($"{name}: {prefab.name} has no IDamageable on it or its children, so it can never be killed", this);
             return null;
+        }
+
+        // Born inside the portal's mesh, the boss would be shoved on top of it or wedged in it. Every
+        // boss collider ignores every portal collider, so it walks straight through and out. Run
+        // right after Spawn, before the boss's first CharacterController.Move.
+        void IgnorePortalColliders(GameObject bossRoot)
+        {
+            Collider[] bossColliders = bossRoot.GetComponentsInChildren<Collider>(true);
+            for (int p = 0; p < portalColliders.Length; p++)
+            {
+                if (portalColliders[p] == null) continue;
+                for (int b = 0; b < bossColliders.Length; b++)
+                    Physics.IgnoreCollision(bossColliders[b], portalColliders[p]);
+            }
         }
 
         // A spawned boss has no scene references; hand it Zahim and its home portal before its Start.

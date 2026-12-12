@@ -52,7 +52,7 @@ public class QuestHUD : MonoBehaviour
             countText = $"{next.current}/{required}";
         }
 
-        float s = Screen.height / 1080f;
+        float s = PirateGUI.Scale;
         float w = width * s, h = 112f * s, pad = 16f * s;
         Rect box = new Rect(Screen.width - w - margin * s, (minimapHeight + margin) * s, w, h);   // scaled like the minimap canvas
         float x = box.x + pad, inner = box.width - pad * 2f;

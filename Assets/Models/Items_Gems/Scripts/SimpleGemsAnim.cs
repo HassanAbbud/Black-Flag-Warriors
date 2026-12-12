@@ -27,10 +27,17 @@ namespace Benjathemaker
         public float scaleLerpSpeed = 1f; // Speed of scaling transition
         private float scaleTimer;
 
+        // Every time it is switched on, not only the first: a pooled item (the bosses' HP heart)
+        // is moved to a new spot before it is re-enabled, and must float from there.
+        void OnEnable()
+        {
+            initialPosition = transform.position;
+            floatTimer = 0f;
+        }
+
         void Start()
         {
             initialScale = transform.localScale;
-            initialPosition = transform.position;
 
             // Adjust start and end scale based on initial scale
             startScale = initialScale;

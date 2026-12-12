@@ -276,6 +276,28 @@ namespace Ahoy.Core
         [Header("Healing Potion")]
         public float potionHealAmount = 50f;
 
+        [Header("Boss loot — HP Recovery heart")]
+        [Tooltip("What a defeated boss may drop: the HP_Recovery prefab (Prefabs/Items). Pooled.")]
+        public GameObject bossHeartPrefab;
+        [Tooltip("Chance a boss drops the heart when defeated. 0 = never, 1 = always.")]
+        [Range(0f, 1f)] public float bossHeartDropChance = 0.5f;
+        [Tooltip("HP the heart gives back to Zahim when he touches it.")]
+        public float bossHeartHealAmount = 250f;
+        [Tooltip("Metres above the boss's feet the heart pops out from.")]
+        public float bossHeartDropHeight = 1f;
+        [Tooltip("How far from the boss the heart lands, metres (random between the two).")]
+        public Vector2 bossHeartPopDistance = new Vector2(2.5f, 4.5f);
+        [Tooltip("How high the heart's arc rises above a straight line to its landing spot, metres.")]
+        public float bossHeartPopHeight = 3f;
+        [Tooltip("Seconds the heart is in the air. It cannot be picked up until it lands.")]
+        public float bossHeartPopSeconds = 0.7f;
+        [Tooltip("Metres above the ground the heart hovers once it lands.")]
+        public float bossHeartHoverHeight = 1f;
+        [Tooltip("Layers the heart lands on: terrain and level geometry.")]
+        public LayerMask bossHeartGroundMask = 1;
+        [Tooltip("Metres above and below the landing spot the heart looks for ground.")]
+        public float bossHeartGroundProbeHeight = 10f;
+
         [Header("Sea (W8.5)")]
         [Tooltip("How deep Zahim may wade into the sea (a collider on the Water layer), metres.")]
         public float maxWadeDepth = 0.4f;

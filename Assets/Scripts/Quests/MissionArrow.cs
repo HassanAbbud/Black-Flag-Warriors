@@ -27,6 +27,8 @@ public class MissionArrow : MonoBehaviour
     [SerializeField] private Font font;
     [Tooltip("Closer than this, in metres, the arrow hides: the player has arrived.")]
     [SerializeField] private float arriveDistance = 20f;
+    [Tooltip("Opacity of the wood panel behind the arrow and its text. 1 = solid, 0 = gone.")]
+    [Range(0f, 1f)] [SerializeField] private float panelOpacity = 0.5f;
 
     private Texture2D arrow;
     private GUIStyle labelStyle;
@@ -164,16 +166,18 @@ public class MissionArrow : MonoBehaviour
         Vector3 to = target.position - cam.position; to.y = 0f;
         float angle = Vector3.SignedAngle(fwd, to, Vector3.up);   // 0 = straight ahead
 
-        float s = Screen.height / 1080f;
+        float s = PirateGUI.Scale;
         float size = 54f * s;
         Vector2 centre = new Vector2(Screen.width * 0.5f, 270f * s);   // below the progress bar and the location panel
         float h = subtitle == null ? 116f : 140f;
         Rect box = new Rect(centre.x - 210f * s, centre.y - 42f * s, 420f * s, h * s);
-        GUI.Box(box, GUIContent.none, PirateGUI.Panel);
+        Color oldColor = GUI.color;
+        GUI.color = new Color(oldColor.r, oldColor.g, oldColor.b, oldColor.a * panelOpacity);
+        GUI.Box(box, GUIContent.none, PirateGUI.Panel);   // only the panel is faded; arrow and text stay solid
+        GUI.color = oldColor;
 
         Matrix4x4 old = GUI.matrix;
         GUIUtility.RotateAroundPivot(angle, centre);
-        Color oldColor = GUI.color;
         GUI.color = PirateGUI.Gold;
         GUI.DrawTexture(new Rect(centre.x - size * 0.5f, centre.y - size * 0.5f, size, size), arrow);
         GUI.color = oldColor;

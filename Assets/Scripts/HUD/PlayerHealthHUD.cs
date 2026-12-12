@@ -16,7 +16,7 @@ public sealed class PlayerHealthHUD : MonoBehaviour
     [SerializeField] private string playerName = "Zahim";
 
     [Header("HP Bar")]
-    [Tooltip("Panel position and width at 1080p, pixels; scales with the screen height. Height is set by the layout.")]
+    [Tooltip("Panel position and width at 1080p, pixels; scales with the screen (PirateGUI.Scale). Height is set by the layout.")]
     [SerializeField] private Rect barRect = new Rect(20f, 20f, 300f, 26f);
     [SerializeField] private Color fillColor = new Color(0.78f, 0.13f, 0.10f, 1f);
     [Tooltip("The fill fades toward this as health runs out.")]
@@ -32,6 +32,7 @@ public sealed class PlayerHealthHUD : MonoBehaviour
     private GUIStyle nameStyle, hpStyle;
     private string nameLabel, hpLabel;   // rebuilt only when health changes, never per frame
     private float fill = -1f, trail, trailHoldUntil;
+    private bool started;
 
     private void Awake()
     {
@@ -41,7 +42,12 @@ public sealed class PlayerHealthHUD : MonoBehaviour
 
     private void OnEnable()
     {
-        if (health != null) health.HealthChanged += OnHealthChanged;
+        if (health == null) return;
+        health.HealthChanged += OnHealthChanged;
+        // This bar sits on Zahim, who is switched off at sea, so it misses the ship's hits on the
+        // shared HP (IPlayerVitals). Read it again on landing. Not on the very first enable, when
+        // PlayerHealth may not have set its HP yet: Start does that one.
+        if (started) OnHealthChanged(health.Current, health.Max);
     }
 
     private void OnDisable()
@@ -52,6 +58,7 @@ public sealed class PlayerHealthHUD : MonoBehaviour
     // After every Awake, so PlayerHealth has set its starting HP.
     private void Start()
     {
+        started = true;
         if (health != null) OnHealthChanged(health.Current, health.Max);
     }
 
@@ -81,7 +88,7 @@ public sealed class PlayerHealthHUD : MonoBehaviour
         }
 
         // Scaled like the canvas HUD (1080p reference), so small windows don't overlap the top bar.
-        float s = Screen.height / 1080f;
+        float s = PirateGUI.Scale;
         Rect box = new Rect(barRect.x * s, barRect.y * s, barRect.width * s, 64f * s);
         nameStyle.fontSize = Mathf.RoundToInt(17f * s);
         hpStyle.fontSize = Mathf.RoundToInt(14f * s);

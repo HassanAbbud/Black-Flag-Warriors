@@ -14,7 +14,7 @@ public sealed class PlayerShipHealthHUD : MonoBehaviour
     [SerializeField] private Font font;
     [Tooltip("Name over the bar.")]
     [SerializeField] private string shipName = "Ship";
-    [Tooltip("Panel position and size at 1080p, pixels; scales with the screen height. Matches Zahim's bar.")]
+    [Tooltip("Panel position and size at 1080p, pixels; scales with the screen (PirateGUI.Scale). Matches Zahim's bar.")]
     [SerializeField] private Rect panel = new Rect(20f, 20f, 300f, 64f);
     [SerializeField] private Color fillColor = new Color(0.78f, 0.13f, 0.10f, 1f);
     [Tooltip("The fill fades toward this as health runs out.")]
@@ -54,7 +54,7 @@ public sealed class PlayerShipHealthHUD : MonoBehaviour
     // After every Awake, so the ship has its starting HP before the first boarding announces it.
     private void Start()
     {
-        if (ship != null) OnHealthChanged(ship.ShipHealth, ship.MaxHealth);
+        if (ship != null) OnHealthChanged(ship.CurrentHealth, ship.MaxHealth);
     }
 
     private bool AtSea => switcher != null && ship != null && switcher.Mode == PlayMode.Ship;
@@ -86,7 +86,7 @@ public sealed class PlayerShipHealthHUD : MonoBehaviour
             hpStyle = PirateGUI.Label(font, TextAnchor.MiddleRight, FontStyle.Bold, PirateGUI.Parchment);
         }
 
-        float s = Screen.height / 1080f;
+        float s = PirateGUI.Scale;
         Rect box = new Rect(panel.x * s, panel.y * s, panel.width * s, panel.height * s);
         nameStyle.fontSize = Mathf.RoundToInt(17f * s);
         hpStyle.fontSize = Mathf.RoundToInt(14f * s);

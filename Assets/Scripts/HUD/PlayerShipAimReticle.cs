@@ -17,7 +17,7 @@ public sealed class PlayerShipAimReticle : MonoBehaviour
     [SerializeField] private PlayModeSwitcher switcher;
     [Tooltip("Camera the reticle is placed through. Uses the MainCamera-tagged camera if left empty.")]
     [SerializeField] private Camera view;
-    [Tooltip("Reticle diameter at 1080p, pixels; scales with the screen height.")]
+    [Tooltip("Reticle diameter at 1080p, pixels; scales with the screen (PirateGUI.Scale).")]
     [SerializeField] private float size = 46f;
     [SerializeField] private Color color = PirateGUI.Parchment;
     [Tooltip("Dark rim around every stroke so the reticle reads on bright water and foam.")]
@@ -95,7 +95,7 @@ public sealed class PlayerShipAimReticle : MonoBehaviour
             ringOutline = MakeRing(0.56f);
         }
 
-        float s = Screen.height / 1080f;
+        float s = PirateGUI.Scale;
         float d = size * s;
         float stroke = Mathf.Max(2f, 3f * s);
         float rim = Mathf.Max(1f, 1.5f * s);
