@@ -629,7 +629,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.43529412, g: 0.43529412, b: 0.43529412, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 1, g: 0.4862745, b: 0.16078432, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -660,6 +660,7 @@ GameObject:
   - component: {fileID: 7143941010091293709}
   - component: {fileID: 3310539297138526079}
   - component: {fileID: 2598141602263401181}
+  - component: {fileID: 1718047388102385952}
   m_Layer: 5
   m_Name: SettingsPanel
   m_TagString: Untagged
@@ -712,6 +713,19 @@ MonoBehaviour:
   toggleSound: {fileID: 453889743316191286}
   sliderMusic: {fileID: 8369205163654169838}
   sliderSound: {fileID: 5771041055421315801}
+--- !u!114 &1718047388102385952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3369583668869191364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acd14a253ae4e304fb4129f164e9814a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.UI::Ahoy.UI.PanelFocus
+  firstSelected: {fileID: 9155977789469123582}
 --- !u!1 &3420560700640046884
 GameObject:
   m_ObjectHideFlags: 0

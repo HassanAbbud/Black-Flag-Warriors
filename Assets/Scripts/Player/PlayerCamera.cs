@@ -70,6 +70,12 @@ namespace Ahoy.Player
 
         void LateUpdate()
         {
+            if (Time.timeScale == 0f)
+            {
+                mouseDelta = Vector2.zero;
+                return;
+            }
+
             float dt = Time.deltaTime;
             Vector2 turn = mouseDelta * balance.cameraMouseSensitivity + stick * (balance.cameraStickSpeed * dt);
             mouseDelta = Vector2.zero;

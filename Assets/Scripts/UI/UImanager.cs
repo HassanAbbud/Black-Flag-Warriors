@@ -121,6 +121,11 @@ namespace Ahoy.UI
                 //miniMap.SetActive(true);
             }
         }
+
+        public bool IsPanelShown<T>() where T : BasePanel
+        {
+            return panelDictionary.ContainsKey(typeof(T).Name);
+        }
     }
 }
 
