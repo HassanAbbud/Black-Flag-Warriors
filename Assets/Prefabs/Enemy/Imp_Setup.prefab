@@ -143,7 +143,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Ahoy.Enemies::Ahoy.Enemies.Monster
   animator: {fileID: 5176140108312161917}
-  deathSound: {fileID: 8300000, guid: 56412d81dd76849979a9bfae41908af0, type: 3}
+  deathSound: {fileID: 8300000, guid: 9404f7b9821aff84a91db2e203926de3, type: 3}
+  deathVolume: 0.05
 --- !u!114 &4508294772898236832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,6 +186,8 @@ MonoBehaviour:
   color: {r: 1, g: 0, b: 0, a: 1}
   clampToEdge: 0
   rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!95 &5176140108312161917 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 1674245894089524118, guid: 6e313ba197c9f7a48827ef5a9221e22c, type: 3}

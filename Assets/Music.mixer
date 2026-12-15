@@ -105,8 +105,30 @@ AudioMixerSnapshotController:
     75e61d51c0261c34e9ed06ad8f0a36ab: 9
     fd87a2932a3b5b8429fa2494a62b9aad: 9
     90ea5aa92dab7334b87ff67c9c9a2208: -30.2
-    cc2adefa791b25041857775102ae4749: 3.71
+    cc2adefa791b25041857775102ae4749: 1
   m_TransitionOverrides: {}
+--- !u!244 &2981244580376269638
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: fa46bb01b5d5a5740b5c56f74ec250f9
+  m_EffectName: Pitch Shifter
+  m_MixLevel: a9358ba4bada512419974d90cb84d78b
+  m_Parameters:
+  - m_ParameterName: Pitch
+    m_GUID: cc76241cba9cf7d40bcd8b1f6350af20
+  - m_ParameterName: FFT size
+    m_GUID: ab1c11cebd853fe45b32f5292991fd6c
+  - m_ParameterName: Overlap
+    m_GUID: e1a54de1472bd9146b94b06b5e5745e6
+  - m_ParameterName: Max channels
+    m_GUID: 2069b7b9506aaa14da56ff01221d49a5
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &6896075955523074725
 AudioMixerGroupController:
   m_ObjectHideFlags: 0

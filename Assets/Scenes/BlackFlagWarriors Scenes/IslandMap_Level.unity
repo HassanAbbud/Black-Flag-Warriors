@@ -48531,6 +48531,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2318690225926341191, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: dodgeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: f1bdf498429b3a84c9a84916557c3270, type: 3}
     - target: {fileID: 3268586980667851866, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -48582,6 +48586,42 @@ PrefabInstance:
     - target: {fileID: 5509979248307810780, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
       propertyPath: m_Name
       value: Zahim
+      objectReference: {fileID: 0}
+    - target: {fileID: 7077471368413465613, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: damagedSound
+      value: 
+      objectReference: {fileID: 8300000, guid: d282b69609c165c4096a599d22bbf651, type: 3}
+    - target: {fileID: 7077471368413465613, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: heavyHitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 277aa2a6b40549d449487c3e9fdd31d5, type: 3}
+    - target: {fileID: 7077471368413465613, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: lightHitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5fbe955312eded840afd65e4a56007e1, type: 3}
+    - target: {fileID: 7077471368413465613, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: heavyHitVolume
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7077471368413465613, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: lightHitVolume
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7077471368413465613, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: lightSwingSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 4efee845a94e8f44d9cd73266656aa75, type: 3}
+    - target: {fileID: 7077471368413465613, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: lightSwingVolume
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7077471368413465613, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: strongSwingSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 4ced57f97de199e49a254312cbdf69df, type: 3}
+    - target: {fileID: 7077471368413465613, guid: 4edf450af715642c79436e01d4e4778f, type: 3}
+      propertyPath: strongSwingVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -120414,8 +120454,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 0
+  m_Resource: {fileID: 8300000, guid: c5c0337d74dcd4f6caebf217fd25c29c, type: 3}
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
