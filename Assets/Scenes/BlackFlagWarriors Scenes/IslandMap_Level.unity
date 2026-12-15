@@ -138721,6 +138721,7 @@ GameObject:
   - component: {fileID: 838185760}
   - component: {fileID: 838185759}
   - component: {fileID: 838185763}
+  - component: {fileID: 838185764}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -138787,10 +138788,10 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 101
   m_TargetDisplay: 0
 --- !u!224 &838185762
 RectTransform:
@@ -138825,6 +138826,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Ahoy.UI::Ahoy.UI.UImanager
   canvasTrans: {fileID: 838185762}
   battleHUD: {fileID: 0}
+--- !u!114 &838185764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 838185758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50fd85417b576b3489264c8566ca8247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.UI::PauseInput
+  pauseAction:
+    m_Name: Pause
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 0f37bc7d-e8e9-439f-a683-638e3b4445ec
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1001 &839167522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -195521,6 +195544,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1409802374577026929, guid: 8306920e88a57a44b8846f2cc081be8d, type: 3}
+      propertyPath: m_SortingOrder
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 2061447688354734585, guid: 8306920e88a57a44b8846f2cc081be8d, type: 3}
       propertyPath: m_Pivot.x
       value: 1
@@ -212770,7 +212797,7 @@ MonoBehaviour:
     layer: 1
     showInBigMap: 1
   - type: 11
-    sprite: {fileID: 21300000, guid: 4c1897da6e5ff42db88f585b88d2c879, type: 3}
+    sprite: {fileID: 21300000, guid: ff2e39937f1784455b4bed921de416f7, type: 3}
     size: 60
     layer: 1
     showInBigMap: 1
@@ -248388,6 +248415,10 @@ PrefabInstance:
     - target: {fileID: 8123818657408873010, guid: 6cc8ef53ecbf2994199e56b8241edb73, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8706685746687247557, guid: 6cc8ef53ecbf2994199e56b8241edb73, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
