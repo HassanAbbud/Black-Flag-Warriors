@@ -30,6 +30,12 @@ namespace Ahoy.Player
         [SerializeField] AudioClip damagedSound;
         [SerializeField] AudioClip blockedSound;
 
+        [Header("Sound volumes (1 = the clip as it is)")]
+        [SerializeField, Range(0f, 1f)] float lightSwingVolume = 1f;
+        [SerializeField, Range(0f, 1f)] float strongSwingVolume = 1f;
+        [SerializeField, Range(0f, 1f)] float lightHitVolume = 1f;
+        [SerializeField, Range(0f, 1f)] float heavyHitVolume = 1f;
+
         [Tooltip("Where block sparks appear, in Zahim's local space (metres).")]
         [SerializeField] Vector3 shieldOffset = new Vector3(0f, 1.2f, 0.5f);
 
@@ -61,7 +67,8 @@ namespace Ahoy.Player
             // One shake and one hit sound per swing beat, not one per scuttler.
             if (!hit.Hitstopped) return;
             shake.AddTrauma(hit.Attack.shakeTrauma);
-            Sfx.Play(hit.Attack.hitVfx == HitVfxKind.Heavy ? heavyHitSound : lightHitSound, hit.Point);
+            bool isHeavy = hit.Attack.hitVfx == HitVfxKind.Heavy;
+            Sfx.Play(isHeavy ? heavyHitSound : lightHitSound, hit.Point, 1f, isHeavy ? heavyHitVolume : lightHitVolume);
         }
 
         // An arc around Zahim at the swing's height, facing the way he swings.
@@ -69,7 +76,7 @@ namespace Ahoy.Player
         {
             bool strong = swing.hitVfx == HitVfxKind.Heavy;
             (strong && strongSlash != null ? strongSlash : slash).Play(transform.position + Vector3.up * swing.hitboxCenter.y, transform.rotation);
-            Sfx.Play(strong ? strongSwingSound : lightSwingSound, transform.position);
+            Sfx.Play(strong ? strongSwingSound : lightSwingSound, transform.position, 1f, strong ? strongSwingVolume : lightSwingVolume);
         }
 
         void OnDamaged(Vector3 origin)

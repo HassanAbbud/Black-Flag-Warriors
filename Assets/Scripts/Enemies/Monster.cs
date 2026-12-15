@@ -22,6 +22,8 @@ namespace Ahoy.Enemies
         [Tooltip("Optional. Leave empty for a capsule test dummy. Default state must be Locomotion.")]
         [SerializeField] Animator animator;
         [SerializeField] private AudioClip deathSound;
+        [Tooltip("How loud the death sound is. 1 = the clip as it is; lower it if the clip is too loud.")]
+        [SerializeField, Range(0f, 1f)] private float deathVolume = 1f;
 
         BalanceConfig balance;
         MonsterManager manager;
@@ -223,7 +225,7 @@ namespace Ahoy.Enemies
             DropToken();
             SetState(MonsterState.Dead);
             EnemyCombat.Play(animator, MonsterAnimatorIds.Death, def.animationCrossFade);
-            Sfx.Play(deathSound, transform.position);
+            Sfx.Play(deathSound, transform.position, 1f, deathVolume);
             manager.NotifyDied(this);
         }
 
