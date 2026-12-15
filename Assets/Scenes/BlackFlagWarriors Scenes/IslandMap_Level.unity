@@ -45770,7 +45770,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7095947907547904906, guid: 4df8a0aa532f48a4fbbf00ef4aaebcf3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 713213764}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 303617242477833758, guid: 4df8a0aa532f48a4fbbf00ef4aaebcf3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 273379168}
   m_SourcePrefab: {fileID: 100100000, guid: 4df8a0aa532f48a4fbbf00ef4aaebcf3, type: 3}
 --- !u!4 &273379166 stripped
 Transform:
@@ -45782,6 +45785,24 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 303617242477833758, guid: 4df8a0aa532f48a4fbbf00ef4aaebcf3, type: 3}
   m_PrefabInstance: {fileID: 273379165}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &273379168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273379167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfb745dfc1fb52540a9e57c1f81b3872, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinimapMarker
+  type: 9
+  color: {r: 1, g: 0, b: 0, a: 1}
+  clampToEdge: 0
+  rotateWithTarget: 0
+  isGuideTarget: 0
+  guideOrder: 0
 --- !u!1001 &273529553
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -116512,6 +116533,7 @@ MonoBehaviour:
   islands: {fileID: 11400000, guid: 54bc36db129b14b5d8d379c5d601a850, type: 2}
   font: {fileID: 12800000, guid: 15ab20dd58d14e7458401b5ef221a4a1, type: 3}
   arriveDistance: 25
+  panelOpacity: 0.5
 --- !u!114 &706796823
 MonoBehaviour:
   m_ObjectHideFlags: 0
