@@ -274,7 +274,7 @@ namespace Ahoy.Enemies
                             SetState(BossState.Roar);
                             stateSeconds = def.roarSeconds;
                             EnemyCombat.Play(animator, MonsterAnimatorIds.Roar, def.animationCrossFade);
-                            Sfx.Play(roarSound, transform.position, 0.6f);
+                            Sfx.Play(roarSound, transform.position, 1f, 0.1f);
                         }
                         else SetState(BossState.Chase);
                     }
