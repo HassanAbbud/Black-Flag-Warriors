@@ -15,6 +15,7 @@ MonoBehaviour:
   animatorState: C2
   playbackSpeed: 1
   crossFadeSeconds: 0.08
+  comboName: Combo 2 · Piercing Thrust
   damage: 140
   reaction: 2
   hitstopFrames: 6

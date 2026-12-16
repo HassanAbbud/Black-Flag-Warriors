@@ -537,7 +537,11 @@ namespace Ahoy.Enemies
 
             if (previous == BossState.Telegraph && next != BossState.Telegraph) TelegraphEnded?.Invoke();
             if (previous == BossState.Strike && next != BossState.Strike) StrikeEnded?.Invoke();
-            if (next == BossState.Strike) StrikeStarted?.Invoke(attack);
+            if (next == BossState.Strike)
+            {
+                Sfx.Play(attack.strikeSound, transform.position, 1f, attack.strikeVolume);
+                StrikeStarted?.Invoke(attack);
+            }
             if (next == BossState.Telegraph)
             {
                 Sfx.Play(warningSound, transform.position);   // the wind-up: dodge, or hit the diamond

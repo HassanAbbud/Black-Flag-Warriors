@@ -315,9 +315,14 @@ namespace Ahoy.Island
             else if (!IsPortal(d.kind) && d.kind != LocationKind.Keep && cleared && location.seen
                      && (d.kind != LocationKind.Stronghold || location.guardianDown))
                 SetHolder(location, Faction.Village);
-            location.meter = d.maxMonsterStrength > 0f && !location.hasCamp
-                ? 1f - Mathf.Clamp01(location.monsters / d.maxMonsterStrength)
-                : location.meter;
+            // Cleared share of the most it has held, so it starts at 0% and reinforcements only dent it.
+            // A stronghold stops at 90% until its guardian falls: the guardian is what frees it.
+            location.peakMonsters = Mathf.Max(location.peakMonsters, location.monsters);
+            if (!location.hasCamp && location.peakMonsters > empty)
+            {
+                float share = 1f - Mathf.Clamp01(location.monsters / location.peakMonsters);
+                location.meter = d.kind == LocationKind.Stronghold && !location.guardianDown ? Mathf.Min(share, 0.9f) : share;
+            }
         }
 
         void WearVillage(float dt)

@@ -15,6 +15,7 @@ MonoBehaviour:
   animatorState: C5
   playbackSpeed: 1.6
   crossFadeSeconds: 0.08
+  comboName: Combo 5 · Cyclone Burst
   damage: 80
   reaction: 4
   hitstopFrames: 8

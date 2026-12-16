@@ -59,6 +59,7 @@ namespace Ahoy.Player
         InputBuffer heavyBuffer;
 
         AttackDef current;
+        AttackDef hit;          // whose hit fields the swing uses: current, or its follow-up hit
         bool hitboxOpen;
         bool stateEntered;
 
@@ -67,6 +68,8 @@ namespace Ahoy.Player
         // Raised for every connection, after the damage is dealt.
         public event Action<HitReport> Hit;
         public event Action<AttackDef> Swung;   // the blade starts moving: the hitbox opens
+        // A move starts: the move, whether a strong press started it, and whether it opens a new chain.
+        public event Action<AttackDef, bool, bool> Started;
 
         void OnEnable() => motor.StateChanged += OnMotorStateChanged;
         void OnDisable() => motor.StateChanged -= OnMotorStateChanged;
@@ -93,7 +96,7 @@ namespace Ahoy.Player
             if (!FiredByCurrent(e)) return;
             hitboxOpen = true;
             ClearVictims();
-            Swung?.Invoke(current);
+            Swung?.Invoke(hit);
         }
 
         // The swing is over once it can be cancelled, so the hitbox closes here.
@@ -141,7 +144,10 @@ namespace Ahoy.Player
             AttackDef next = current == null
                 ? (useHeavy ? heavyOpener : lightOpener)
                 : (useHeavy ? current.nextHeavy : current.nextLight);
-            if (next != null) Begin(next);
+            if (next == null) return;
+            bool opener = current == null;
+            Begin(next);
+            Started?.Invoke(next, useHeavy, opener);
         }
 
         void Begin(AttackDef attack) =>
@@ -150,6 +156,7 @@ namespace Ahoy.Player
         void Play(AttackDef attack, Vector3 aim)
         {
             current = attack;
+            hit = attack;
             hitboxOpen = false;
             stateEntered = false;
             ClearVictims();
@@ -161,8 +168,8 @@ namespace Ahoy.Player
 
         void Sweep()
         {
-            Vector3 center = transform.TransformPoint(current.hitboxCenter);
-            int count = Physics.OverlapBoxNonAlloc(center, current.hitboxHalfExtents, overlap,
+            Vector3 center = transform.TransformPoint(hit.hitboxCenter);
+            int count = Physics.OverlapBoxNonAlloc(center, hit.hitboxHalfExtents, overlap,
                                                    transform.rotation, hitMask, QueryTriggerInteraction.Collide);
 
             float now = Time.time;
@@ -176,7 +183,7 @@ namespace Ahoy.Player
 
             // Crowd monsters have no colliders (Code Patterns, "Physics"), so the query above
             // cannot see them. The crowd answers the same box instead.
-            int crowdCount = BattleContext.Crowd.QueryBox(center, current.hitboxHalfExtents,
+            int crowdCount = BattleContext.Crowd.QueryBox(center, hit.hitboxHalfExtents,
                                                           transform.rotation, crowdHits);
             for (int i = 0; i < crowdCount && smashTarget == null; i++)
             {
@@ -202,7 +209,7 @@ namespace Ahoy.Player
                 slot = victimCount++;
                 victims[slot] = target;
             }
-            else if (current.rehitSeconds <= 0f || now - victimHitAt[slot] < current.rehitSeconds)
+            else if (hit.rehitSeconds <= 0f || now - victimHitAt[slot] < hit.rehitSeconds)
             {
                 return null;
             }
@@ -213,16 +220,16 @@ namespace Ahoy.Player
             frozeThisSweep |= freeze;
             victimHitAt[slot] = now;
 
-            Vector3 origin = current.push == PushDirection.AlongFacing
+            Vector3 origin = hit.push == PushDirection.AlongFacing
                 ? point - transform.forward
                 : transform.position;
 
-            var info = new DamageInfo(current.damage, origin, current.reaction,
-                                      freeze ? current.hitstopFrames : 0, current.weakPointDrain, null);
+            var info = new DamageInfo(hit.damage, origin, hit.reaction,
+                                      freeze ? hit.hitstopFrames : 0, hit.weakPointDrain, null);
             target.TakeDamage(in info);
-            Hit?.Invoke(new HitReport(target, current, point, freeze));
+            Hit?.Invoke(new HitReport(target, hit, point, freeze));
 
-            if (freeze) hitstop.Freeze(current.hitstopFrames);
+            if (freeze) hitstop.Freeze(hit.hitstopFrames);
             return SmashTargetOf(target);
         }
 
@@ -240,6 +247,7 @@ namespace Ahoy.Player
             lightBuffer.Clear();
             heavyBuffer.Clear();
             Play(smash, target.position - transform.position);
+            Started?.Invoke(smash, true, false);
         }
 
         // Safety net for a clip that is missing AE_AttackEnd: end when the state finishes
@@ -252,6 +260,7 @@ namespace Ahoy.Player
             if (current.Owns(state.shortNameHash))
             {
                 stateEntered = true;
+                if (state.shortNameHash == current.FollowUpHash) BeginFollowUpHit();
                 bool last = !current.HasFollowUp || state.shortNameHash == current.FollowUpHash;
                 if (last && state.normalizedTime >= 1f) motor.EndAttack();
             }
@@ -261,10 +270,22 @@ namespace Ahoy.Player
             }
         }
 
+        // The follow-up's own hit (C4's landing slam) opens as the follow-up starts, against
+        // everything again; the follow-up's AE_CancelOpen closes it.
+        void BeginFollowUpHit()
+        {
+            if (current.followUpHit == null || hit == current.followUpHit) return;
+            hit = current.followUpHit;
+            hitboxOpen = true;
+            ClearVictims();
+            Swung?.Invoke(hit);
+        }
+
         void OnMotorStateChanged(PlayerMotor.MotorState previous, PlayerMotor.MotorState next)
         {
             if (previous != PlayerMotor.MotorState.Attacking) return;
             current = null;
+            hit = null;
             hitboxOpen = false;
             ClearVictims();
         }
@@ -293,7 +314,7 @@ namespace Ahoy.Player
 #if UNITY_EDITOR
         void OnDrawGizmosSelected()
         {
-            AttackDef shown = current != null ? current : lightOpener;
+            AttackDef shown = hit != null ? hit : lightOpener;
             if (shown == null) return;
             Gizmos.color = hitboxOpen ? Color.red : Color.yellow;
             Gizmos.matrix = transform.localToWorldMatrix;

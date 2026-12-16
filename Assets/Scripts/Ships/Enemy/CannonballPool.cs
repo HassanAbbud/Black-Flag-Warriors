@@ -28,6 +28,7 @@ namespace Ahoy.Ships
         }
 
         private Ball[] balls;
+        private int soundFrame = -1;   // one launch sound per volley, not one per ball of a fan
         private readonly RaycastHit[] hits = new RaycastHit[8];   // preallocated: NonAlloc queries only
 
         public float Gravity => def.gravity;
@@ -62,6 +63,11 @@ namespace Ahoy.Ships
                 b.shooter = shooter;
                 b.transform.SetPositionAndRotation(position, Quaternion.identity);
                 b.gameObject.SetActive(true);
+                if (soundFrame != Time.frameCount)
+                {
+                    soundFrame = Time.frameCount;
+                    Sfx.Play(def.launchSound, position, 1f, def.launchVolume);
+                }
                 return true;
             }
             return false;

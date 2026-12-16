@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: PRJ_Fireball
   m_EditorClassIdentifier: 
   poolSize: 96
+  launchSound: {fileID: 8300000, guid: c4a897d090c94316a40f39fa0fa36b51, type: 3}
+  launchVolume: 0.7
   radius: 0.7
   gravity: 4
   lifetime: 7

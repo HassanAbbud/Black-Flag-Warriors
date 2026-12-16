@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7de0da6cdef54bbd96f1e866b86ecd9a, type: 3}
   m_Name: PRJ_Cannonball
   m_EditorClassIdentifier: 
+  launchSound: {fileID: 8300000, guid: b137b89c33d474169b734306f77bdbad, type: 3}
+  launchVolume: 0.6

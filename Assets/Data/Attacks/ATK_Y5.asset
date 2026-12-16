@@ -15,6 +15,7 @@ MonoBehaviour:
   animatorState: Y5
   playbackSpeed: 1.2
   crossFadeSeconds: 0.08
+  comboName: Light Chain · Five-Hit Flurry
   damage: 60
   reaction: 2
   hitstopFrames: 6

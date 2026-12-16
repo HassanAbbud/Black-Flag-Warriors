@@ -196,11 +196,20 @@ namespace Ahoy.Ships
             Vector3 side = transform.right * (halfWidth * 0.7f);
             if (!InsideMap(tip)) return false;   // the edge of the world: no sailing off the map
             float keel = position.y - def.keelClearance;
-            if (Ground(tip) > keel || Ground(tip + side) > keel || Ground(tip - side) > keel)
+            // Ground above the keel only blocks a move that makes it shallower (level is fine), so a ship already in
+            // the shallows (a dock in a sandy lagoon) can always sail back out toward deep water.
+            Vector3 nowTip = transform.position + transform.forward * (direction * halfLength);
+            if (Shoals(tip, nowTip, keel) || Shoals(tip + side, nowTip + side, keel) || Shoals(tip - side, nowTip - side, keel))
                 return false;
             // Above the waterline, so the seabed in the shallows never counts as a rock.
             float radius = halfWidth * 0.8f;
             return !Physics.CheckSphere(tip + Vector3.up * (radius + 0.5f), radius, def.obstacleMask, QueryTriggerInteraction.Ignore);
+        }
+
+        private static bool Shoals(Vector3 next, Vector3 now, float keel)
+        {
+            float ground = Ground(next);
+            return ground > keel && ground > Ground(now) + 0.02f;
         }
 
         private bool InsideMap(Vector3 p)

@@ -25,6 +25,13 @@ namespace Ahoy.Player
         [Tooltip("Optional state the attack flows into on its own, such as a jump's landing. " +
                  "When set, that state's clip carries AE_CancelOpen and AE_AttackEnd.")]
         public string followUpState;
+        [Tooltip("Optional hit the follow-up state deals on its own, such as the slam on landing. " +
+                 "Its damage, hitbox and feel replace this attack's once the follow-up starts, and " +
+                 "everything this attack hit can be hit again. Only its hit fields are read.")]
+        public AttackDef followUpHit;
+
+        [Tooltip("Shown by the combo HUD when this move plays, e.g. \"Combo 4 · Rising Slam\". Empty shows only the button chips.")]
+        public string comboName;
 
         [Header("Damage")]
         public float damage;

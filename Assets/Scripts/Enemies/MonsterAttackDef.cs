@@ -32,6 +32,9 @@ namespace Ahoy.Enemies
 
         [Header("Damage")]
         public float damage = 50f;
+        [Tooltip("Plays as the strike lands: a claw whoosh, a slam, a dragon's flame. Empty is silent.")]
+        public AudioClip strikeSound;
+        [Range(0f, 1f)] public float strikeVolume = 1f;
         public HitReaction reaction = HitReaction.Flinch;
         [Tooltip("Frames Zahim freezes when this connects.")]
         public int hitstopFrames = 4;

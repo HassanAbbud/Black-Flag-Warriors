@@ -41,6 +41,9 @@ public class PauseInput : MonoBehaviour
         }
         else
         {
+            // Something else already holds the pause (a tutorial page). Its own close restores the
+            // time scale, which would leave the game running under this menu.
+            if (Time.timeScale == 0f) return;
             UImanager.Instance.ShowPanel<PausePanel>();
             Time.timeScale = 0f;
         }

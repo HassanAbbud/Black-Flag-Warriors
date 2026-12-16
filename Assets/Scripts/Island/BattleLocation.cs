@@ -34,6 +34,7 @@ namespace Ahoy.Island
         internal BattleLocation allyTarget;   // where surplus soldiers march to attack
         internal float waveTimer;
         internal float meter;
+        internal float peakMonsters;   // the most it has held: "Cleared" counts down from this, so it starts at 0%
         internal bool hasCamp;          // a real PortalCamp reports for this location
         internal PortalPhase campPhase;
         internal bool fighting;
@@ -64,6 +65,7 @@ namespace Ahoy.Island
             allyTarget = null;
             waveTimer = def.waveInterval;
             meter = 0f;
+            peakMonsters = def.startMonsterStrength;
             hasCamp = false;
             campPhase = PortalPhase.Open;
             fighting = false;

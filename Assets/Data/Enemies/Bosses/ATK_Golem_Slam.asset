@@ -22,6 +22,8 @@ MonoBehaviour:
   strikeSeconds: 0.25
   recoverSeconds: 1
   damage: 160
+  strikeSound: {fileID: 8300000, guid: 55af71f83db7d48489998fbaf8dd7035, type: 3}
+  strikeVolume: 0.6
   reaction: 3
   hitstopFrames: 8
   unblockable: 1

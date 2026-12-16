@@ -233,7 +233,10 @@ namespace Ahoy.Player
         bool CanStep(Vector3 velocity)
         {
             if (velocity.sqrMagnitude < 0.0001f) return false;
-            Vector3 ahead = transform.position + velocity.normalized * (controller.radius + LandProbeReach);
+            // At least this frame's step ahead: on a slow frame (a big battle, a dodge) one move
+            // could otherwise carry him past the point that was checked and over the edge.
+            float reach = controller.radius + Mathf.Max(LandProbeReach, velocity.magnitude * Time.deltaTime);
+            Vector3 ahead = transform.position + velocity.normalized * reach;
             Vector3 top = ahead + Vector3.up * ProbeHeight;
             float groundAhead = Cast(top, groundMask);
             float sea = Cast(top, waterMask);

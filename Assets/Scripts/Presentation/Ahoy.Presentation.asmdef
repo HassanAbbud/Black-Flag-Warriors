@@ -3,6 +3,7 @@
     "rootNamespace": "Ahoy.Presentation",
     "references": [
         "Ahoy.Core",
+        "Ahoy.Player",
         "Unity.TextMeshPro",
         "UnityEngine.UI",
         "Unity.InputSystem"

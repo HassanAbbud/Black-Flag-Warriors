@@ -15,6 +15,7 @@ MonoBehaviour:
   animatorState: C3
   playbackSpeed: 1.4
   crossFadeSeconds: 0.08
+  comboName: Combo 3 · Whirlwind
   damage: 50
   reaction: 2
   hitstopFrames: 6

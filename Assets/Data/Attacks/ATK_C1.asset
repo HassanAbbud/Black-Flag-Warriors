@@ -15,6 +15,7 @@ MonoBehaviour:
   animatorState: C1
   playbackSpeed: 1.3
   crossFadeSeconds: 0.08
+  comboName: Combo 1 · Dash Strike
   damage: 100
   reaction: 2
   hitstopFrames: 6

@@ -6014,6 +6014,7 @@ GameObject:
   - component: {fileID: 1152426277275826191}
   - component: {fileID: 5254826818607391627}
   - component: {fileID: 695448185368621771}
+  - component: {fileID: 3979430262065159018}
   m_Layer: 0
   m_Name: BattleHUD
   m_TagString: Untagged
@@ -6137,73 +6138,32 @@ MonoBehaviour:
   hereName: {fileID: 5047781774170973924}
   hereFill: {fileID: 4155204468868777182}
   hereStatus: {fileID: 4219947684479047628}
-  rows:
-  - root: {fileID: 4369480040172435010}
-    dot: {fileID: 8117450210484336286}
-    label: {fileID: 6202518251675563026}
-    status: {fileID: 2750828044384519447}
-  - root: {fileID: 8518349629845469560}
-    dot: {fileID: 1926619079369351228}
-    label: {fileID: 5422590202522847227}
-    status: {fileID: 42731636951856882}
-  - root: {fileID: 4933652152971349800}
-    dot: {fileID: 1427323847613987108}
-    label: {fileID: 1057215610530512568}
-    status: {fileID: 1073144311924489985}
-  - root: {fileID: 1781671794875668741}
-    dot: {fileID: 6171965324640361280}
-    label: {fileID: 1417533100890818156}
-    status: {fileID: 7559203886698005173}
-  - root: {fileID: 9098512122422907853}
-    dot: {fileID: 7512999473823682207}
-    label: {fileID: 6024288757713794209}
-    status: {fileID: 4860812925051687440}
-  - root: {fileID: 4665579812514996043}
-    dot: {fileID: 7547251388138360054}
-    label: {fileID: 7540683060457570117}
-    status: {fileID: 4962614170726776046}
-  - root: {fileID: 3728946521601080076}
-    dot: {fileID: 5970664104177331425}
-    label: {fileID: 6587285487419709682}
-    status: {fileID: 1407857469370231580}
-  - root: {fileID: 2729581925705701948}
-    dot: {fileID: 4055385682707702397}
-    label: {fileID: 2027848938173030098}
-    status: {fileID: 8729432616479712383}
-  - root: {fileID: 3775721837594306063}
-    dot: {fileID: 7209683827126282087}
-    label: {fileID: 4044312594428770111}
-    status: {fileID: 1407919817901527885}
-  - root: {fileID: 6141464332450405669}
-    dot: {fileID: 6755335813655301490}
-    label: {fileID: 7560832946387360643}
-    status: {fileID: 2095983638209266313}
-  - root: {fileID: 1597656843057614509}
-    dot: {fileID: 8412322370935609257}
-    label: {fileID: 2916055980935378774}
-    status: {fileID: 2817916192880147229}
-  - root: {fileID: 7839087688475096417}
-    dot: {fileID: 3018620788926091323}
-    label: {fileID: 1174070450938179412}
-    status: {fileID: 2950137089864731494}
-  - root: {fileID: 3018077270732299566}
-    dot: {fileID: 8439452570270754727}
-    label: {fileID: 6858394875698788377}
-    status: {fileID: 4716514181979435087}
-  - root: {fileID: 3261816239540978345}
-    dot: {fileID: 2551891118643988815}
-    label: {fileID: 4348733778226290659}
-    status: {fileID: 7781382910037423556}
-  - root: {fileID: 6493117412907563659}
-    dot: {fileID: 1900819556839401731}
-    label: {fileID: 9188181162838827027}
-    status: {fileID: 7763552649289595903}
-  monstersColor: {r: 0.9, g: 0.25, b: 0.2, a: 1}
-  villageHeldColor: {r: 0.25, g: 0.55, b: 1, a: 1}
-  fightingColor: {r: 1, g: 0.7, b: 0.1, a: 1}
-  quietColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
   endBanner: {fileID: 5305735073555520262}
   endLabel: {fileID: 320378131669367877}
+  showEndBanner: 0
+--- !u!114 &3979430262065159018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6567004417623180260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d988173cb79524828b78cad913acb99a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Ahoy.Presentation::Ahoy.Presentation.ComboHUD
+  anchor: {x: 0.5, y: 0.24}
+  chipSize: 58
+  chipGap: 14
+  lightColor: {r: 0.98, g: 0.9, b: 0.68, a: 1}
+  strongColor: {r: 0.85, g: 0.25, b: 0.15, a: 1}
+  lightText: {r: 0.2, g: 0.13, b: 0.07, a: 1}
+  strongText: {r: 1, g: 1, b: 1, a: 1}
+  holdSeconds: 1.1
+  fadeSeconds: 0.35
+  popSeconds: 0.18
+  popScale: 1.7
 --- !u!1 &6608471235684660592
 GameObject:
   m_ObjectHideFlags: 0
