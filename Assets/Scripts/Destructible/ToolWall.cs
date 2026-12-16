@@ -17,6 +17,11 @@ public sealed class ToolWall : MonoBehaviour
     [SerializeField] private GameObject[] revealOnBreak = new GameObject[0];
     [SerializeField] private float fallTime = 0.8f;
     [SerializeField] private AudioClip breakSound;
+    [Header("Bomb walls: rock chunks thrown by the blast")]
+    [SerializeField] private int chunkCount = 40;
+    [SerializeField] private Vector2 chunkSize = new Vector2(0.3f, 0.9f);
+    [SerializeField] private float chunkForce = 14f;
+    [SerializeField] private float chunkLifetime = 4f;
 
     public ToolType Tool => tool;
     public bool Broken { get; private set; }
@@ -48,7 +53,10 @@ public sealed class ToolWall : MonoBehaviour
         return best;
     }
 
-    public void Break()
+    public void Break() => Break(transform.position + Vector3.down);
+
+    // from: where the blast came from; bomb walls throw their chunks away from it.
+    public void Break(Vector3 from)
     {
         if (Broken) return;
         Broken = true;
@@ -57,7 +65,41 @@ public sealed class ToolWall : MonoBehaviour
             if (go != null) go.SetActive(true);
         Debug.Log($"{name}: opened by the {tool}", this);
         Sfx.Play(breakSound, transform.position);
+        if (tool == ToolType.Bomb)
+        {
+            Shatter(from);
+            return;
+        }
         StartCoroutine(Fall());
+    }
+
+    // The rock disappears at once and leaves physics chunks wearing its own material, which tumble
+    // away from the blast and shrink out (DebrisCleanup, shared with DestructibleRocks).
+    private void Shatter(Vector3 from)
+    {
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
+        Debug.Assert(renderers.Length > 0, "ToolWall: a bomb wall needs a rock renderer to shatter", this);
+        Bounds b = renderers[0].bounds;
+        foreach (Renderer r in renderers) b.Encapsulate(r.bounds);
+        Material rock = renderers[0].sharedMaterial;
+
+        for (int i = 0; i < chunkCount; i++)
+        {
+            GameObject chunk = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            chunk.name = "RockChunk";
+            chunk.GetComponent<Renderer>().sharedMaterial = rock;   // never the built-in default: it is pink in builds
+            Vector3 p = new Vector3(Random.Range(b.min.x, b.max.x), Random.Range(b.min.y, b.max.y), Random.Range(b.min.z, b.max.z));
+            chunk.transform.SetPositionAndRotation(Vector3.Lerp(b.center, p, 0.8f), Random.rotation);
+            float size = Random.Range(chunkSize.x, chunkSize.y);
+            chunk.transform.localScale = new Vector3(size, size * Random.Range(0.6f, 1f), size * Random.Range(0.6f, 1f));
+
+            Rigidbody rb = chunk.AddComponent<Rigidbody>();
+            rb.mass = size * 2f;
+            rb.AddExplosionForce(chunkForce * rb.mass, from, b.extents.magnitude * 3f, 1.5f, ForceMode.Impulse);
+            rb.AddTorque(Random.insideUnitSphere * 4f * rb.mass, ForceMode.Impulse);
+            chunk.AddComponent<DebrisCleanup>().Begin(chunkLifetime, 1f);
+        }
+        gameObject.SetActive(false);
     }
 
     // Rocks crumble away under the explosion; a barricade is pulled down under the waves.

@@ -48875,6 +48875,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BombPlacer
   explosion: {fileID: 908960997}
   explosionSound: {fileID: 8300000, guid: 55af71f83db7d48489998fbaf8dd7035, type: 3}
+  bombMaterial: {fileID: 2100000, guid: d23a1c68683241ea811db4b51e976572, type: 2}
   placeAction:
     m_Name: PlaceBomb
     m_Type: 1

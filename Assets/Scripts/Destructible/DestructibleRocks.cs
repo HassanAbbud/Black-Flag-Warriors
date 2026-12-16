@@ -8,6 +8,8 @@ public class DestructibleRocks : MonoBehaviour
     [SerializeField] private Vector3Int blocks = new Vector3Int(4, 3, 2);
     [SerializeField] private float blockSize = 0.8f;
     [SerializeField] private Color rockColor = new Color(0.45f, 0.45f, 0.45f);
+    [Tooltip("A plain URP Lit material; each block tints it with rockColor.")]
+    [SerializeField] private Material rockMaterial;
 
     [Header("Explosion Settings")]
     [SerializeField] private float explosionForce = 8f;   
@@ -23,6 +25,7 @@ public class DestructibleRocks : MonoBehaviour
 
     private void Awake()
     {
+        Debug.Assert(rockMaterial != null, "DestructibleRocks: no rock material assigned", this);
         BuildPile();
         SetupBlocking();
     }
@@ -51,7 +54,10 @@ public class DestructibleRocks : MonoBehaviour
                     Destroy(cube.GetComponent<Collider>());
 
                     float shade = Random.Range(0.8f, 1.1f);
-                    cube.GetComponent<Renderer>().material.color = rockColor * shade;
+                    // A primitive's built-in default material is stripped from builds (pink).
+                    Renderer renderer = cube.GetComponent<Renderer>();
+                    renderer.sharedMaterial = rockMaterial;
+                    renderer.material.color = rockColor * shade;
 
                     pieces.Add(cube.transform);
                 }

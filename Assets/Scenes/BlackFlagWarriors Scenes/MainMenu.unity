@@ -92935,6 +92935,7 @@ MonoBehaviour:
   blocks: {x: 3, y: 5, z: 5}
   blockSize: 0.8
   rockColor: {r: 0.45, g: 0.45, b: 0.45, a: 1}
+  rockMaterial: {fileID: 2100000, guid: d23a1c68683241ea811db4b51e976572, type: 2}
   explosionForce: 8
   debrisLifetime: 1
   shrinkDuration: 0.5
@@ -97459,6 +97460,7 @@ MonoBehaviour:
   blocks: {x: 4, y: 3, z: 4}
   blockSize: 0.8
   rockColor: {r: 0.45, g: 0.45, b: 0.45, a: 1}
+  rockMaterial: {fileID: 2100000, guid: d23a1c68683241ea811db4b51e976572, type: 2}
   explosionForce: 8
   debrisLifetime: 3
   shrinkDuration: 1
@@ -122481,6 +122483,7 @@ MonoBehaviour:
   blocks: {x: 2, y: 3, z: 6}
   blockSize: 0.8
   rockColor: {r: 0.45, g: 0.45, b: 0.45, a: 1}
+  rockMaterial: {fileID: 2100000, guid: d23a1c68683241ea811db4b51e976572, type: 2}
   explosionForce: 8
   debrisLifetime: 1
   shrinkDuration: 0.5

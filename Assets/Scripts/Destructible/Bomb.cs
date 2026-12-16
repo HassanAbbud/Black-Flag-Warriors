@@ -12,13 +12,17 @@ public class Bomb : MonoBehaviour
     private AudioClip explosionSound;
 
     // create a bomb at the specified position
-    public static Bomb Spawn(Vector3 position, VfxPool explosion, AudioClip explosionSound)
+    public static Bomb Spawn(Vector3 position, VfxPool explosion, AudioClip explosionSound, Material material)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         go.name = "Bomb";
         go.transform.position = position;
         go.transform.localScale = Vector3.one * 0.4f;
-        go.GetComponent<Renderer>().material.color = Color.black;
+        // A primitive's built-in default material is stripped from builds (pink), so use a URP one.
+        Debug.Assert(material != null, "Bomb: no material assigned on the BombPlacer");
+        Renderer renderer = go.GetComponent<Renderer>();
+        renderer.sharedMaterial = material;
+        renderer.material.color = Color.black;
         go.AddComponent<Rigidbody>();
         Debug.Assert(explosion != null, "Bomb: no explosion effect assigned on the BombPlacer");
         Bomb bomb = go.AddComponent<Bomb>();
@@ -63,7 +67,7 @@ public class Bomb : MonoBehaviour
 
             ToolWall wall = hit.GetComponentInParent<ToolWall>();
             if (wall != null && wall.Tool == ToolType.Bomb)
-                wall.Break();
+                wall.Break(pos);
 
             Rigidbody rb = hit.attachedRigidbody;
             if (rb != null)
